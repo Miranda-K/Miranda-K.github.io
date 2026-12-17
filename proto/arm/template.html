@@ -4,62 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miranda Kong · robot arm prototype</title>
-<meta name="claude:search" content="A prototype personal website hero: a pink vintage-style desk robot arm writes a name in cursive with a pen, then follows the cursor using inverse kinematics. A retro teach pendant shows live joint angles. Robotics portfolio, interactive 3D.">
+<meta name="claude:search" content="A prototype personal website hero in black and neon pink: a high-tech desk robot arm laser-etches a cursive name onto a plate, then tracks the cursor using inverse kinematics, with a HUD teach pendant showing live joint angles. Robotics portfolio, interactive 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7dfe3;--ink:#3b1d2b;--rose:#e7849b;--blush:#f4b8c4;--cream:#fbf1e4;--cherry:#9d1c36}
+:root{--bg:#09080b;--ink:#f4eef6;--dim:#8f8796;--pink:#ff2f8e;--soft:#ff8cc0;--line:rgba(255,47,142,.35)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-.stage{position:relative;height:100svh;min-height:560px}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+.stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
 body.ready canvas{opacity:1}
-.top{position:absolute;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.top b{font:700 15px "DM Sans";letter-spacing:.02em}
-.top nav{display:flex;gap:20px;font-size:15px;pointer-events:auto}
-.top nav a{color:var(--ink);text-decoration:none;opacity:.75}.top nav a:hover{opacity:1;color:var(--cherry)}
-.sub{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .8s .2s,transform .8s .2s;pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.mono{font-family:"JetBrains Mono",monospace}
+.top{position:absolute;z-index:2;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font:700 15px "Space Grotesk";letter-spacing:.08em}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.top nav{display:flex;gap:26px;font:500 12px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase}
+.top nav a{color:var(--dim);text-decoration:none}.top nav a:hover{color:var(--pink)}
+.top nav a span{color:var(--pink);margin-right:6px}
+.sys{position:absolute;z-index:2;top:64px;left:28px;font:400 11px/1.7 "JetBrains Mono";color:var(--dim);letter-spacing:.08em}
+.sys b{color:var(--soft);font-weight:500}
+.sub{position:absolute;z-index:2;left:0;right:0;bottom:13%;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .8s .2s,transform .8s .2s;pointer-events:none}
 body.written .sub{opacity:1;transform:none}
-.sub p{margin:0;font-size:18px}
-.sub .links{display:flex;gap:10px;justify-content:center;margin-top:14px;pointer-events:auto}
-.sub a{font-weight:700;font-size:15px;color:var(--cream);background:var(--cherry);padding:11px 20px;border-radius:999px;text-decoration:none}
-.sub a.ghost{background:transparent;color:var(--cherry);box-shadow:inset 0 0 0 2px var(--cherry)}
-.pendant{position:absolute;right:26px;bottom:26px;width:214px;background:var(--rose);border-radius:22px 22px 26px 26px;padding:14px 14px 16px;box-shadow:0 14px 30px rgba(120,30,60,.25),inset 0 -5px 0 rgba(0,0,0,.08)}
-.pendant .lbl{display:flex;justify-content:space-between;font:500 11px "DM Mono",monospace;color:#fff;letter-spacing:.06em;margin-bottom:8px}
-.screen{background:#2b1b22;color:#ffd7e0;border-radius:10px;padding:10px 12px;font:500 13px/1.7 "DM Mono",monospace;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
-.screen div{display:flex;justify-content:space-between;white-space:pre}
-.screen .m{color:#9ff0c0;border-bottom:1px dashed rgba(255,215,224,.3);margin-bottom:4px;padding-bottom:2px}
-.keys{display:flex;gap:8px;margin-top:12px;align-items:center}
-.keys button{flex:1;font:700 12px "DM Sans";border:0;border-radius:999px;padding:10px 0;background:var(--cream);color:var(--cherry);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
-.estop{width:34px;height:34px;flex:none!important;border-radius:50%!important;background:var(--cherry)!important;box-shadow:0 0 0 4px #f2c94c,0 3px 0 4px rgba(0,0,0,.15)!important}
-.note{position:absolute;left:28px;bottom:26px;max-width:260px;font-size:13px;opacity:.7}
-@media(max-width:700px){.sub p{font-size:14px;padding:0 20px}.sub .links a{padding:9px 16px;font-size:14px}.pendant{transform:scale(.62);transform-origin:bottom right;right:12px;bottom:12px}.note{display:none}.sub{bottom:22%}.top nav{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sub p{margin:0;font:500 13px "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.sub p span{color:var(--pink)}
+.sub .links{display:flex;gap:12px;justify-content:center;margin-top:18px;pointer-events:auto}
+.sub a{font:500 13px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:#0b0a0d;background:var(--pink);padding:12px 22px;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 24px rgba(255,47,142,.5)}
+.sub a:hover{background:var(--soft)}
+.sub a.ghost{background:rgba(255,47,142,.08);color:var(--soft);box-shadow:inset 0 0 0 1px var(--pink)}
+.pendant{position:absolute;z-index:2;right:26px;bottom:26px;width:236px;background:rgba(14,11,16,.72);backdrop-filter:blur(8px);border:1px solid var(--line);padding:14px 16px 16px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.pendant::before{content:"";position:absolute;left:0;top:0;width:40px;height:2px;background:var(--pink);box-shadow:0 0 8px var(--pink)}
+.pendant .lbl{display:flex;justify-content:space-between;font:500 10px "JetBrains Mono";color:var(--dim);letter-spacing:.14em;margin-bottom:10px}
+.pendant .lbl b{color:var(--pink);font-weight:500}
+.screen{font:400 12.5px/1.85 "JetBrains Mono",monospace;color:var(--ink)}
+.screen div{display:flex;justify-content:space-between;white-space:pre;border-bottom:1px solid rgba(255,255,255,.05)}
+.screen div span:first-child{color:var(--dim)}
+.screen .m span:last-child{color:var(--pink);text-shadow:0 0 8px rgba(255,47,142,.7)}
+.bars{display:flex;gap:3px;margin:10px 0 2px}.bars i{flex:1;height:4px;background:rgba(255,47,142,.18)}
+.bars i.on{background:var(--pink);box-shadow:0 0 6px var(--pink)}
+.keys{display:flex;gap:8px;margin-top:12px}
+.keys button{flex:1;font:500 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--pink);background:rgba(255,47,142,.1);color:var(--soft);padding:9px 0;cursor:pointer}
+.keys button:hover{background:var(--pink);color:#0b0a0d}
+.note{position:absolute;z-index:2;left:28px;bottom:26px;max-width:270px;font:400 11px/1.7 "JetBrains Mono";color:var(--dim);letter-spacing:.04em}
+.note b{color:var(--soft);font-weight:500}
+@media(max-width:700px){.top nav,.sys,.note{display:none}.sub{bottom:22%}.sub p{font-size:11px;padding:0 16px}.sub a{padding:10px 14px;font-size:12px}.pendant{transform:scale(.62);transform-origin:top right;right:10px;top:12px;bottom:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="stage">
-  <canvas id="arm" aria-label="A pink robot arm writes Miranda Kong with a pen, then follows your cursor"></canvas>
-  <div class="top"><b>MK</b><nav><a href="#">Projects</a><a href="#">Experience</a><a href="#">About</a><a href="#">Contact</a></nav></div>
+  <canvas id="arm" aria-label="A black and pink robot arm laser-etches Miranda Kong onto a plate, then follows your cursor"></canvas>
+  <div class="top"><div class="logo"><i></i>MK</div><nav><a href="#"><span>01</span>Projects</a><a href="#"><span>02</span>Experience</a><a href="#"><span>03</span>About</a><a href="#"><span>04</span>Contact</a></nav></div>
+  <div class="sys">SYS <b>ONLINE</b><br>UNIT MK-ARM 01 · 4-AXIS<br>LOC 43.47°N 80.54°W</div>
   <div class="sub">
-    <p>Mechatronics Engineering · University of Waterloo</p>
-    <div class="links"><a href="#">See my projects</a><a class="ghost" href="#">Say hi</a></div>
+    <p>Mechatronics Engineering <span>//</span> University of Waterloo</p>
+    <div class="links"><a href="#">View projects</a><a class="ghost" href="#">Contact</a></div>
   </div>
   <div class="pendant" aria-label="Teach pendant showing live joint angles">
-    <div class="lbl"><span>MK-ARM 01</span><span>TEACH</span></div>
+    <div class="lbl"><span>MK-ARM 01</span><b>● LIVE</b></div>
     <div class="screen">
       <div class="m"><span>MODE</span><span id="mode">BOOT</span></div>
-      <div><span>J1 base </span><span id="j1">0.0°</span></div>
-      <div><span>J2 shldr</span><span id="j2">0.0°</span></div>
-      <div><span>J3 elbow</span><span id="j3">0.0°</span></div>
-      <div><span>J4 wrist</span><span id="j4">0.0°</span></div>
+      <div><span>J1 BASE </span><span id="j1">0.0°</span></div>
+      <div><span>J2 SHLDR</span><span id="j2">0.0°</span></div>
+      <div><span>J3 ELBOW</span><span id="j3">0.0°</span></div>
+      <div><span>J4 WRIST</span><span id="j4">0.0°</span></div>
+      <div><span>TCP mm  </span><span id="tcp">0 0 0</span></div>
     </div>
-    <div class="keys"><button id="again">Write again</button><button class="estop" aria-label="Stop" title="Stop"></button></div>
+    <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="keys"><button id="again">Re-etch</button></div>
   </div>
-  <p class="note">Prototype. Move your mouse and the arm follows it, solving its joint angles live.</p>
+  <p class="note">PROTOTYPE // move your cursor and the arm <b>tracks it</b>, solving its joint angles live.</p>
 </div>
+<script>
+// little activity meter on the pendant
+(()=>{const b=[...document.querySelectorAll('#bars i')];setInterval(()=>{const n=document.body.classList.contains('written')?3+Math.random()*4:6+Math.random()*4;b.forEach((x,i)=>x.classList.toggle('on',i<n))},180)})();
+</script>
 <script type="module">/*BUNDLE*/</script>
 </body>
 </html>
