@@ -10,13 +10,15 @@
   <meta property="og:image" content="https://miranda-k.github.io/img/midnightsun-car.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b6e99'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>MK</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/workshop.js"></script>
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap">
-    <a class="name" href="#">Miranda Kong</a>
+    <a class="name" href="#workshop">Miranda Kong</a>
     <ul>
+      <li class="hide-sm"><a href="#workshop">Workshop</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li class="hide-sm"><a href="#builds">More builds</a></li>
@@ -25,13 +27,37 @@
   </div>
 </nav>
 
+<section id="workshop" aria-label="Interactive 3D workshop">
+  <canvas id="scene"></canvas>
+  <div id="hotspots"></div>
+  <div class="intro">
+    <div class="eyebrow">Mechatronics Engineering · University of Waterloo</div>
+    <h1>Miranda Kong</h1>
+    <p class="lede">I like automating mechanical things, and I learn fastest by building them. Welcome to my workshop: everything in here is something I've made.</p>
+    <div class="links">
+      <button class="btn primary" id="btn-tour">Take the tour</button>
+      <button class="btn" id="btn-blueprint" aria-pressed="false">Blueprint mode</button>
+      <button class="btn icon" id="btn-lights" aria-pressed="false" aria-label="Toggle lights"><span class="sun">☀</span><span class="moon">☾</span></button>
+    </div>
+  </div>
+  <div class="hint">Drag to look around · click anything</div>
+  <a class="scroll-cue" href="#about">Scroll for the full portfolio ↓</a>
+  <aside id="panel" aria-live="polite"></aside>
+  <div class="titleblock" aria-hidden="true">
+    <div><span>TITLE</span>MIRANDA KONG · WORKSHOP</div>
+    <div><span>DRAWN</span>M. KONG</div><div><span>SCALE</span>1:12</div><div><span>SHEET</span>1 / 1</div>
+  </div>
+  <div id="tooltip"></div>
+  <noscript><p class="nojs">Turn on JavaScript to explore the 3D workshop, or scroll down for the portfolio.</p></noscript>
+</section>
+
 <main class="wrap">
 
-  <header class="hero">
+  <section id="about" class="about">
     <div>
-      <div class="eyebrow">Mechatronics Engineering · University of Waterloo</div>
-      <h1>Miranda Kong</h1>
-      <p class="lede">I like automating mechanical things, and I learn fastest by building them. I'm a first-year Mechatronics student on the Midnight Sun and WATurbine design teams, looking for a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
+      <div class="eyebrow">About</div>
+      <h2>Hi, I'm Miranda</h2>
+      <p>I'm a first-year Mechatronics Engineering student at Waterloo on the Midnight Sun solar car and WATurbine design teams. Most of my projects started with me not knowing the tool yet, and that has never been a reason to wait. I'm looking for a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
       <div class="links">
         <a class="btn primary" href="mailto:m26kong@uwaterloo.ca">Email me</a>
         <a class="btn" href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">LinkedIn</a>
@@ -39,16 +65,16 @@
       </div>
     </div>
     <figure>
-      <img src="img/midnightsun-car.jpg" alt="MSXVI, the Midnight Sun solar car">
+      <img src="img/midnightsun-car.jpg" alt="MSXVI, the Midnight Sun solar car" loading="lazy">
       <figcaption>MSXVI, Midnight Sun Solar Car (team photo)</figcaption>
     </figure>
-  </header>
+  </section>
 
-  <section id="projects">
+<section id="projects">
     <div class="eyebrow">Selected projects</div>
     <h2>Finding the root cause, then fixing it</h2>
 
-    <article class="feature">
+    <article class="feature" id="midnight-sun">
       <div>
         <h3>Parking brake mount that constrains all 6 degrees of freedom</h3>
         <div class="meta">Midnight Sun Solar Car · Dynamics Member · Fall 2026 · SolidWorks, 3D printing</div>
@@ -65,7 +91,7 @@
       </figure>
     </article>
 
-    <article class="feature solo">
+    <article class="feature solo" id="waturbine">
       <div>
         <h3>Stopping a wind turbine's yaw stack from shaking itself loose</h3>
         <div class="meta">WATurbine · Structural Member, Yaw Mechanism · Fall 2026 to present · SolidWorks FEA</div>
@@ -79,7 +105,7 @@
       </div>
     </article>
 
-    <article class="feature">
+    <article class="feature" id="wakeup-arm">
       <div>
         <h3>Wake-Up Arm: a silent alarm that physically nudges you</h3>
         <div class="meta">MTE 100 / MTE 121 design project · Group of 4 · Fall 2026 · C++, 3D printing, laser cutting · <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">code</a></div>
@@ -148,7 +174,7 @@
     <div class="grid">
 
       <div class="card">
-        <img src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow">
+        <img loading="lazy" src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow">
         <h3>BridgeNow · CO<sub>2</sub> ventilation automation</h3>
         <div class="meta">Python, MQTT, LoRaWAN, Docker · 2026</div>
         <p>LoRaWAN air-quality sensors to ThingsBoard dashboards, with closed-loop ventilation control.</p>
@@ -156,7 +182,7 @@
       </div>
 
       <div class="card">
-        <img src="img/pinn-render.jpg" alt="Concept render of an XY gantry for sampling a magnetic field">
+        <img loading="lazy" src="img/pinn-render.jpg" alt="Concept render of an XY gantry for sampling a magnetic field">
         <h3>MagNet · Magnetic field mapping</h3>
         <div class="meta">Python, NumPy, pytest, Hall sensors · Nov 2026 to present</div>
         <p>A physics-informed neural network that maps a coil's field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests; XY gantry planned for active sampling.</p>
