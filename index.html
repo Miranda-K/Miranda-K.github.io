@@ -1,228 +1,244 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>ElectroTide</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miranda Kong · Mechatronics Engineering</title>
+  <meta name="description" content="Miranda Kong, Mechatronics Engineering student at the University of Waterloo. Projects in mechanical design, robotics, embedded systems and IoT.">
+  <meta property="og:title" content="Miranda Kong · Mechatronics Engineering">
+  <meta property="og:description" content="Mechanical design, robotics, embedded systems and IoT projects.">
+  <meta property="og:image" content="https://miranda-k.github.io/img/midnightsun-car.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b6e99'/><text x='50' y='68' font-size='54' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>MK</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+<nav class="nav">
+  <div class="wrap">
+    <a class="name" href="#">Miranda Kong</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#builds">More builds</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-				<!-- Intro -->
-					<div id="intro">
-						
-						<h1><img src="images/logo.png" alt="logo" style="max-width: 400px; padding-bottom: 20px;"/> </br>ElectroTide</h1>
-						<p>Sail with pride, choose ElectroTide.</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+<main class="wrap">
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">ElectroTide</a>
-					</header>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Mechatronics Engineering · University of Waterloo</div>
+      <h1>Miranda Kong</h1>
+      <p class="lede">I like automating mechanical things, and I learn fastest by building them. I'm a first-year Mechatronics student on the Midnight Sun and WATurbine design teams, looking for a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:m26kong@uwaterloo.ca">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Miranda-K" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/midnightsun-car.jpg" alt="MSXVI, the Midnight Sun solar car">
+      <figcaption>MSXVI, Midnight Sun Solar Car (team photo)</figcaption>
+    </figure>
+  </header>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">About</a></li>
-							<li><a href="howitworks.html">How It Works</a></li>
-							<li><a href="impact.html">Impact</a></li>
-							<li><a href="pilotprog.html">Pilot Program</a></li>
-							<li><a href="donate.html">Donate</a></li>
-							<!--<li><a href="elements.html">Financial model</a></li>-->
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.instagram.com/electrotide_corp?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-							<li><a href="https://www.instagram.com/electrotide_corp?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="https://www.instagram.com/electrotide_corp?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-						</ul>
-					</nav>
+  <section id="projects">
+    <div class="eyebrow">Selected projects</div>
+    <h2>Finding the root cause, then fixing it</h2>
 
-				<!-- Main -->
-					<div id="main">
+    <article class="feature">
+      <div>
+        <h3>Parking brake mount that constrains all 6 degrees of freedom</h3>
+        <div class="meta">Midnight Sun Solar Car · Dynamics Member · Fall 2026 · SolidWorks, 3D printing</div>
+        <p>At the last competition, MSXVI's parking brake barely held the required 10% of the vehicle's weight. We evaluated four failure modes on the actuation side and found the lever mount was slipping along the single chassis bar it clamped to, putting slack into the cable.</p>
+        <ul class="points">
+          <li>Co-designed a drop-in 3D-printed mount that uses the seat rib as a hard stop, so the mount can't translate or rotate.</li>
+          <li>No permanent changes to the chassis or body; reuses the original lever and parts the team already had.</li>
+          <li>Made engineering drawings, prototyped the part and presented it at the design review.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img class="contain" src="img/brake-mount.jpg" alt="CAD assembly of the new brake lever mount clamped to the chassis bar and seat rib">
+        <figcaption>New mount (red) clamped to the chassis bar and seat rib</figcaption>
+      </figure>
+    </article>
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<span class="date">July 20, 2025</span>
-									<h2><a href="#">What do we do?</a></h2>
-									<p>ElectroTide is a youth-led social enterprise dedicated to making marine travel sustainable. Our goal is to accelerate the shift to electric boats by tackling one of the biggest barriers: limited access to clean, on-the-water charging.
-We install small-scale tidal turbines along coastlines and use that power to supply local charging stations. These stations make it easier and more affordable for boaters to switch to quiet, zero-emission electric motors. Our project doesn’t just fight climate change; it also reduces ocean noise pollution, creates green jobs, and uplifts Indigenous coastal communities through collaboration and energy sovereignty.
-Our website shares the journey of our initiative, from the engineering behind our turbine systems to the environmental impact we aim to make. We believe sustainability should be both accessible and community-driven.</p>
-								</header>
-								<a href="#" class="image main"><img src="images/pic01.jpg" alt="" /></a>
-						
-							</article>
+    <article class="feature solo">
+      <div>
+        <h3>Stopping a wind turbine's yaw stack from shaking itself loose</h3>
+        <div class="meta">WATurbine · Structural Member, Yaw Mechanism · Fall 2026 to present · SolidWorks FEA</div>
+        <p>Bolts in the turbine's yaw stack kept loosening under vibration. Tracing the load paths showed the through-bolts were carrying shear across five stacked interfaces, so the joint slipped a little every cycle and the preload walked away.</p>
+        <ul class="points">
+          <li>Led a team of three on a redesign: match-drilled steel dowel pins carry the shear, so the bolts only clamp.</li>
+          <li>Widened the pillow block and added a yaw stopping plate, reusing the existing gear and bearing.</li>
+          <li>Taught myself meshing and ran SolidWorks modal and harmonic FEA to find the resonance behind the loosening at 200 to 300 RPM.</li>
+        </ul>
+        <div class="callout">Analysis is ongoing. Results will be posted here once they're final.</div>
+      </div>
+    </article>
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="date">April 24, 2025</span>
-										<h2><a href="#">First Turbines Installed<br />
-										on Tofino Coasts</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/tofino.jpg" alt="" /></a>
-									<p>Our pilot turbines are now fully operational near Tofino, marking the first step in bringing clean, ocean-powered charging to BC’s coastal waters.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 22, 2025</span>
-										<h2><a href="#">How Our Turbines<br />
-										Generate Electricity</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/turbine.jpg" alt="" /></a>
-									<p>Learn how underwater currents power our tidal turbines and how that energy flows to electric boat charging docks across the coast.
-</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 18, 2025</span>
-										<h2><a href="#">10 Indigenous<br />
-										Workers Employed</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/impact2.jpg" alt="" /></a>
-									<p>We’ve partnered with local Nations to offer green tech jobs and training, supporting community growth and climate action together.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 14, 2025</span>
-										<h2><a href="#">Partnerships with WhaleWatch<br />
-										Vancouver</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/whalewatch.jpg" alt="" /></a>
-									<p>Together with WhaleWatch Vancouver, we’re promoting sustainable ecotourism while protecting ocean habitats and marine species.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 11, 2025</span>
-										<h2><a href="#">Turbine Repaired<br />
-										with Help from Local Community</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/construction.jpg" alt="" /></a>
-									<p>After storm damage, volunteers and local engineers came together to repair one of our turbines—showing the strength of shared stewardship.</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">April 7, 2025</span>
-										<h2><a href="#">Whale Family Spotted<br />
-										Around Charging Stations</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/whales.jpg" alt="" /></a>
-									<p>A pod of orcas was recently seen near our installations, offering hope that cleaner, quieter coastlines help marine life thrive!</p>
-									<ul class="actions special">
-										<li><a href="#" class="button">Full Story</a></li>
-									</ul>
-								</article>
-							</section>
+    <article class="feature">
+      <div>
+        <h3>Wake-Up Arm: a silent alarm that physically nudges you</h3>
+        <div class="meta">MTE 100 / MTE 121 design project · Group of 4 · Fall 2026 · C++, 3D printing, laser cutting · <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">code</a></div>
+        <p>Deaf and hard-of-hearing people lack a reliable way to wake up without sound. Our bedside arm scans for the sleeper's head with a distance sensor, reaches over and nudges them until they win a short game to prove they're awake.</p>
+        <ul class="points">
+          <li>Printed turntable inside a 112T gear (about 9.33:1) for base yaw; a self-locking 48:1 worm drive holds the elbow with the motor off.</li>
+          <li>PETG carriage rides an aluminium channel on bearings, pulled by a chain loop.</li>
+          <li>Every move has a timeout and current-based jam detection, and every target is clamped to that joint's measured range. I wrote the wake-check game.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img class="contain" src="img/wakeup-carriage.jpg" alt="CAD of the 3D-printed extension carriage with its motor">
+        <figcaption>Extension carriage with motor (CAD)</figcaption>
+      </figure>
+    </article>
+  </section>
 
-						<!-- Footer -->
-							<footer>
-								<div class="pagination">
-									<!--<a href="#" class="previous">Prev</a>-->
-									<a href="#" class="page active">1</a>
-									<a href="#" class="page">2</a>
-									<a href="#" class="page">3</a>
-									<span class="extra">&hellip;</span>
-									<a href="#" class="page">8</a>
-									<a href="#" class="page">9</a>
-									<a href="#" class="page">10</a>
-									<a href="#" class="next">Next</a>
-								</div>
-							</footer>
+  <section id="experience">
+    <div class="eyebrow">Experience</div>
+    <h2>Work and design teams</h2>
 
-					</div>
+    <div class="job">
+      <div class="when">Jun to Aug 2026</div>
+      <div>
+        <h3>Software Development Intern · CMI Tech</h3>
+        <div class="meta">Toronto · Python, MQTT, LoRaWAN, Docker</div>
+        <ul class="points">
+          <li>Built BridgeNow, a Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and powering real-time air-quality dashboards for a smart-building client.</li>
+          <li>Automated ventilation through downlink RPC: ventilate above 1000 ppm CO<sub>2</sub>, restore below 800 ppm.</li>
+          <li>Containerized a 5-service Docker stack with health checks and idempotent provisioning.</li>
+        </ul>
+      </div>
+    </div>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							<form method="post" action="#">
-								<div class="fields">
-									<div class="field">
-										<label for="name">Name</label>
-										<input type="text" name="name" id="name" />
-									</div>
-									<div class="field">
-										<label for="email">Email</label>
-										<input type="text" name="email" id="email" />
-									</div>
-									<div class="field">
-										<label for="message">Message</label>
-										<textarea name="message" id="message" rows="3"></textarea>
-									</div>
-								</div>
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-								</ul>
-							</form>
-						</section>
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>1234 Somewhere Road #87257<br />
-								Nashville, TN 00000-0000</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(000) 000-0000</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">info@untitled.tld</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="#" class="icon brands alt fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+    <div class="job">
+      <div class="when">Sep 2026 to present</div>
+      <div>
+        <h3>Midnight Sun Solar Car · Dynamics Member</h3>
+        <div class="meta">University of Waterloo</div>
+        <p>Parking brake root-cause analysis and mount redesign (above); also researched alternative brakes and brake-cable rerouting.</p>
+      </div>
+    </div>
 
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
+    <div class="job">
+      <div class="when">Sep 2026 to present</div>
+      <div>
+        <h3>WATurbine · Structural Member, Yaw Mechanism</h3>
+        <div class="meta">University of Waterloo</div>
+        <p>Yaw stack vibration diagnosis, dowel-pin redesign and FEA (above).</p>
+      </div>
+    </div>
 
-			</div>
+    <div class="job">
+      <div class="when">Sep 2025 to Jul 2026</div>
+      <div>
+        <h3>Computer Science Teaching Assistant · The Bishop Strachan School</h3>
+        <div class="meta">Toronto · Java, Python</div>
+        <p>The school's only CS TA. Mentored 30+ students and wrote custom object-oriented programming guides.</p>
+      </div>
+    </div>
+  </section>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+  <section id="builds">
+    <div class="eyebrow">More builds</div>
+    <h2>Robots, sensors and software</h2>
+    <div class="grid">
 
-	</body>
+      <div class="card">
+        <img src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow">
+        <h3>BridgeNow · CO<sub>2</sub> ventilation automation</h3>
+        <div class="meta">Python, MQTT, LoRaWAN, Docker · 2026</div>
+        <p>LoRaWAN air-quality sensors to ThingsBoard dashboards, with closed-loop ventilation control.</p>
+        <a class="more" href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+
+      <div class="card">
+        <img src="img/pinn-render.jpg" alt="Concept render of an XY gantry for sampling a magnetic field">
+        <h3>MagNet · Magnetic field mapping</h3>
+        <div class="meta">Python, NumPy, pytest, Hall sensors · Nov 2026 to present</div>
+        <p>A physics-informed neural network that maps a coil's field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests; XY gantry planned for active sampling.</p>
+        <a class="more" href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge">Best UX &amp; Design Award</span>
+        <h3>Ripple · Long-term care decision support</h3>
+        <div class="meta">TypeScript, React · Waterloo Women in Engineering Hackathon, Nov 2026</div>
+        <p>Combines resident observations, meals, activities and care notes, then flags drift from each resident's baseline and patterns across residents as explainable hypotheses. Built for the PointClickCare healthcare track.</p>
+        <a class="more" href="https://github.com/Miranda-K/Ripple" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+
+      <div class="card">
+        <span class="badge">Design Award · Worlds quarterfinals</span>
+        <h3>VEX Robotics · Team 16868C Checkmate</h3>
+        <div class="meta">Builder, programmer, Head of School Robotics Club · 2022 to 2026</div>
+        <p>Designed and iterated drivetrain, pneumatic and intake subsystems. Led a 60+ member club across 6 VEX and FTC teams.</p>
+      </div>
+
+      <div class="card">
+        <h3>Smart Greenhouse</h3>
+        <div class="meta">Raspberry Pi, Python, KiCad · Jan 2026</div>
+        <p>Runs itself from live sensor readings: servo-actuated vents, pump-fed irrigation and UV grow lights, on a custom KiCad PCB.</p>
+      </div>
+
+      <div class="card">
+        <h3>Rocketry Club · Electronics and Controls</h3>
+        <div class="meta">Arduino, sensors · Nov 2025 to Jun 2026</div>
+        <p>Competed at Launch Canada as one of few high school teams. Compared 5 accelerometers across 12+ Arduino bench tests.</p>
+      </div>
+
+      <div class="card">
+        <h3>RoboRoute · Hospital wayfinding robot</h3>
+        <div class="meta">Java, Swing, A* · Jun 2025</div>
+        <p>Led a team of 3 on a hospital guide robot concept. Wrote its A* pathfinding engine and an animated GUI that reroutes on a new destination.</p>
+        <a class="more" href="https://github.com/Miranda-K/RoboRoute" target="_blank" rel="noopener">GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3>ElectroTide · Tidal-powered boat charging</h3>
+        <div class="meta">Shad program · 2025</div>
+        <p>A youth-led venture for tidal turbines that charge electric boats on the BC coast. Built DC-motor generator prototypes.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">Skills</div>
+    <h2>Tools I use</h2>
+    <div class="skills">
+      <div>
+        <h4>Mechanical</h4>
+        <div class="pills"><span class="pill">SolidWorks</span><span class="pill">SolidWorks FEA</span><span class="pill">Fusion 360</span><span class="pill">AutoCAD</span><span class="pill">Engineering drawings</span><span class="pill">3D printing</span><span class="pill">Laser cutting</span></div>
+      </div>
+      <div>
+        <h4>Electrical and embedded</h4>
+        <div class="pills"><span class="pill">Arduino</span><span class="pill">Raspberry Pi</span><span class="pill">VEX V5 / IQ</span><span class="pill">KiCad</span><span class="pill">Altium</span><span class="pill">LTspice</span><span class="pill">MATLAB</span></div>
+      </div>
+      <div>
+        <h4>Software</h4>
+        <div class="pills"><span class="pill">C++</span><span class="pill">Python</span><span class="pill">Java</span><span class="pill">C#</span><span class="pill">TypeScript</span><span class="pill">Git</span><span class="pill">Docker</span><span class="pill">MQTT</span><span class="pill">LoRaWAN</span><span class="pill">PostgreSQL</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's talk</h2>
+    <p>I'm looking for a Summer 2027 co-op. The fastest way to reach me is <a href="mailto:m26kong@uwaterloo.ca">m26kong@uwaterloo.ca</a>.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:m26kong@uwaterloo.ca">Email</a>
+      <a class="btn" href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Miranda-K" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>
