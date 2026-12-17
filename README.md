@@ -1,14 +1,16 @@
 # miranda-k.github.io
 
-Miranda Kong's personal site. The top of the page is a 3D workshop built with three.js: every object in the room is a project, and clicking one flies the camera over and opens its write-up.
+Miranda Kong's personal site, drawn as a set of engineering drawings. Each section is a "sheet": Miranda as a rotating 3D line drawing, then project parts that draw themselves in and assemble from exploded views as you scroll. Built with three.js and a small line-art renderer.
 
 ## Editing
 
-- **Project text in the 3D panels:** `src/projects.js`
-- **The 3D scene:** `src/main.js`. The `LOOK` object at the top sets the character's hair, skin and outfit colours.
-- **The scrolling portfolio below:** `index.html` and `style.css`
+- **Text, notes and sheets:** `index.html` (each numbered note's `data-anchor` / `data-part` points at a named point or part in the model)
+- **Models:** `src/models.js` (Miranda, brake mount, yaw stack, wake-up arm)
+- **Line-art renderer:** `src/engine.js`
+- **Page behaviour:** `src/site.js`
+- **Colours (blueprint and white paper):** the CSS variables at the top of `style.css`
 
-After changing anything in `src/`, rebuild the bundle and commit `js/workshop.js`:
+After changing anything in `src/`, rebuild the bundle and commit `js/site.js`:
 
 ```sh
 npm install
