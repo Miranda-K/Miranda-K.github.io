@@ -27,5 +27,155 @@
   <div class="tag" id="tag" aria-hidden="true"><div><b></b><span></span></div></div>
   <p class="note">Hover a project on the table and the claw <b>reaches for it</b>. Click to pick it up.</p>
 </header>
+
+<main id="content">
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head"><span>01</span><h2 id="projects-h">Projects</h2></div>
+
+    <article class="proj" id="brake" data-prop="brake">
+      <p class="kicker">Midnight Sun Solar Car · Dynamics · Fall 2026</p>
+      <h3>Parking brake mount</h3>
+      <h4>Problem</h4>
+      <p>At the last competition, MSXVI's parking brake barely held the required 10% of the car's weight.</p>
+      <h4>Root cause</h4>
+      <p>We checked 4 failure modes on the actuation side. The lever mount was slipping along the single chassis bar it clamped to, putting slack into the cable.</p>
+      <h4>Fix</h4>
+      <ul>
+        <li>New drop-in 3D-printed bottom mount. No permanent changes to the chassis or body.</li>
+        <li>The seat rib acts as a hard stop, so the mount can't translate.</li>
+        <li>Two bolts sandwich the pillar to stop rotation: all 6 DOF constrained.</li>
+        <li>Original lever and top block reused with parts the team already had.</li>
+      </ul>
+      <p>Made the SolidWorks drawings, prototyped the part and presented it at the design review.</p>
+      <div class="gallery">
+        <figure><img src="img/brake-original.jpg" alt="The original lever mount in the car" loading="lazy"><figcaption>Original lever mount in the car</figcaption></figure>
+        <figure><img src="img/brake-assembly.jpg" alt="SolidWorks assembly with the new mount in red clamped to the chassis bar and seat rib" loading="lazy"><figcaption>New mount in the chassis (CAD)</figcaption></figure>
+        <figure><img src="img/brake-bottom.jpg" alt="CAD of the 3D-printed bottom mount" loading="lazy"><figcaption>Printed bottom mount</figcaption></figure>
+        <figure><img src="img/brake-top.jpg" alt="CAD of the top block" loading="lazy"><figcaption>Top block</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj" id="yaw" data-prop="yaw">
+      <p class="kicker">WATurbine · Structural, yaw mechanism · Fall 2026 to present</p>
+      <h3>Yaw stack redesign</h3>
+      <h4>Problem</h4>
+      <p>Bolts in the turbine's yaw stack kept loosening under vibration.</p>
+      <h4>Root cause</h4>
+      <p>Tracing the load paths showed the through-bolts were carrying shear across five stacked interfaces. Bolts are meant to clamp; taking shear, the joint slips a little every cycle and the preload walks away.</p>
+      <h4>Fix</h4>
+      <ul>
+        <li>Match-drilled steel dowel pins now carry the shear, so the bolts only have to clamp.</li>
+        <li>Widened pillow block.</li>
+        <li>New yaw stopping plate.</li>
+        <li>Existing gear and slew bearing reused to keep cost and lead time low.</li>
+      </ul>
+      <p>Led a team of 3. Taught myself meshing to run SolidWorks modal and harmonic FEA on the resonance at 200 to 300 RPM.</p>
+    </article>
+
+    <article class="proj" id="wake" data-prop="wake">
+      <p class="kicker">MTE 100 / MTE 121 · Group of 4 · Fall 2026</p>
+      <h3>Wake-Up Arm</h3>
+      <p>A silent alarm for Deaf and hard-of-hearing sleepers. It scans for your head with a distance sensor, reaches over and nudges you until you win a short game that proves you're awake.</p>
+      <ul>
+        <li>Printed turntable inside a 112T gear driven by a 12T pinion, about 9.33:1.</li>
+        <li>Worm into a 48T gear: 48:1 and self-locking, so the arm holds with the motor off.</li>
+        <li>About 3 lb of counterweight balances the boom.</li>
+        <li>PETG carriage on bearings touching every side of the channel, pulled by a chain loop.</li>
+      </ul>
+      <p>C++ control: 5° scan steps, timeouts and current-based jam detection on every move. I wrote the wake-check game. <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="gallery">
+        <figure><img src="img/arm-carriage-motor.jpg" alt="CAD of the printed extension carriage with its motor" loading="lazy"><figcaption>Extension carriage with motor (CAD)</figcaption></figure>
+        <figure><img src="img/arm-carriage.jpg" alt="CAD of the printed extension carriage" loading="lazy"><figcaption>PETG carriage (CAD)</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj" id="bridgenow" data-prop="bridgenow">
+      <p class="kicker">CMI Tech · Software Development Intern · Summer 2026</p>
+      <h3>BridgeNow: closing the CO₂ loop</h3>
+      <p>Built a Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and powering real-time air-quality dashboards for a smart-building client.</p>
+      <p>Closed the loop with downlink RPC to real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p>
+      <p>Containerized a 5-service Docker stack with health checks and idempotent provisioning. <a href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="gallery">
+        <figure><img src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow" loading="lazy"><figcaption>Live air-quality dashboard</figcaption></figure>
+        <figure><img src="img/bridgenow-docker.jpg" alt="The five-service Docker stack" loading="lazy"><figcaption>5-service Docker stack</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="proj" id="magnet" data-prop="magnet">
+      <p class="kicker">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</p>
+      <h3>MagNet field mapping</h3>
+      <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests. <a href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="gallery">
+        <figure><img src="img/magnet-render.jpg" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy"><figcaption>Concept render</figcaption></figure>
+        <figure><img src="img/magnet-sketch.jpg" alt="Top-view sketch of a hand-placed template: a plate with holes on a fixed pitch over a coil, for placing a sensor puck hole to hole" loading="lazy"><figcaption>Hand-placed sensor template (sketch)</figcaption></figure>
+      </div>
+    </article>
+
+    <h3 class="more-h">More builds</h3>
+    <ul class="more">
+      <li><b>Ripple</b> <span>TypeScript · React · Waterloo WiE Hackathon · Nov 2026</span>Decision support for long-term care that flags drift from each resident's baseline and patterns across residents as explainable hypotheses. Best UX &amp; Design Award. <a href="https://github.com/Miranda-K/Ripple" target="_blank" rel="noopener">Code ↗</a></li>
+      <li><b>VEX Team 16868C Checkmate</b> <span>Builder · programmer · club head · 2022 to 2026</span>Drivetrain, pneumatic and intake subsystems in SolidWorks. Design Award and VEX Worlds quarterfinals. Led a 60+ member club across 6 VEX and FTC teams.</li>
+      <li><b>Smart greenhouse</b> <span>Raspberry Pi · Python · KiCad · Jan 2026</span>Runs itself from live sensor readings: servo-actuated vents, pump-fed irrigation and UV grow lights, on a custom KiCad PCB.</li>
+      <li><b>Rocketry avionics</b> <span>Arduino · sensors · Nov 2025 to Jun 2026</span>Competed at Launch Canada as one of few high school teams. Compared 5 accelerometers across 12+ Arduino bench tests.</li>
+      <li><b>RoboRoute</b> <span>Java · Swing · A* · Jun 2025</span>Led a team of 3 on a hospital wayfinding robot. Wrote the A* pathfinding engine and an animated GUI that reroutes on a new destination. <a href="https://github.com/Miranda-K/RoboRoute" target="_blank" rel="noopener">Code ↗</a></li>
+    </ul>
+  </section>
+
+  <section id="experience" aria-labelledby="experience-h">
+    <div class="sec-head"><span>02</span><h2 id="experience-h">Experience</h2></div>
+    <article class="exp" data-panel="experience">
+      <h3 class="panel-only">Experience</h3>
+      <ol class="timeline">
+        <li><span>Sep 2026 – now</span><b>WATurbine</b> · Structural Member, Yaw Mechanism<p>Vibration loosening diagnosis, dowel-pin redesign, modal and harmonic FEA.</p></li>
+        <li><span>Sep 2026 – now</span><b>Midnight Sun Solar Car</b> · Dynamics Member<p>Parking brake root cause and drop-in mount; researched alternative brakes and cable rerouting.</p></li>
+        <li><span>Jun – Aug 2026</span><b>CMI Tech</b> · Software Development Intern, Toronto<p>Built BridgeNow, an MQTT bridge and CO₂ control loop for a smart-building client.</p></li>
+        <li><span>Sep 2025 – Jul 2026</span><b>The Bishop Strachan School</b> · Computer Science Teaching Assistant<p>The school's only CS TA; mentored 30+ students with custom OOP guides.</p></li>
+        <li><span>Jun 2022 – Jul 2026</span><b>VEX Robotics 16868C</b> · Builder, programmer, Head of School Robotics Club</li>
+      </ol>
+      <h4>Skills</h4>
+      <dl class="skills">
+        <dt>Mechanical</dt><dd>SolidWorks · SolidWorks FEA · Fusion 360 · AutoCAD · engineering drawings · 3D printing · laser cutting</dd>
+        <dt>Electrical / embedded</dt><dd>Arduino · Raspberry Pi · VEX V5 / IQ · KiCad · Altium · LTspice · MATLAB</dd>
+        <dt>Software</dt><dd>C++ · Python · Java · C# · TypeScript · Git · Docker · MQTT · LoRaWAN · PostgreSQL</dd>
+      </dl>
+      <h4>Awards</h4>
+      <ul>
+        <li>President's Scholarship of Distinction</li>
+        <li>RealNetworks Women in Tech Scholarship</li>
+        <li>Governor General's Medal</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head"><span>03</span><h2 id="about-h">About</h2></div>
+    <article class="about" data-prop="about">
+      <h3 class="panel-only">About me</h3>
+      <p>I'm a Mechatronics Engineering student at the University of Waterloo, on the Midnight Sun solar car and WATurbine design teams. I like automating mechanical things, and I learn fastest by building them: find the root cause in real hardware, then design a fix I can test.</p>
+      <p>Away from the shop I'm into fashion, sustainability, vintage, skiing and crocheting.</p>
+      <p class="status"><i></i>Open to a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
+    </article>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="sec-head"><span>04</span><h2 id="contact-h">Contact</h2></div>
+    <article class="contact" data-prop="contact">
+      <h3 class="panel-only">Contact</h3>
+      <p>The best way to reach me is email.</p>
+      <ul class="contact-links">
+        <li><span>Email</span><a href="mailto:m26kong@uwaterloo.ca">m26kong@uwaterloo.ca</a></li>
+        <li><span>LinkedIn</span><a href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">m1randa-kong</a></li>
+        <li><span>GitHub</span><a href="https://github.com/Miranda-K" target="_blank" rel="noopener">Miranda-K</a></li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer class="foot"><span>Miranda Kong · 2026</span><a href="#top">Back to top ↑</a></footer>
+
+<aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" hidden>
+  <button type="button" class="panel-close" aria-label="Close and put it back">Close <kbd>Esc</kbd></button>
+  <div class="panel-body"></div>
+</aside>
 </body>
 </html>
