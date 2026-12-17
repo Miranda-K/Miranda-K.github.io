@@ -12,8 +12,9 @@ I'm Miranda Kong, a 1st-year Mechatronics Engineering student at the University 
 - The current root `index.html` is an older "blueprint drawing set" version of my portfolio. It already has all my real project write-ups, photos in `img/`, experience and awards. Use it as the source of content, not as the design.
 
 **Look to keep**
-- Plum background (#1b1326) with soft purple, pink and yellow glow blooms; neon pink (#ff2f8e) accents; glossy black machinery with brass gears.
-- Fonts: Mrs Saint Delafield for my name (signature style), Jost with wide letter-spacing for text, DM Mono for the HUD numbers.
+- Plum background (#1b1326) with soft purple, pink and yellow glow blooms; muted neon pink (#cc4187) accents; glossy black machinery with brass gears.
+- Fonts: Mrs Saint Delafield for my name (signature style), Space Mono for all other text.
+- No teach-pendant / joint-angle panel (I removed it on purpose, it was distracting).
 - The claw hangs from the top of the screen (no base), writes my name in neon on the "glass", then roams the table, which fills the bottom half of the screen.
 
 **What to build**
@@ -22,7 +23,7 @@ I'm Miranda Kong, a 1st-year Mechatronics Engineering student at the University 
 3. Yarn ball opens an About panel (Waterloo Mechatronics, Midnight Sun solar car and WATurbine teams, interests: fashion, sustainability, vintage, skiing, crocheting). Film camera opens Contact (email and LinkedIn/GitHub from the current site).
 4. The nav links (Projects, Experience, About, Contact) should work: Projects scrolls to or opens the table, Experience shows the experience/awards content from the current site.
 5. Below the hero, keep a plain, readable list of projects and experience for recruiters and screen readers, styled to match.
-6. Phone layout: make the name bigger, keep the table and objects tappable, and keep the teach-pendant panel from covering the buttons.
+6. Phone layout: make the name bigger and keep the table and objects tappable.
 7. Respect `prefers-reduced-motion` (show the finished name and a still arm), and keep good performance on laptops (cap pixel ratio, pause rendering when the tab is hidden or the hero is off-screen).
 
 **Rules**

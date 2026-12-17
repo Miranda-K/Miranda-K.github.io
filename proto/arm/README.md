@@ -4,7 +4,7 @@ A three.js scene: a robotic claw arm hangs from the upper left of the screen, la
 "Miranda Kong" in neon on the glass of the screen, then roams a table of project objects.
 Hovering an object makes the claw reach for it and shows a label.
 
-- `src/claw.js`: the whole scene (renderer, arm IK, name tracing, props, HUD wiring).
+- `src/claw.js`: the whole scene (renderer, arm IK, name tracing, props, hover labels).
 - `template.html`: page shell (fonts, HUD, pendant, CSS). `/*BUNDLE*/` is replaced by the built JS.
 - `build.sh`: `npm install` once at the repo root, then `./proto/arm/build.sh` writes `index.html`
   (one self-contained file; open it through any local server, e.g. `python3 -m http.server`).

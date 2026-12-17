@@ -8,7 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const NAME = 'Miranda Kong';
 const FONT = '"Mrs Saint Delafield"';
-const C = { bg: '#1b1326', floor: '#1a1326', pink: '#ff2f8e', soft: '#ff8cc0', core: '#ffe6f2', violet: '#8a5cff', gold: '#ffc93c' };
+const C = { bg: '#1b1326', floor: '#1a1326', pink: '#cc4187', soft: '#e38bb4', core: '#ffe6f2', violet: '#8a5cff', gold: '#ffc93c' };
 
 // ---------- renderer ----------
 const canvas = document.getElementById('arm');
@@ -198,7 +198,7 @@ const toPx = (lx, ly) => [(lx / PANE.w + 0.5) * IW, (0.5 - ly / PANE.h) * IH];
 function drawInk(a, b) {
   const [ax, ay] = toPx(a.x, a.y);
   const [bx, by] = toPx(b.x, b.y);
-  for (const [g, color, w] of [[gg, 'rgba(255,47,142,.9)', 16], [cg, C.core, 4.5]]) {
+  for (const [g, color, w] of [[gg, 'rgba(204,65,135,.9)', 16], [cg, C.core, 4.5]]) {
     g.strokeStyle = color; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = w;
     g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
   }
@@ -511,7 +511,7 @@ function bridgeNow() {
     const x = c.getContext('2d');
     x.fillStyle = '#0b0710'; x.fillRect(0, 0, 256, 128);
     x.fillStyle = '#9ff0c0'; x.font = '700 38px monospace'; x.fillText('CO₂', 18, 54);
-    x.strokeStyle = '#ff2f8e'; x.lineWidth = 5; x.beginPath();
+    x.strokeStyle = '#cc4187'; x.lineWidth = 5; x.beginPath();
     for (let i = 0; i < 12; i++) x.lineTo(18 + i * 19, 100 - Math.sin(i * 0.8) * 14 - i * 1.5);
     x.stroke();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
