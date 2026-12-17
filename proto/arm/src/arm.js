@@ -8,8 +8,8 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const NAME = 'Miranda Kong';
 const C = {
-  bg: '#09080b',
-  floor: '#0e0c11',
+  bg: '#1b1326',
+  floor: '#1a1326',
   plate: '#121016',
   black: '#111014',
   gun: '#3a3640',
@@ -20,7 +20,8 @@ const C = {
 
 const canvas = document.getElementById('arm');
 const stage = canvas.parentElement;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -28,8 +29,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(C.bg);
-scene.fog = new THREE.Fog(C.bg, 2.6, 5.2);
+scene.fog = new THREE.Fog(C.bg, 2.4, 4.6);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.28;
@@ -55,9 +55,11 @@ key.shadow.radius = 4;
 scene.add(key);
 const rimA = new THREE.DirectionalLight(C.pink, 2.6);
 rimA.position.set(2.2, 1.2, -2);
-const rimB = new THREE.DirectionalLight('#7a5cff', 0.9);
+const rimB = new THREE.DirectionalLight('#8a5cff', 1.8);
 rimB.position.set(-2.4, 0.8, -1.2);
-scene.add(rimA, rimB);
+const warm = new THREE.PointLight('#ffc93c', 1.6, 3, 2);
+warm.position.set(1.1, 0.7, 0.6);
+scene.add(rimA, rimB, warm);
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0, ...o });
 const glow = (i = 2.2, color = C.pink) => new THREE.MeshStandardMaterial({ color: '#000', emissive: color, emissiveIntensity: i, roughness: 0.4 });
@@ -111,7 +113,7 @@ floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.081;
 floor.receiveShadow = true;
 scene.add(floor);
-const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.62, 0.08, 120), M('#151318', { roughness: 0.25, metalness: 0.55 }));
+const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.62, 0.08, 120), M('#1c1527', { roughness: 0.25, metalness: 0.55 }));
 tableTop.position.y = -0.04;
 tableTop.receiveShadow = true;
 tableTop.scale.z = 0.62;
@@ -161,7 +163,7 @@ const plateBg = (() => {
     g.beginPath(); g.moveTo(x, y + k * sy); g.lineTo(x, y); g.lineTo(x + k * sx, y); g.stroke();
   }
   g.fillStyle = 'rgba(255,140,192,.55)';
-  g.font = '500 26px "JetBrains Mono", monospace';
+  g.font = '500 26px "Space Mono", monospace';
   g.fillText('PLATE 01 // LASER ETCH // 405nm', 34, IH - 30);
   g.textAlign = 'right';
   g.fillText('MK-ARM', IW - 34, IH - 30);
@@ -234,7 +236,7 @@ const badgeTex = (() => {
   g.lineWidth = 4;
   g.strokeRect(10, 10, 236, 108);
   g.fillStyle = C.pink;
-  g.font = '700 58px "Space Grotesk", sans-serif';
+  g.font = '800 58px "Syne", sans-serif';
   g.textAlign = 'center';
   g.fillText('MK', 128, 84);
   const t = new THREE.CanvasTexture(c);
@@ -483,7 +485,7 @@ function pose(u) {
 // ---------- the name as pen strokes ----------
 // Render the name in a script font, thin it to a 1px skeleton, then trace the skeleton into strokes.
 async function nameStrokes() {
-  try { await document.fonts.load('140px "Dancing Script"'); } catch (e) { /* fall back to cursive */ }
+  try { await document.fonts.load('150px "Sacramento"'); } catch (e) { /* fall back to cursive */ }
   const W = 900;
   const H = 260;
   const c = document.createElement('canvas');
@@ -496,8 +498,8 @@ async function nameStrokes() {
   g.textBaseline = 'middle';
   g.textAlign = 'center';
   let size = 150;
-  g.font = `700 ${size}px "Dancing Script", cursive`;
-  while (g.measureText(NAME).width > W - 60 && size > 40) g.font = `700 ${(size -= 4)}px "Dancing Script", cursive`;
+  g.font = `400 ${size}px "Sacramento", cursive`;
+  while (g.measureText(NAME).width > W - 60 && size > 40) g.font = `400 ${(size -= 4)}px "Sacramento", cursive`;
   g.fillText(NAME, W / 2, H / 2 + 6);
   const data = g.getImageData(0, 0, W, H).data;
   const img = new Uint8Array(W * H);

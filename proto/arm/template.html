@@ -7,47 +7,48 @@
 <meta name="claude:search" content="A prototype personal website hero in black and neon pink: a high-tech desk robot arm laser-etches a cursive name onto a plate, then tracks the cursor using inverse kinematics, with a HUD teach pendant showing live joint angles. Robotics portfolio, interactive 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09080b;--ink:#f4eef6;--dim:#8f8796;--pink:#ff2f8e;--soft:#ff8cc0;--line:rgba(255,47,142,.35)}
+:root{--bg:#1b1326;--ink:#f4eef6;--dim:#8f8796;--pink:#ff2f8e;--soft:#ff8cc0;--line:rgba(255,47,142,.35)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Syne",system-ui,sans-serif;overflow-x:clip}
 .stage{position:relative;height:100svh;min-height:560px;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}
 body.ready canvas{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
-.mono{font-family:"JetBrains Mono",monospace}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(10,6,16,.45))}
+.blooms{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;overflow:hidden}.blooms i{position:absolute;border-radius:50%;filter:blur(60px);animation:drift 18s ease-in-out infinite alternate}.blooms i:nth-child(1){width:46vw;height:32vw;left:-6vw;top:-8vw;background:rgba(138,92,255,.30)}.blooms i:nth-child(2){width:38vw;height:28vw;right:-6vw;top:2vw;background:rgba(255,47,142,.16);animation-delay:-6s}.blooms i:nth-child(3){width:30vw;height:22vw;right:16vw;top:12vw;background:rgba(255,201,60,.13);animation-delay:-12s}.blooms i:nth-child(4){width:40vw;height:26vw;left:4vw;bottom:-10vw;background:rgba(110,70,255,.22);animation-delay:-3s}@keyframes drift{to{transform:translate(4vw,3vw) scale(1.12)}}
+.mono{font-family:"Space Mono",monospace}
 .top{position:absolute;z-index:2;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;gap:10px;align-items:center;font:700 15px "Space Grotesk";letter-spacing:.08em}
+.logo{display:flex;gap:10px;align-items:center;font:800 17px "Syne";letter-spacing:.04em}
 .logo i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.top nav{display:flex;gap:26px;font:500 12px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase}
+.top nav{display:flex;gap:26px;font:400 12px "Space Mono";letter-spacing:.12em;text-transform:uppercase}
 .top nav a{color:var(--dim);text-decoration:none}.top nav a:hover{color:var(--pink)}
 .top nav a span{color:var(--pink);margin-right:6px}
-.sys{position:absolute;z-index:2;top:64px;left:28px;font:400 11px/1.7 "JetBrains Mono";color:var(--dim);letter-spacing:.08em}
+.sys{position:absolute;z-index:2;top:64px;left:28px;font:400 11px/1.7 "Space Mono";color:var(--dim);letter-spacing:.08em}
 .sys b{color:var(--soft);font-weight:500}
 .sub{position:absolute;z-index:2;left:0;right:0;bottom:13%;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .8s .2s,transform .8s .2s;pointer-events:none}
 body.written .sub{opacity:1;transform:none}
-.sub p{margin:0;font:500 13px "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.sub p{margin:0;font:400 13px "Space Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
 .sub p span{color:var(--pink)}
 .sub .links{display:flex;gap:12px;justify-content:center;margin-top:18px;pointer-events:auto}
-.sub a{font:500 13px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:#0b0a0d;background:var(--pink);padding:12px 22px;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 24px rgba(255,47,142,.5)}
+.sub a{font:400 13px "Space Mono";letter-spacing:.1em;text-transform:uppercase;color:#0b0a0d;background:var(--pink);padding:12px 22px;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 24px rgba(255,47,142,.5)}
 .sub a:hover{background:var(--soft)}
 .sub a.ghost{background:rgba(255,47,142,.08);color:var(--soft);box-shadow:inset 0 0 0 1px var(--pink)}
 .pendant{position:absolute;z-index:2;right:26px;bottom:26px;width:236px;background:rgba(14,11,16,.72);backdrop-filter:blur(8px);border:1px solid var(--line);padding:14px 16px 16px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
 .pendant::before{content:"";position:absolute;left:0;top:0;width:40px;height:2px;background:var(--pink);box-shadow:0 0 8px var(--pink)}
-.pendant .lbl{display:flex;justify-content:space-between;font:500 10px "JetBrains Mono";color:var(--dim);letter-spacing:.14em;margin-bottom:10px}
+.pendant .lbl{display:flex;justify-content:space-between;font:400 10px "Space Mono";color:var(--dim);letter-spacing:.14em;margin-bottom:10px}
 .pendant .lbl b{color:var(--pink);font-weight:500}
-.screen{font:400 12.5px/1.85 "JetBrains Mono",monospace;color:var(--ink)}
+.screen{font:400 12.5px/1.85 "Space Mono",monospace;color:var(--ink)}
 .screen div{display:flex;justify-content:space-between;white-space:pre;border-bottom:1px solid rgba(255,255,255,.05)}
 .screen div span:first-child{color:var(--dim)}
 .screen .m span:last-child{color:var(--pink);text-shadow:0 0 8px rgba(255,47,142,.7)}
 .bars{display:flex;gap:3px;margin:10px 0 2px}.bars i{flex:1;height:4px;background:rgba(255,47,142,.18)}
 .bars i.on{background:var(--pink);box-shadow:0 0 6px var(--pink)}
 .keys{display:flex;gap:8px;margin-top:12px}
-.keys button{flex:1;font:500 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--pink);background:rgba(255,47,142,.1);color:var(--soft);padding:9px 0;cursor:pointer}
+.keys button{flex:1;font:400 11px "Space Mono";letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--pink);background:rgba(255,47,142,.1);color:var(--soft);padding:9px 0;cursor:pointer}
 .keys button:hover{background:var(--pink);color:#0b0a0d}
-.note{position:absolute;z-index:2;left:28px;bottom:26px;max-width:270px;font:400 11px/1.7 "JetBrains Mono";color:var(--dim);letter-spacing:.04em}
+.note{position:absolute;z-index:2;left:28px;bottom:26px;max-width:270px;font:400 11px/1.7 "Space Mono";color:var(--dim);letter-spacing:.04em}
 .note b{color:var(--soft);font-weight:500}
 @media(max-width:700px){.top nav,.sys,.note{display:none}.sub{bottom:22%}.sub p{font-size:11px;padding:0 16px}.sub a{padding:10px 14px;font-size:12px}.pendant{transform:scale(.62);transform-origin:top right;right:10px;top:12px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -56,6 +57,7 @@ body.written .sub{opacity:1;transform:none}
 <body>
 <div class="stage">
   <canvas id="arm" aria-label="A black and pink robot arm laser-etches Miranda Kong onto a plate, then follows your cursor"></canvas>
+  <div class="blooms"><i></i><i></i><i></i><i></i></div>
   <div class="top"><div class="logo"><i></i>MK</div><nav><a href="#"><span>01</span>Projects</a><a href="#"><span>02</span>Experience</a><a href="#"><span>03</span>About</a><a href="#"><span>04</span>Contact</a></nav></div>
   <div class="sys">SYS <b>ONLINE</b><br>UNIT MK-ARM 01 · 4-AXIS<br>LOC 43.47°N 80.54°W</div>
   <div class="sub">
