@@ -37,7 +37,7 @@ const key = new THREE.DirectionalLight('#f3eeff', 1.8);
 key.position.set(-1.4, 3.2, 1.8);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
-Object.assign(key.shadow.camera, { left: -1.8, right: 1.8, top: 1.8, bottom: -1.8, near: 0.5, far: 9 });
+Object.assign(key.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 0.5, far: 10 });
 key.shadow.bias = -0.0003;
 key.shadow.radius = 4;
 scene.add(key);
@@ -140,7 +140,8 @@ floor.rotation.x = -Math.PI / 2;
 floor.position.y = -0.081;
 floor.receiveShadow = true;
 scene.add(floor);
-const TABLE = { rx: 1.35, rz: 0.82 };
+const TABLE = { rx: 2.25, rz: 1.3 };
+const PS = 1.45; // prop scale
 const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.01, 0.08, 140), M('#1c1527', { roughness: 0.25, metalness: 0.55 }));
 tableTop.scale.set(TABLE.rx, 1, TABLE.rz);
 tableTop.position.y = -0.04;
@@ -207,8 +208,8 @@ clearPane();
 
 // ---------- the arm, hung from the ceiling ----------
 const S = V(-0.72, 1.4, -0.78); // shoulder, hung from the upper left
-const L1 = 1.1;
-const L2 = 1.04;
+const L1 = 1.36;
+const L2 = 1.28;
 const HS = 1.35; // claw scale
 const TOOL = 0.24 * HS; // wrist centre to laser aperture
 // fixed column + flange
@@ -409,15 +410,16 @@ const wires = [
 // ---------- props: one per project ----------
 const props = [];
 function addProp(g, pos, name, desc, rot = 0) {
+  g.scale.setScalar(PS);
   g.position.copy(pos);
   g.rotation.y = rot;
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   scene.add(g);
-  const pad = new THREE.Mesh(new THREE.RingGeometry(0.13, 0.136, 64), glow(1.2, C.soft));
+  const pad = new THREE.Mesh(new THREE.RingGeometry(0.13 * PS, 0.136 * PS, 64), glow(1.2, C.soft));
   pad.rotation.x = -Math.PI / 2;
   pad.position.set(pos.x, 0.002, pos.z);
   scene.add(pad);
-  props.push({ g, pos: pos.clone(), name, desc, pad, top: g.userData.top ?? 0.12 });
+  props.push({ g, pos: pos.clone(), name, desc, pad, top: (g.userData.top ?? 0.12) * PS });
 }
 function solarCar() {
   const g = new THREE.Group();
@@ -589,13 +591,13 @@ const mini = turbine();
 const wake = wakeUpArm();
 const bn = bridgeNow();
 const mag = magnet();
-addProp(solarCar(), V(-0.95, 0, 0.18), 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5);
-addProp(mini, V(-0.58, 0, -0.32), 'Yaw stack redesign', 'WATurbine · structural', 0.2);
-addProp(wake, V(-0.3, 0, 0.42), 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3);
-addProp(bn, V(0.32, 0, 0.42), 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3);
-addProp(mag, V(0.6, 0, -0.3), 'MagNet', 'Physics-informed field mapping', -0.4);
-addProp(yarnBall(), V(0.96, 0, 0.16), 'About me', 'Crochet, skiing, vintage, sustainability', 0);
-addProp(filmCamera(), V(0.02, 0, 0.66), 'Contact', 'Say hi', -0.1);
+addProp(solarCar(), V(-1.22, 0, 0.18), 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5);
+addProp(mini, V(-0.78, 0, -0.38), 'Yaw stack redesign', 'WATurbine · structural', 0.2);
+addProp(wake, V(-0.55, 0, 0.46), 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3);
+addProp(bn, V(0.55, 0, 0.46), 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3);
+addProp(mag, V(0.78, 0, -0.38), 'MagNet', 'Physics-informed field mapping', -0.4);
+addProp(yarnBall(), V(1.22, 0, 0.18), 'About me', 'Crochet, skiing, vintage, sustainability', 0);
+addProp(filmCamera(), V(0, 0, 0.66), 'Contact', 'Say hi', -0.1);
 
 // ---------- IK ----------
 const state = { yaw: 0, j2: 0, j3: 0, j4: 0 };
@@ -876,18 +878,18 @@ function tick() {
       ray.setFromCamera(ndc, camera);
       if (ray.ray.intersectPlane(plane, hit)) {
         aim = hit.clone();
-        let best = 0.2;
+        let best = 0.28;
         for (const p of props) { const d = Math.hypot(p.pos.x - hit.x, p.pos.z - hit.z); if (d < best) { best = d; hovered = p; } }
       }
     }
-    if (hovered) goal.set(hovered.pos.x, hovered.top + 0.06, hovered.pos.z);
+    if (hovered) goal.set(hovered.pos.x, hovered.top + 0.015, hovered.pos.z);
     else if (aim) {
       const nx = THREE.MathUtils.clamp(aim.x / TABLE.rx, -1, 1);
       const nz = THREE.MathUtils.clamp(aim.z / TABLE.rz, -1, 1);
       const n = Math.hypot(nx, nz);
       const s = n > 0.95 ? 0.95 / n : 1;
-      goal.set(nx * s * TABLE.rx, 0.22, nz * s * TABLE.rz);
-    } else goal.set(Math.sin(t * 0.35) * 0.7, 0.26 + Math.sin(t * 0.8) * 0.05, 0.12 + Math.cos(t * 0.35) * 0.25);
+      goal.set(nx * s * TABLE.rx, 0.3, nz * s * TABLE.rz);
+    } else goal.set(Math.sin(t * 0.35) * 1.1, 0.34 + Math.sin(t * 0.8) * 0.05, 0.3 + Math.cos(t * 0.35) * 0.35);
     goalDir.set(0, -1, 0);
   } else {
     goal.set(0.2, 0.9, 0.1);
@@ -926,7 +928,7 @@ function tick() {
   // label
   if (tag) {
     if (hovered) {
-      const s = V(hovered.pos.x, 0, hovered.pos.z + 0.14).project(camera);
+      const s = V(hovered.pos.x, 0, hovered.pos.z + 0.2).project(camera);
       tag.style.transform = `translate(${((s.x + 1) / 2) * stage.clientWidth}px, ${((1 - s.y) / 2) * stage.clientHeight}px)`;
       tag.querySelector('b').textContent = hovered.name;
       tag.querySelector('span').textContent = hovered.desc;
