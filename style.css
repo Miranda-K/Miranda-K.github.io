@@ -208,9 +208,38 @@ tbody tr:hover { background: var(--ink-faint); }
 body.no-webgl .view { display: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .draw * { transition: none !important; } }
 
-@media (max-width: 900px) {
-  .hero .sheet-grid { display: flex; flex-direction: column; }
-  .hero .intro { display: contents; }
-  .hero .notes-wrap { order: 3; }
-  .hero .view { order: 2; }
-}
+/* cover */
+.cover-right { display: flex; flex-direction: column; gap: 22px; justify-content: center; position: relative; z-index: 3; }
+.status { font: 13px var(--mono); color: var(--ink-dim); display: flex; align-items: center; gap: 10px; }
+.status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.drawing-index td:first-child { width: 48px; }
+.drawing-index td:last-child { font: 12.5px var(--mono); color: var(--ink-dim); text-transform: uppercase; }
+.drawing-index a { text-decoration: none; font-weight: 600; }
+.drawing-index tr { cursor: pointer; }
+.drawing-index tr:hover a { color: var(--accent); }
+
+/* real photos and CAD, printed like a cyanotype; hover shows the original */
+.fig { margin: 0; }
+.fig.cyan { position: relative; border: 1.5px solid var(--ink); background: var(--paper); overflow: hidden; }
+.fig.cyan img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.05); mix-blend-mode: screen; transition: filter .35s, opacity .35s; }
+body.white .fig.cyan img { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.1) sepia(.35) hue-rotate(180deg) saturate(1.6); }
+.fig.cyan:hover img, .fig.cyan:focus-within img { filter: none; mix-blend-mode: normal; }
+.fig.cyan::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--ink-faint); pointer-events: none; }
+.fig figcaption { position: absolute; left: 0; bottom: 0; right: 0; padding: 6px 10px; font: 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; background: var(--paper); border-top: 1.5px solid var(--ink); color: var(--ink); }
+.fig figcaption b { color: var(--accent); margin-right: 6px; }
+.fig.wide { aspect-ratio: 16 / 8.5; }
+.figs { display: grid; gap: 16px; margin-top: 30px; }
+.figs .fig { aspect-ratio: 1 / 0.92; }
+.figs.four { grid-template-columns: repeat(4, 1fr); }
+.figs.two { grid-template-columns: repeat(2, minmax(0, 340px)); }
+.figs.two-one { grid-template-columns: 1.6fr 1fr; align-items: start; }
+.figs.two-one .fig:first-child { aspect-ratio: 16 / 10; }
+.figs.two-one .fig:last-child { aspect-ratio: 16 / 7; }
+.figs.two .fig img { object-fit: contain; }
+.figs.four .fig:nth-child(n+3) img { object-fit: contain; }
+.card-img { height: 130px; margin-bottom: 12px; }
+@media (max-width: 900px) { .figs.four { grid-template-columns: 1fr 1fr; } .figs.two, .figs.two-one { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .figs.two-one { grid-template-columns: 1fr; } }
+.sheet.hero { padding-bottom: 200px; }
+@media (max-width: 760px) { .sheet.hero { padding-bottom: 250px; } }

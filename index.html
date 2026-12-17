@@ -21,7 +21,7 @@
 <nav class="nav">
   <a class="mark" href="#me">MK</a>
   <ol class="index">
-    <li><a href="#me"><span>01</span> Me</a></li>
+    <li><a href="#me"><span>01</span> Cover</a></li>
     <li><a href="#brake"><span>02</span> Brake</a></li>
     <li><a href="#yaw"><span>03</span> Turbine</a></li>
     <li><a href="#arm"><span>04</span> Arm</a></li>
@@ -32,42 +32,46 @@
   <button id="paper" class="paper" aria-pressed="false" title="Switch between blueprint and white paper">BLUE / WHITE</button>
 </nav>
 
-<!-- ============ SHEET 01 · ME ============ -->
+<!-- ============ SHEET 01 · COVER ============ -->
 <section class="sheet hero" id="me">
   <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
   <div class="sheet-grid">
     <div class="intro">
-      <div class="label">DWG MK-001 · GENERAL ARRANGEMENT</div>
+      <div class="label">DWG MK-001 · COVER SHEET</div>
       <h1>Miranda<br>Kong</h1>
-      <p class="lede">Mechatronics engineering student at the University of Waterloo. I like automating mechanical things, and I learn fastest by building them: find the root cause in real hardware, then design a fix I can test.</p>
+      <p class="lede">Mechatronics engineering student at the University of Waterloo, on the Midnight Sun solar car and WATurbine design teams. I like automating mechanical things, and I learn fastest by building them: find the root cause in real hardware, then design a fix I can test.</p>
       <div class="actions">
         <a class="btn solid" href="mailto:m26kong@uwaterloo.ca">Email me</a>
         <a class="btn" href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Miranda-K" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <div class="notes-wrap">
-        <div class="label">NOTES</div>
-        <ol class="notes">
-          <li data-anchor="head">Mechatronics Engineering (Co-op), University of Waterloo, class of 2031.</li>
-          <li data-anchor="hoodie">Design teams: Midnight Sun Solar Car (dynamics) and WATurbine (yaw mechanism).</li>
-          <li data-anchor="wrench">SolidWorks, Fusion 360, FEA, 3D printing, laser cutting.</li>
-          <li data-anchor="hand">C++, Python, Java, TypeScript. Arduino, Raspberry Pi, KiCad.</li>
-          <li data-anchor="shoe">Looking for a Summer 2027 co-op in mechanical, robotics or embedded work.</li>
-        </ol>
-      </div>
+      <p class="status"><span class="dot"></span>Open to a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
     </div>
-    <div class="view tall" aria-label="Line drawing of Miranda. Drag to rotate.">
-      <div class="balloons"><svg></svg></div>
-      <div class="view-hint">DRAG TO ROTATE · HOVER TO SAY HI</div>
+    <div class="cover-right">
+      <figure class="fig cyan wide">
+        <img src="img/msxvi.jpg" alt="MSXVI, the Midnight Sun solar car, at competition">
+        <figcaption><b>FIG. 1</b> MSXVI, Midnight Sun Solar Car (team photo)</figcaption>
+      </figure>
+      <table class="drawing-index">
+        <thead><tr><th>DWG</th><th>TITLE</th><th>TEAM / CONTEXT</th></tr></thead>
+        <tbody>
+          <tr data-href="#brake"><td>02</td><td><a href="#brake">Parking brake mount</a></td><td>Midnight Sun</td></tr>
+          <tr data-href="#yaw"><td>03</td><td><a href="#yaw">Yaw stack redesign</a></td><td>WATurbine</td></tr>
+          <tr data-href="#arm"><td>04</td><td><a href="#arm">Wake-Up Arm</a></td><td>MTE 100 / 121</td></tr>
+          <tr data-href="#bridgenow"><td>05</td><td><a href="#bridgenow">BridgeNow CO₂ loop</a></td><td>CMI Tech</td></tr>
+          <tr data-href="#library"><td>06</td><td><a href="#library">Parts library</a></td><td>6 more builds</td></tr>
+          <tr data-href="#history"><td>07</td><td><a href="#history">Revision history + BOM</a></td><td>Experience, skills</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
   <div class="titleblock">
     <div class="tb-name"><span>DRAWN BY</span>MIRANDA KONG</div>
-    <div><span>SCALE</span>1:10</div>
+    <div><span>SCALE</span>NTS</div>
     <div><span>SHEET</span>01 / 07</div>
     <div class="tb-wide"><span>CONTACT</span><a href="mailto:m26kong@uwaterloo.ca">m26kong@uwaterloo.ca</a></div>
     <div><span>REV</span>2026</div>
-    <div><span>UNITS</span>m</div>
+    <div><span>UNITS</span>mm</div>
   </div>
 </section>
 
@@ -97,6 +101,12 @@
       </ol>
       <p class="small">Made the SolidWorks drawings, prototyped the part and presented it at the design review. <span class="amber">Amber</span> = my design.</p>
     </aside>
+  </div>
+  <div class="figs four">
+    <figure class="fig cyan"><img src="img/brake-original.jpg" alt="The original lever mount in the car" loading="lazy"><figcaption><b>FIG. 2-A</b> Original lever mount in the car</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-assembly.jpg" alt="SolidWorks assembly with the new mount in red clamped to the chassis bar and seat rib" loading="lazy"><figcaption><b>FIG. 2-B</b> New mount in the chassis (CAD)</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-bottom.jpg" alt="CAD of the 3D-printed bottom mount" loading="lazy"><figcaption><b>FIG. 2-C</b> Printed bottom mount</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-top.jpg" alt="CAD of the top block" loading="lazy"><figcaption><b>FIG. 2-D</b> Top block</figcaption></figure>
   </div>
   <div class="titleblock compact"><div><span>DWG</span>MK-002</div><div><span>SHEET</span>02 / 07</div><div><span>MATL</span>PETG</div></div>
 </section>
@@ -156,6 +166,10 @@
       <p class="small">C++ control: 5° scan steps, timeouts and current-based jam detection on every move. I wrote the wake-check game. <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">Code ↗</a></p>
     </aside>
   </div>
+  <div class="figs two">
+    <figure class="fig cyan"><img src="img/arm-carriage-motor.jpg" alt="CAD of the printed extension carriage with its motor" loading="lazy"><figcaption><b>FIG. 4-A</b> Extension carriage with motor (CAD)</figcaption></figure>
+    <figure class="fig cyan"><img src="img/arm-carriage.jpg" alt="CAD of the printed extension carriage" loading="lazy"><figcaption><b>FIG. 4-B</b> PETG carriage (CAD)</figcaption></figure>
+  </div>
   <div class="titleblock compact"><div><span>DWG</span>MK-004</div><div><span>SHEET</span>04 / 07</div><div><span>MATL</span>PETG / ACRYLIC</div></div>
 </section>
 
@@ -203,6 +217,10 @@
     <p>Closed the loop with downlink RPC to real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p>
     <p>Containerized a 5-service Docker stack with health checks and idempotent provisioning. <a href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">Code ↗</a></p>
   </div>
+  <div class="figs two-one">
+    <figure class="fig cyan"><img src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow" loading="lazy"><figcaption><b>FIG. 5-A</b> Live air-quality dashboard</figcaption></figure>
+    <figure class="fig cyan"><img src="img/bridgenow-docker.jpg" alt="The five-service Docker stack" loading="lazy"><figcaption><b>FIG. 5-B</b> 5-service Docker stack</figcaption></figure>
+  </div>
   <div class="titleblock compact"><div><span>DWG</span>MK-005</div><div><span>SHEET</span>05 / 07</div><div><span>TYPE</span>SCHEMATIC</div></div>
 </section>
 
@@ -215,7 +233,7 @@
   </header>
   <div class="parts">
     <article class="partcard draw">
-      <svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="50" rx="18" ry="6"/><ellipse cx="80" cy="44" rx="18" ry="6"/><ellipse cx="80" cy="56" rx="18" ry="6"/><path class="thin" d="M80,40 C30,0 30,100 80,60 M80,40 C130,0 130,100 80,60 M80,40 C10,-20 10,120 80,60 M80,40 C150,-20 150,120 80,60"/></svg>
+      <figure class="fig cyan card-img"><img src="img/magnet-render.jpg" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy"></figure>
       <div class="pn">P-01</div><h3>MagNet field mapping</h3>
       <div class="meta">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</div>
       <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests.</p>

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createStage, View, readPalette, setHighlight } from './engine.js';
-import { buildMe, buildBrake, buildYaw, buildArm } from './models.js';
+import { buildBrake, buildYaw, buildArm } from './models.js';
 
 const canvas = document.getElementById('gl');
 let stage;
@@ -86,36 +86,10 @@ function setupBalloons(view, sheet) {
   };
 }
 
-// ---------- sheet 1: me ----------
-{
-  const sheet = document.getElementById('me');
-  const el = sheet.querySelector('.view');
-  const model = buildMe();
-  const view = new View(el, model, { zoom: 1.22, elevation: 0.18, azimuth: 0.35 });
-  stage.views.push(view);
-  const balloons = setupBalloons(view, sheet);
-  const born = performance.now();
-  el.addEventListener('pointerenter', () => { model.wave.want = 1; });
-  el.addEventListener('pointerleave', () => { model.wave.want = 0; });
-  el.addEventListener('click', () => {
-    model.wave.want = 1;
-    clearTimeout(el._w);
-    el._w = setTimeout(() => { model.wave.want = 0; }, 1800);
-  });
-  view.update = (t, dt, onScreen) => {
-    if (!onScreen) return;
-    const k = clamp01((performance.now() - born) / 2600);
-    view.reveal = reduced ? 1 : ease(k);
-    model.pose(t, dt);
-    // turntable: slow spin that drifts back toward facing you
-    if (!view.spin.dragging) {
-      const target = Math.round(view.spin.yaw / (Math.PI * 2)) * Math.PI * 2;
-      view.spin.yaw += (target - view.spin.yaw) * Math.min(1, dt * 0.25) + (reduced ? 0 : Math.sin(t * 0.35) * 0.0025);
-    }
-    view.applySpin(dt);
-  };
-  view.afterRender = () => balloons(clamp01((view.reveal - 0.6) * 3));
-}
+// ---------- cover: drawing index rows are clickable ----------
+document.querySelectorAll('.drawing-index tr[data-href]').forEach((tr) => {
+  tr.addEventListener('click', () => document.querySelector(tr.dataset.href)?.scrollIntoView({ behavior: 'smooth' }));
+});
 
 // ---------- project sheets: draw in, then assemble, as you scroll ----------
 function projectSheet(id, build, opts = {}) {
