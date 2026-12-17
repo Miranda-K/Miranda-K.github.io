@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miranda Kong · Mechatronics Engineering</title>
+  <meta name="description" content="Miranda Kong, Mechatronics Engineering student at the University of Waterloo. A portfolio drawn as a set of engineering drawings.">
+  <meta property="og:title" content="Miranda Kong · Mechatronics Engineering">
+  <meta property="og:description" content="Mechanical design, robotics, embedded systems and IoT projects, drawn as a set of engineering drawings.">
+  <meta property="og:image" content="https://miranda-k.github.io/img/og.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231c4f8c'/><rect x='8' y='8' width='84' height='84' fill='none' stroke='white' stroke-width='4'/><text x='50' y='64' font-size='40' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'>MK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<nav class="nav">
+  <a class="mark" href="#me">MK</a>
+  <ol class="index">
+    <li><a href="#me"><span>01</span> Cover</a></li>
+    <li><a href="#brake"><span>02</span> Brake</a></li>
+    <li><a href="#yaw"><span>03</span> Turbine</a></li>
+    <li><a href="#arm"><span>04</span> Arm</a></li>
+    <li><a href="#bridgenow"><span>05</span> IoT</a></li>
+    <li><a href="#library"><span>06</span> More</a></li>
+    <li><a href="#history"><span>07</span> History</a></li>
+  </ol>
+  <button id="paper" class="paper" aria-pressed="false" title="Switch between blueprint and white paper">BLUE / WHITE</button>
+</nav>
+
+<!-- ============ SHEET 01 · COVER ============ -->
+<section class="sheet hero" id="me">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <div class="sheet-grid">
+    <div class="intro">
+      <div class="label">DWG MK-001 · COVER SHEET</div>
+      <h1>Miranda<br>Kong</h1>
+      <p class="lede">Mechatronics engineering student at the University of Waterloo, on the Midnight Sun solar car and WATurbine design teams. I like automating mechanical things, and I learn fastest by building them: find the root cause in real hardware, then design a fix I can test.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:m26kong@uwaterloo.ca">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Miranda-K" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="status"><span class="dot"></span>Open to a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
+    </div>
+    <div class="cover-right">
+      <figure class="fig cyan wide">
+        <img src="img/msxvi.jpg" alt="MSXVI, the Midnight Sun solar car, at competition">
+        <figcaption><b>FIG. 1</b> MSXVI, Midnight Sun Solar Car (team photo)</figcaption>
+      </figure>
+      <table class="drawing-index">
+        <thead><tr><th>DWG</th><th>TITLE</th><th>TEAM / CONTEXT</th></tr></thead>
+        <tbody>
+          <tr data-href="#brake"><td>02</td><td><a href="#brake">Parking brake mount</a></td><td>Midnight Sun</td></tr>
+          <tr data-href="#yaw"><td>03</td><td><a href="#yaw">Yaw stack redesign</a></td><td>WATurbine</td></tr>
+          <tr data-href="#arm"><td>04</td><td><a href="#arm">Wake-Up Arm</a></td><td>MTE 100 / 121</td></tr>
+          <tr data-href="#bridgenow"><td>05</td><td><a href="#bridgenow">BridgeNow CO₂ loop</a></td><td>CMI Tech</td></tr>
+          <tr data-href="#library"><td>06</td><td><a href="#library">Parts library</a></td><td>6 more builds</td></tr>
+          <tr data-href="#history"><td>07</td><td><a href="#history">Revision history + BOM</a></td><td>Experience, skills</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div class="tb-name"><span>DRAWN BY</span>MIRANDA KONG</div>
+    <div><span>SCALE</span>NTS</div>
+    <div><span>SHEET</span>01 / 07</div>
+    <div class="tb-wide"><span>CONTACT</span><a href="mailto:m26kong@uwaterloo.ca">m26kong@uwaterloo.ca</a></div>
+    <div><span>REV</span>2026</div>
+    <div><span>UNITS</span>mm</div>
+  </div>
+</section>
+
+<!-- ============ SHEET 02 · BRAKE ============ -->
+<section class="sheet" id="brake">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-002 · MIDNIGHT SUN SOLAR CAR · DYNAMICS · FALL 2026</div>
+    <h2>Parking brake mount</h2>
+  </header>
+  <div class="sheet-grid">
+    <div class="view" aria-label="Exploded line drawing of the brake lever mount. Drag to rotate.">
+      <div class="balloons"><svg></svg></div>
+      <button class="btn small explode" data-explode>EXPLODE ⇲</button>
+    </div>
+    <aside class="margin">
+      <h3>Problem</h3>
+      <p>At the last competition, MSXVI's parking brake barely held the required 10% of the car's weight.</p>
+      <h3>Root cause</h3>
+      <p>We checked 4 failure modes on the actuation side. The lever mount was slipping along the single chassis bar it clamped to, putting slack into the cable.</p>
+      <h3>Notes</h3>
+      <ol class="notes">
+        <li data-anchor="mount" data-part="mount"><b>New drop-in 3D-printed bottom mount.</b> No permanent changes to the chassis or body.</li>
+        <li data-anchor="rib" data-part="rib">The seat rib acts as a hard stop, so the mount can't translate.</li>
+        <li data-anchor="bolts" data-part="bolts">Two bolts sandwich the pillar to stop rotation: all 6 DOF constrained.</li>
+        <li data-anchor="lever" data-part="lever">Original lever and top block reused with parts the team already had.</li>
+      </ol>
+      <p class="small">Made the SolidWorks drawings, prototyped the part and presented it at the design review. <span class="amber">Amber</span> = my design.</p>
+    </aside>
+  </div>
+  <div class="figs four">
+    <figure class="fig cyan"><img src="img/brake-original.jpg" alt="The original lever mount in the car" loading="lazy"><figcaption><b>FIG. 2-A</b> Original lever mount in the car</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-assembly.jpg" alt="SolidWorks assembly with the new mount in red clamped to the chassis bar and seat rib" loading="lazy"><figcaption><b>FIG. 2-B</b> New mount in the chassis (CAD)</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-bottom.jpg" alt="CAD of the 3D-printed bottom mount" loading="lazy"><figcaption><b>FIG. 2-C</b> Printed bottom mount</figcaption></figure>
+    <figure class="fig cyan"><img src="img/brake-top.jpg" alt="CAD of the top block" loading="lazy"><figcaption><b>FIG. 2-D</b> Top block</figcaption></figure>
+  </div>
+  <div class="titleblock compact"><div><span>DWG</span>MK-002</div><div><span>SHEET</span>02 / 07</div><div><span>MATL</span>PETG</div></div>
+</section>
+
+<!-- ============ SHEET 03 · YAW ============ -->
+<section class="sheet" id="yaw">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-003 · WATURBINE · STRUCTURAL, YAW MECHANISM · FALL 2026 TO PRESENT</div>
+    <h2>Yaw stack redesign</h2>
+  </header>
+  <div class="sheet-grid flip">
+    <aside class="margin">
+      <h3>Problem</h3>
+      <p>Bolts in the turbine's yaw stack kept loosening under vibration.</p>
+      <h3>Root cause</h3>
+      <p>Tracing the load paths showed the through-bolts were carrying shear across five stacked interfaces. Bolts are meant to clamp; taking shear, the joint slips a little every cycle and the preload walks away.</p>
+      <h3>Notes</h3>
+      <ol class="notes">
+        <li data-anchor="pins" data-part="pins"><b>Match-drilled steel dowel pins</b> now carry the shear.</li>
+        <li data-anchor="bolts" data-part="bolts">So the bolts only have to clamp.</li>
+        <li data-anchor="pillow" data-part="pillow">Widened pillow block.</li>
+        <li data-anchor="stop" data-part="stop">New yaw stopping plate.</li>
+        <li data-anchor="gear" data-part="gear">Existing gear and slew bearing reused to keep cost and lead time low.</li>
+      </ol>
+      <p class="small">Led a team of 3. Taught myself meshing to run SolidWorks modal and harmonic FEA on the resonance at 200 to 300 RPM. <span class="amber">Results pending.</span></p>
+    </aside>
+    <div class="view" aria-label="Exploded line drawing of the turbine yaw stack. Drag to rotate.">
+      <div class="balloons"><svg></svg></div>
+      <button class="btn small explode" data-explode>EXPLODE ⇲</button>
+    </div>
+  </div>
+  <div class="titleblock compact"><div><span>DWG</span>MK-003</div><div><span>SHEET</span>03 / 07</div><div><span>MATL</span>STEEL</div></div>
+</section>
+
+<!-- ============ SHEET 04 · ARM ============ -->
+<section class="sheet" id="arm">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-004 · MTE 100 / MTE 121 · GROUP OF 4 · FALL 2026</div>
+    <h2>Wake-Up Arm</h2>
+  </header>
+  <div class="sheet-grid">
+    <div class="view" aria-label="Line drawing of the Wake-Up Arm. Drag to rotate.">
+      <div class="balloons"><svg></svg></div>
+      <button class="btn small explode" data-explode>EXPLODE ⇲</button>
+    </div>
+    <aside class="margin">
+      <p>A silent alarm for Deaf and hard-of-hearing sleepers. It scans for your head with a distance sensor, reaches over and nudges you until you win a short game that proves you're awake.</p>
+      <h3>Notes</h3>
+      <ol class="notes">
+        <li data-anchor="turntable" data-part="turntable">Printed turntable inside a 112T gear driven by a 12T pinion, about 9.33:1.</li>
+        <li data-anchor="worm">Worm into a 48T gear: 48:1 and self-locking, so the arm holds with the motor off.</li>
+        <li data-anchor="counter">About 3 lb of counterweight balances the boom.</li>
+        <li data-anchor="carriage" data-part="carriage">PETG carriage on bearings touching every side of the channel, pulled by a chain loop.</li>
+      </ol>
+      <p class="small">C++ control: 5° scan steps, timeouts and current-based jam detection on every move. I wrote the wake-check game. <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">Code ↗</a></p>
+    </aside>
+  </div>
+  <div class="figs two">
+    <figure class="fig cyan"><img src="img/arm-carriage-motor.jpg" alt="CAD of the printed extension carriage with its motor" loading="lazy"><figcaption><b>FIG. 4-A</b> Extension carriage with motor (CAD)</figcaption></figure>
+    <figure class="fig cyan"><img src="img/arm-carriage.jpg" alt="CAD of the printed extension carriage" loading="lazy"><figcaption><b>FIG. 4-B</b> PETG carriage (CAD)</figcaption></figure>
+  </div>
+  <div class="titleblock compact"><div><span>DWG</span>MK-004</div><div><span>SHEET</span>04 / 07</div><div><span>MATL</span>PETG / ACRYLIC</div></div>
+</section>
+
+<!-- ============ SHEET 05 · BRIDGENOW ============ -->
+<section class="sheet" id="bridgenow">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-005 · CMI TECH · SOFTWARE DEVELOPMENT INTERN · SUMMER 2026</div>
+    <h2>BridgeNow: closing the CO₂ loop</h2>
+  </header>
+  <div class="schematic draw">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="System diagram: LoRaWAN sensors to gateway to the BridgeNow MQTT bridge to ThingsBoard, which sends commands back to the thermostat.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-ink"/></marker>
+      </defs>
+      <g class="blk"><rect x="20" y="40" width="130" height="60" rx="4"/><text x="85" y="68">AM103</text><text x="85" y="86" class="sm">CO₂ · T · RH</text></g>
+      <g class="blk"><rect x="20" y="120" width="130" height="60" rx="4"/><text x="85" y="148">AM307</text><text x="85" y="166" class="sm">CO₂ · TVOC</text></g>
+      <g class="blk"><rect x="20" y="200" width="130" height="60" rx="4"/><text x="85" y="228">AM308</text><text x="85" y="246" class="sm">PM2.5 · PM10</text></g>
+      <text x="85" y="290" class="sm dim">LoRaWAN SENSORS</text>
+      <g class="blk"><rect x="220" y="110" width="130" height="80" rx="4"/><text x="285" y="146">GATEWAY</text><text x="285" y="166" class="sm">LoRaWAN → MQTT</text></g>
+      <g class="blk accent"><rect x="420" y="90" width="170" height="120" rx="4"/><text x="505" y="128">BRIDGENOW</text><text x="505" y="150" class="sm">Python · MQTT</text><text x="505" y="168" class="sm">no 5-sensor limit</text><text x="505" y="186" class="sm">Docker · 5 services</text></g>
+      <g class="blk"><rect x="660" y="90" width="150" height="120" rx="4"/><text x="735" y="128">THINGSBOARD</text><text x="735" y="150" class="sm">dashboards</text><text x="735" y="168" class="sm">rule chains</text></g>
+      <g class="blk"><rect x="850" y="230" width="130" height="110" rx="4"/><text x="915" y="258">THERMOSTAT</text><text x="915" y="290" class="big" id="ppm">760</text><text x="915" y="308" class="sm">ppm CO₂</text><text x="915" y="328" class="sm" id="vent">VENT OFF</text></g>
+      <g transform="translate(915 170)"><g id="fan" class="fan"><circle r="26"/><path d="M0,0 L0,-22 M0,0 L19,11 M0,0 L-19,11"/></g></g>
+      <path class="wire" d="M150,70 C185,70 185,140 220,140" marker-end="url(#arrow)"/>
+      <path class="wire" d="M150,150 L220,150" marker-end="url(#arrow)"/>
+      <path class="wire" d="M150,230 C185,230 185,160 220,160" marker-end="url(#arrow)"/>
+      <path class="wire" d="M350,150 L420,150" marker-end="url(#arrow)"/>
+      <path class="wire" d="M590,150 L660,150" marker-end="url(#arrow)"/>
+      <path class="wire rpc" d="M810,180 C860,180 870,200 900,230" marker-end="url(#arrow)"/>
+      <text x="790" y="236" class="sm dim">DOWNLINK RPC</text>
+      <circle r="4" class="pkt"><animateMotion dur="1.6s" repeatCount="indefinite" path="M150,150 L220,150 L350,150 L420,150"/></circle>
+      <circle r="4" class="pkt"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M590,150 L660,150"/></circle>
+      <circle r="4" class="pkt rpc-pkt"><animateMotion dur="1.2s" repeatCount="indefinite" path="M810,180 C860,180 870,200 900,230"/></circle>
+      <g class="logic"><rect x="420" y="250" width="390" height="100" rx="4"/>
+        <text x="440" y="280" class="lft">IF CO₂ &gt; 1000 ppm → VENTILATE</text>
+        <text x="440" y="304" class="lft">IF CO₂ &lt; 800 ppm → RESTORE</text>
+        <polyline id="spark" points="" transform="translate(700 262)"/>
+        <text x="440" y="334" class="sm lft dim">HYSTERESIS STOPS IT FLICKERING · THIS ONE IS LIVE</text>
+      </g>
+    </svg>
+  </div>
+  <div class="cols3">
+    <p>Built a Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and powering real-time air-quality dashboards for a smart-building client.</p>
+    <p>Closed the loop with downlink RPC to real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p>
+    <p>Containerized a 5-service Docker stack with health checks and idempotent provisioning. <a href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">Code ↗</a></p>
+  </div>
+  <div class="figs two-one">
+    <figure class="fig cyan"><img src="img/bridgenow-dashboard.jpg" alt="ThingsBoard indoor air quality dashboard fed by BridgeNow" loading="lazy"><figcaption><b>FIG. 5-A</b> Live air-quality dashboard</figcaption></figure>
+    <figure class="fig cyan"><img src="img/bridgenow-docker.jpg" alt="The five-service Docker stack" loading="lazy"><figcaption><b>FIG. 5-B</b> 5-service Docker stack</figcaption></figure>
+  </div>
+  <div class="titleblock compact"><div><span>DWG</span>MK-005</div><div><span>SHEET</span>05 / 07</div><div><span>TYPE</span>SCHEMATIC</div></div>
+</section>
+
+<!-- ============ SHEET 06 · PARTS LIBRARY ============ -->
+<section class="sheet" id="library">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-006 · PARTS LIBRARY</div>
+    <h2>More builds</h2>
+  </header>
+  <div class="parts">
+    <article class="partcard draw">
+      <figure class="fig cyan card-img"><img src="img/magnet-render.jpg" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy"></figure>
+      <div class="pn">P-01</div><h3>MagNet field mapping</h3>
+      <div class="meta">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</div>
+      <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests.</p>
+      <a href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">Code ↗</a>
+    </article>
+    <article class="partcard draw">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="80" cy="50" r="8"/><circle class="thin" cx="80" cy="50" r="20"/><circle class="thin" cx="80" cy="50" r="32"/><circle class="thin" cx="80" cy="50" r="44"/></svg>
+      <div class="pn">P-02</div><h3>Ripple</h3>
+      <div class="meta">TypeScript · React · Waterloo WiE Hackathon · Nov 2026</div>
+      <p>Decision support for long-term care that flags drift from each resident's baseline and patterns across residents as explainable hypotheses. <b>Best UX &amp; Design Award.</b></p>
+      <a href="https://github.com/Miranda-K/Ripple" target="_blank" rel="noopener">Code ↗</a>
+    </article>
+    <article class="partcard draw">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="45" y="40" width="70" height="34"/><circle cx="52" cy="80" r="11"/><circle cx="108" cy="80" r="11"/><path d="M55,40 L55,14 L105,14 L105,40"/><path class="thin" d="M115,52 L135,52 M115,62 L135,62"/></svg>
+      <div class="pn">P-03</div><h3>VEX Team 16868C Checkmate</h3>
+      <div class="meta">Builder · programmer · club head · 2022 to 2026</div>
+      <p>Drivetrain, pneumatic and intake subsystems in SolidWorks. <b>Design Award</b> and <b>VEX Worlds quarterfinals</b>. Led a 60+ member club across 6 VEX and FTC teams.</p>
+    </article>
+    <article class="partcard draw">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M35,85 L35,45 L80,20 L125,45 L125,85 Z"/><path class="thin" d="M35,85 L125,85 M55,85 L55,70 M70,85 L70,64 M85,85 L85,68 M100,85 L100,62"/><path d="M80,20 L102,8"/></svg>
+      <div class="pn">P-04</div><h3>Smart greenhouse</h3>
+      <div class="meta">Raspberry Pi · Python · KiCad · Jan 2026</div>
+      <p>Runs itself from live sensor readings: servo-actuated vents, pump-fed irrigation and UV grow lights, on a custom KiCad PCB.</p>
+    </article>
+    <article class="partcard draw">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M80,8 C92,20 92,30 92,40 L92,78 L68,78 L68,40 C68,30 68,20 80,8 Z"/><path d="M68,64 L54,84 L68,80 M92,64 L106,84 L92,80"/><path class="thin" d="M72,86 L80,98 L88,86"/></svg>
+      <div class="pn">P-05</div><h3>Rocketry avionics</h3>
+      <div class="meta">Arduino · sensors · Nov 2025 to Jun 2026</div>
+      <p>Competed at <b>Launch Canada</b> as one of few high school teams. Compared 5 accelerometers across 12+ Arduino bench tests.</p>
+    </article>
+    <article class="partcard draw">
+      <svg viewBox="0 0 160 100" aria-hidden="true"><rect x="20" y="10" width="120" height="80"/><path class="thin" d="M60,10 L60,60 M100,40 L100,90 M20,50 L45,50"/><path d="M32,24 L32,70 L80,70 L80,28 L124,28 L124,78"/><circle cx="124" cy="78" r="4"/></svg>
+      <div class="pn">P-06</div><h3>RoboRoute</h3>
+      <div class="meta">Java · Swing · A* · Jun 2025</div>
+      <p>Led a team of 3 on a hospital wayfinding robot. Wrote the A* pathfinding engine and an animated GUI that reroutes on a new destination.</p>
+      <a href="https://github.com/Miranda-K/RoboRoute" target="_blank" rel="noopener">Code ↗</a>
+    </article>
+  </div>
+  <div class="titleblock compact"><div><span>DWG</span>MK-006</div><div><span>SHEET</span>06 / 07</div><div><span>ITEMS</span>6</div></div>
+</section>
+
+<!-- ============ SHEET 07 · HISTORY + BOM ============ -->
+<section class="sheet" id="history">
+  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+  <header class="sheet-head">
+    <div class="label">DWG MK-007 · REVISION HISTORY AND BILL OF MATERIALS</div>
+    <h2>Experience</h2>
+  </header>
+  <div class="table-wrap">
+    <table class="rev">
+      <thead><tr><th>REV</th><th>DATE</th><th>DESCRIPTION</th></tr></thead>
+      <tbody>
+        <tr><td>E</td><td>Sep 2026 → now</td><td><b>WATurbine</b> · Structural Member, Yaw Mechanism. Vibration loosening diagnosis, dowel-pin redesign, modal and harmonic FEA.</td></tr>
+        <tr><td>D</td><td>Sep 2026 → now</td><td><b>Midnight Sun Solar Car</b> · Dynamics Member. Parking brake root cause and drop-in mount; researched alternative brakes and cable rerouting.</td></tr>
+        <tr><td>C</td><td>Jun → Aug 2026</td><td><b>CMI Tech</b> · Software Development Intern, Toronto. Built BridgeNow (see sheet 05).</td></tr>
+        <tr><td>B</td><td>Sep 2025 → Jul 2026</td><td><b>The Bishop Strachan School</b> · Computer Science Teaching Assistant. The school's only CS TA; mentored 30+ students with custom OOP guides.</td></tr>
+        <tr><td>A</td><td>Jun 2022 → Jul 2026</td><td><b>VEX Robotics 16868C</b> · Builder, programmer, Head of School Robotics Club.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="bom-title">Bill of materials</h2>
+  <div class="table-wrap">
+    <table class="bom">
+      <thead><tr><th>ITEM</th><th>CATEGORY</th><th>PARTS</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Mechanical</td><td>SolidWorks · SolidWorks FEA · Fusion 360 · AutoCAD · engineering drawings · 3D printing · laser cutting</td></tr>
+        <tr><td>2</td><td>Electrical / embedded</td><td>Arduino · Raspberry Pi · VEX V5 / IQ · KiCad · Altium · LTspice · MATLAB</td></tr>
+        <tr><td>3</td><td>Software</td><td>C++ · Python · Java · C# · TypeScript · Git · Docker · MQTT · LoRaWAN · PostgreSQL</td></tr>
+        <tr><td>4</td><td>Awards</td><td>President's Scholarship of Distinction · RealNetworks Women in Tech Scholarship · Governor General's Medal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="titleblock final">
+    <div class="tb-name"><span>DRAWN BY</span>MIRANDA KONG</div>
+    <div class="tb-wide"><span>CONTACT</span><a href="mailto:m26kong@uwaterloo.ca">m26kong@uwaterloo.ca</a></div>
+    <div><span>LINKEDIN</span><a href="https://linkedin.com/in/m1randa-kong" target="_blank" rel="noopener">m1randa-kong</a></div>
+    <div><span>GITHUB</span><a href="https://github.com/Miranda-K" target="_blank" rel="noopener">Miranda-K</a></div>
+    <div><span>STATUS</span>OPEN TO SUMMER 2027 CO-OP</div>
+    <div><span>SHEET</span>07 / 07</div>
+  </footer>
+</section>
+
+<noscript><style>.view { display: none; }</style></noscript>
+</body>
+</html>
