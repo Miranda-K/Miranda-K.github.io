@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miranda Kong · robot arm prototype</title>
+<meta name="claude:search" content="A prototype personal website hero: a pink vintage-style desk robot arm writes a name in cursive with a pen, then follows the cursor using inverse kinematics. A retro teach pendant shows live joint angles. Robotics portfolio, interactive 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7dfe3;--ink:#3b1d2b;--rose:#e7849b;--blush:#f4b8c4;--cream:#fbf1e4;--cherry:#9d1c36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.stage{position:relative;height:100svh;min-height:560px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1s}
+body.ready canvas{opacity:1}
+.top{position:absolute;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.top b{font:700 15px "DM Sans";letter-spacing:.02em}
+.top nav{display:flex;gap:20px;font-size:15px;pointer-events:auto}
+.top nav a{color:var(--ink);text-decoration:none;opacity:.75}.top nav a:hover{opacity:1;color:var(--cherry)}
+.sub{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .8s .2s,transform .8s .2s;pointer-events:none}
+body.written .sub{opacity:1;transform:none}
+.sub p{margin:0;font-size:18px}
+.sub .links{display:flex;gap:10px;justify-content:center;margin-top:14px;pointer-events:auto}
+.sub a{font-weight:700;font-size:15px;color:var(--cream);background:var(--cherry);padding:11px 20px;border-radius:999px;text-decoration:none}
+.sub a.ghost{background:transparent;color:var(--cherry);box-shadow:inset 0 0 0 2px var(--cherry)}
+.pendant{position:absolute;right:26px;bottom:26px;width:214px;background:var(--rose);border-radius:22px 22px 26px 26px;padding:14px 14px 16px;box-shadow:0 14px 30px rgba(120,30,60,.25),inset 0 -5px 0 rgba(0,0,0,.08)}
+.pendant .lbl{display:flex;justify-content:space-between;font:500 11px "DM Mono",monospace;color:#fff;letter-spacing:.06em;margin-bottom:8px}
+.screen{background:#2b1b22;color:#ffd7e0;border-radius:10px;padding:10px 12px;font:500 13px/1.7 "DM Mono",monospace;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+.screen div{display:flex;justify-content:space-between;white-space:pre}
+.screen .m{color:#9ff0c0;border-bottom:1px dashed rgba(255,215,224,.3);margin-bottom:4px;padding-bottom:2px}
+.keys{display:flex;gap:8px;margin-top:12px;align-items:center}
+.keys button{flex:1;font:700 12px "DM Sans";border:0;border-radius:999px;padding:10px 0;background:var(--cream);color:var(--cherry);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.estop{width:34px;height:34px;flex:none!important;border-radius:50%!important;background:var(--cherry)!important;box-shadow:0 0 0 4px #f2c94c,0 3px 0 4px rgba(0,0,0,.15)!important}
+.note{position:absolute;left:28px;bottom:26px;max-width:260px;font-size:13px;opacity:.7}
+@media(max-width:700px){.sub p{font-size:14px;padding:0 20px}.sub .links a{padding:9px 16px;font-size:14px}.pendant{transform:scale(.62);transform-origin:bottom right;right:12px;bottom:12px}.note{display:none}.sub{bottom:22%}.top nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="arm" aria-label="A pink robot arm writes Miranda Kong with a pen, then follows your cursor"></canvas>
+  <div class="top"><b>MK</b><nav><a href="#">Projects</a><a href="#">Experience</a><a href="#">About</a><a href="#">Contact</a></nav></div>
+  <div class="sub">
+    <p>Mechatronics Engineering · University of Waterloo</p>
+    <div class="links"><a href="#">See my projects</a><a class="ghost" href="#">Say hi</a></div>
+  </div>
+  <div class="pendant" aria-label="Teach pendant showing live joint angles">
+    <div class="lbl"><span>MK-ARM 01</span><span>TEACH</span></div>
+    <div class="screen">
+      <div class="m"><span>MODE</span><span id="mode">BOOT</span></div>
+      <div><span>J1 base </span><span id="j1">0.0°</span></div>
+      <div><span>J2 shldr</span><span id="j2">0.0°</span></div>
+      <div><span>J3 elbow</span><span id="j3">0.0°</span></div>
+      <div><span>J4 wrist</span><span id="j4">0.0°</span></div>
+    </div>
+    <div class="keys"><button id="again">Write again</button><button class="estop" aria-label="Stop" title="Stop"></button></div>
+  </div>
+  <p class="note">Prototype. Move your mouse and the arm follows it, solving its joint angles live.</p>
+</div>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
