@@ -945,6 +945,29 @@ function carry() {
   p.g.position.set(tip.x, tip.y - gripY(p), tip.z);
 }
 
+// ---------- nav: links work without JS (they jump to the plain sections); with JS they drive the scene ----------
+let flash = 0; // seconds left of the "here are the projects" pad pulse
+function toHero(then) {
+  const go = () => { if (stage.getBoundingClientRect().top > -4) then(); else requestAnimationFrame(go); };
+  if (stage.getBoundingClientRect().top < -4) {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  go();
+}
+const NAV = {
+  '#projects': () => { closePanel(); finishWriting(); flash = 2.4; },
+  '#experience': () => openProp('experience'),
+  '#about': () => openProp('about'),
+  '#contact': () => openProp('contact'),
+};
+stage.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  const fn = a && NAV[a.getAttribute('href')];
+  if (!fn) return;
+  e.preventDefault();
+  toHero(fn);
+});
+
 // ---------- HUD ----------
 const $ = (id) => document.getElementById(id);
 const tag = $('tag');
@@ -1019,10 +1042,12 @@ function tick() {
     spotLight.position.copy(P.T).addScaledVector(paneN, -0.05);
   }
   // pads + props
-  for (const p of props) {
-    const target = p === hovered || p === held?.p ? 3.2 : 1.0;
+  flash = Math.max(0, flash - dt);
+  props.forEach((p, i) => {
+    const pulse = flash > 0 ? 1 + 2.2 * Math.max(0, Math.sin(flash * 8 - i * 0.7)) : 1.0;
+    const target = p === hovered || p === held?.p ? 3.2 : pulse;
     p.pad.material.emissiveIntensity += (target - p.pad.material.emissiveIntensity) * Math.min(1, dt * 8);
-  }
+  });
   mini.userData.rotor.rotation.z += dt * 2.2;
   wake.userData.spin.rotation.y = Math.sin(t * 0.6) * 0.9;
   bn.userData.led.visible = Math.sin(t * 5) > -0.3;
