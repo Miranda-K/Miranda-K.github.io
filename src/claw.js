@@ -162,7 +162,9 @@ const PANE = { w: 1.5, h: 0.46, c: V(0, 1.12, 0.5) };
 const paneN = V().subVectors(CAM.pos, PANE.c).normalize(); // faces the camera
 const paneR = V().crossVectors(UP, paneN).normalize();
 const paneU = V().crossVectors(paneN, paneR).normalize();
-const paneAt = (lx, ly, dz = 0) => PANE.c.clone().addScaledVector(paneR, lx).addScaledVector(paneU, ly).addScaledVector(paneN, dz);
+// phones get a bigger name, lifted clear of the table (k = scale, up = shift along the glass)
+const PV = { k: 1, up: 0 };
+const paneAt = (lx, ly, dz = 0) => PANE.c.clone().addScaledVector(paneR, lx * PV.k).addScaledVector(paneU, ly * PV.k + PV.up).addScaledVector(paneN, dz);
 const IW = 2048;
 const IH = Math.round(IW * PANE.h / PANE.w);
 const mk = () => { const c = document.createElement('canvas'); c.width = IW; c.height = IH; return [c, c.getContext('2d')]; };
@@ -643,13 +645,13 @@ const bn = bridgeNow();
 const mag = magnet();
 // id matches data-prop on the page content; wide = laptop layout, narrow = phone layout (x, z)
 const PROPS = [
-  ['brake', solarCar(), [-1.22, 0.18], [-0.62, 0.3], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
-  ['yaw', mini, [-0.78, -0.38], [-0.42, -0.3], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
-  ['wake', wake, [-0.55, 0.46], [-0.3, 0.72], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
-  ['bridgenow', bn, [0.55, 0.46], [0.3, 0.72], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
-  ['magnet', mag, [0.78, -0.38], [0.42, -0.3], 'MagNet', 'Physics-informed field mapping', -0.4],
-  ['about', yarnBall(), [1.22, 0.18], [0.62, 0.3], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
-  ['contact', filmCamera(), [0, 0.66], [0, 1.0], 'Contact', 'Say hi', -0.1],
+  ['brake', solarCar(), [-1.22, 0.18], [-0.46, 0.05], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
+  ['yaw', mini, [-0.78, -0.38], [-0.4, -0.6], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
+  ['wake', wake, [-0.55, 0.46], [-0.3, 0.52], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
+  ['bridgenow', bn, [0.55, 0.46], [0.3, 0.52], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
+  ['magnet', mag, [0.78, -0.38], [0.4, -0.6], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['about', yarnBall(), [1.22, 0.18], [0.46, 0.05], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
+  ['contact', filmCamera(), [0, 0.66], [0, 0.95], 'Contact', 'Say hi', -0.1],
 ];
 for (const [id, g, wide, , name, desc, rot] of PROPS) {
   addProp(g, V(wide[0], 0, wide[1]), name, desc, rot);
@@ -934,7 +936,7 @@ stage.addEventListener('click', (e) => {
 // ---------- picking up a project ----------
 // phases: reach (move above it) -> close (grip) -> lift (carry toward the camera, panel open) -> back (carry home) -> release
 let held = null;
-const LIFT = { wide: V(-0.5, 1.22, 1.3), narrow: V(0, 1.75, 1.45) };
+const LIFT = { wide: V(-0.5, 1.22, 1.3), narrow: V(0, 1.68, 0.45) };
 // held objects are scaled toward a common height as they come toward the camera (small ones grow, tall ones shrink)
 const holdScale = (p) => THREE.MathUtils.clamp(0.32 / p.top, 0.55, 1.5);
 const gripY = (p) => p.top * (p.k ?? 1) + 0.015;
@@ -1031,10 +1033,13 @@ function resize() {
   composer.setSize(w, h);
   camera.aspect = w / h;
   narrow = w / h < 1;
-  camera.fov = narrow ? 66 : 38;
-  const tgt = narrow ? CAM.target.clone().add(V(0, -0.05, 0.1)) : CAM.target;
-  camera.position.copy(CAM.pos).sub(CAM.target).multiplyScalar(narrow ? 1.12 : 1).add(tgt);
-  camera.lookAt(tgt);
+  // phones: a closer, higher camera so the table fills the bottom half, and the name lifted above it
+  camera.fov = narrow ? 60 : 38;
+  PV.k = narrow ? 0.7 : 1;
+  PV.up = narrow ? 0.4 : 0;
+  pane.position.copy(paneAt(0, 0));
+  pane.scale.setScalar(PV.k);
+  if (narrow) { camera.position.set(0, 2.1, 2.4); camera.lookAt(0, 0.6, 0); } else { camera.position.copy(CAM.pos); camera.lookAt(CAM.target); }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   layoutProps(narrow);

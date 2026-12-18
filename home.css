@@ -27,7 +27,7 @@ body.written .sub{opacity:1;transform:none}
 .tag{position:absolute;z-index:3;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s}.tag.on{opacity:1}.tag div{position:absolute;left:0;top:12px;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:8px 14px;background:rgba(20,12,28,.78);backdrop-filter:blur(6px);border:1px solid var(--line)}.tag b{display:block;font:400 13px "Space Mono";letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}.tag span{display:block;font:400 12px "Space Mono";letter-spacing:.08em;color:var(--soft)}.tag::after{content:"";position:absolute;left:-1px;top:0;width:1px;height:12px;background:var(--pink)}
 .note{position:absolute;z-index:2;left:28px;bottom:26px;max-width:270px;font:400 11px/1.7 "Space Mono";color:var(--dim);letter-spacing:.04em}
 .note b{color:var(--soft);font-weight:500}
-@media(max-width:700px){.top nav,.sys,.note{display:none}.sub p{font-size:11px;padding:0 16px}.sub a{padding:10px 14px;font-size:12px}.blooms i:nth-child(3){display:none}}
+@media(max-width:700px){.sys,.note{display:none}.top{top:18px;left:16px;right:16px}.logo{font-size:13px;letter-spacing:.2em}.top nav{gap:14px;font-size:10px;letter-spacing:.06em}.top nav a span{display:none}.top nav a{padding:8px 0}.sub p{font-size:11px;padding:0 16px}.sub a{padding:10px 14px;font-size:12px}.blooms i:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---------- content below the hero ---------- */
