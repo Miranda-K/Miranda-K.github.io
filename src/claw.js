@@ -17,7 +17,11 @@ const canvas = document.getElementById('arm');
 const stage = canvas.parentElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setClearColor(0, 0);
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // bloom is costly; 1.5x still looks crisp
+// prefers-reduced-motion: finished name, still arm, render only when something changes
+const rmq = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => rmq.matches;
+let dirty = true;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -196,6 +200,7 @@ function composite() {
   ink.drawImage(glowC, 0, 0);
   ink.drawImage(coreC, 0, 0);
   inkTex.needsUpdate = true;
+  dirty = true;
 }
 function clearPane() { gg.clearRect(0, 0, IW, IH); cg.clearRect(0, 0, IW, IH); composite(); }
 const toPx = (lx, ly) => [(lx / PANE.w + 0.5) * IW, (0.5 - ly / PANE.h) * IH];
@@ -958,6 +963,7 @@ function openProp(id) {
   const p = props.find((q) => q.id === id);
   if (!p) return openPanel(id);
   finishWriting();
+  if (reduced()) return openPanel(id); // no pick-up animation
   if (!openPanel(id, () => letGo(p))) return false;
   grab(p);
   return true;
@@ -1002,7 +1008,7 @@ let flash = 0; // seconds left of the "here are the projects" pad pulse
 function toHero(then) {
   const go = () => { if (stage.getBoundingClientRect().top > -4) then(); else requestAnimationFrame(go); };
   if (stage.getBoundingClientRect().top < -4) {
-    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
   }
   go();
 }
@@ -1046,18 +1052,29 @@ function resize() {
   // tuck the subtitle under the glass
   const b = paneAt(0, -PANE.h / 2).project(camera);
   if (subEl) subEl.style.top = `${((1 - b.y) / 2) * h + 4}px`;
+  dirty = true;
 }
 addEventListener('resize', resize);
 resize();
 
 const clock = new THREE.Clock();
 let hovered = null;
+let lastHovered = null;
+const lastTip = V(Infinity, 0, 0);
+const lastDir = V();
+const PARK = { wide: V(-1.55, 0.6, -0.35), narrow: V(-0.95, 0.65, -0.45) }; // where the arm rests when motion is reduced, clear of the name
 function tick() {
-  requestAnimationFrame(tick);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
+  const still = reduced();
   hovered = null;
-  if (mode === 'writing') stepWriting(dt);
+  if (still) {
+    // still arm: no wandering, no reaching; hovering only lights the pad and shows the label
+    if (pointerIn && mode === 'roam') hovered = propUnderPointer().p;
+    goal.copy(narrow ? PARK.narrow : PARK.wide);
+    goalDir.set(0, -1, 0);
+    toolDir.copy(goalDir);
+  } else if (mode === 'writing') stepWriting(dt);
   else if (held) stepHeld(dt, t);
   else if (mode === 'roam') {
     let aim = null;
@@ -1076,14 +1093,20 @@ function tick() {
   }
   // tool orientation eases between facing the glass and pointing down
   toolDir.lerp(goalDir, Math.min(1, dt * (mode === 'writing' ? 4 : 2.5))).normalize();
-  if (mode === 'writing') tip.copy(goal);
+  if (mode === 'writing' || still) tip.copy(goal);
   else tip.lerp(goal, Math.min(1, dt * (held ? 3 : 4)));
-  const u = solve(tip);
-  pose(u, dt);
+  // IK + cable tubes only when the arm actually moved
+  if (tip.distanceToSquared(lastTip) > 1e-10 || toolDir.distanceToSquared(lastDir) > 1e-10) {
+    pose(solve(tip), dt);
+    lastTip.copy(tip);
+    lastDir.copy(toolDir);
+    dirty = true;
+  }
   carry();
   // claw: open while writing, closes over a hovered project or around a held one
   const gripping = held && held.phase !== 'reach' && held.phase !== 'release';
-  const want = mode === 'writing' ? 1 : gripping ? 0 : hovered || held ? 0.15 : 0.7;
+  const want = still ? 0.7 : mode === 'writing' ? 1 : gripping ? 0 : hovered || held ? 0.15 : 0.7;
+  if (Math.abs(want - clawOpen) > 1e-3) dirty = true;
   clawOpen += (want - clawOpen) * Math.min(1, dt * 6);
   setClaw(clawOpen);
   // laser
@@ -1099,17 +1122,25 @@ function tick() {
   // pads + props
   flash = Math.max(0, flash - dt);
   props.forEach((p, i) => {
-    const pulse = flash > 0 ? 1 + 2.2 * Math.max(0, Math.sin(flash * 8 - i * 0.7)) : 1.0;
+    // reduced motion: a steady glow instead of a ripple
+    const pulse = flash <= 0 ? 1.0 : still ? 2.2 : 1 + 2.2 * Math.max(0, Math.sin(flash * 8 - i * 0.7));
     const target = p === hovered || p === held?.p ? 3.2 : pulse;
-    p.pad.material.emissiveIntensity += (target - p.pad.material.emissiveIntensity) * Math.min(1, dt * 8);
+    const d = target - p.pad.material.emissiveIntensity;
+    if (Math.abs(d) > 1e-3) dirty = true;
+    p.pad.material.emissiveIntensity += d * Math.min(1, dt * 8);
   });
-  mini.userData.rotor.rotation.z += dt * 2.2;
-  wake.userData.spin.rotation.y = Math.sin(t * 0.4) * 0.6;
-  wake.userData.carriage.position.x = 0.12 + Math.sin(t * 0.9) * 0.06;
-  bn.userData.led.visible = Math.sin(t * 5) > -0.3;
-  mag.userData.loops.children.forEach((l, i) => { l.visible = ((i + Math.floor(t * 3)) % 2) === 0; });
+  if (!still) {
+    mini.userData.rotor.rotation.z += dt * 2.2;
+    wake.userData.spin.rotation.y = Math.sin(t * 0.4) * 0.6;
+    wake.userData.carriage.position.x = 0.12 + Math.sin(t * 0.9) * 0.06;
+    bn.userData.led.visible = Math.sin(t * 5) > -0.3;
+    mag.userData.loops.children.forEach((l, i) => { l.visible = ((i + Math.floor(t * 3)) % 2) === 0; });
+  }
+  if (still) frameAlpha = 1;
   frameAlpha = Math.min(1, frameAlpha + dt * 0.8);
   if (mode !== 'writing' && frameAlpha < 1) composite();
+  if (hovered !== lastHovered || held || flash > 0 || mode === 'writing') dirty = true;
+  lastHovered = hovered;
   // label
   if (tag) {
     if (hovered) {
@@ -1121,7 +1152,26 @@ function tick() {
       stage.style.cursor = 'pointer';
     } else { tag.classList.remove('on'); stage.style.cursor = ''; }
   }
-  composer.render();
+  if (dirty || !still) composer.render();
+  dirty = false;
+}
+// only run while the hero is on screen and the tab is visible
+let heroVisible = true;
+let running = false;
+function loop() {
+  if (!running) return;
+  requestAnimationFrame(loop);
+  tick();
+}
+function updateRunning() {
+  const want = heroVisible && !document.hidden;
+  if (want === running) return;
+  running = want;
+  if (running) { clock.getDelta(); dirty = true; requestAnimationFrame(loop); }
+}
+document.addEventListener('visibilitychange', updateRunning);
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; updateRunning(); }).observe(stage);
 }
 // laser hot spot on the glass
 const beam = new THREE.Object3D();
@@ -1130,6 +1180,8 @@ const spotLight = new THREE.PointLight(C.pink, 0, 0.5, 2);
 scene.add(spot, spotLight);
 spot.visible = false;
 
-tick();
+updateRunning();
 document.body.classList.add('ready');
-setTimeout(write, 900);
+if (reduced()) write().then(finishWriting);
+else setTimeout(write, 900);
+rmq.addEventListener?.('change', () => { if (reduced()) finishWriting(); dirty = true; });
