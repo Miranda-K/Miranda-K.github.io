@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/site.js src/claw.js --bundle --minify --format=esm --target=es2020 --outdir=js",
-    "watch": "esbuild src/site.js src/claw.js --bundle --format=esm --target=es2020 --outdir=js --watch"
+    "build": "esbuild src/claw.js --bundle --minify --format=esm --target=es2020 --outdir=js",
+    "watch": "esbuild src/claw.js --bundle --format=esm --target=es2020 --outdir=js --watch"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

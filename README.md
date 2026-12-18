@@ -1,16 +1,16 @@
 # miranda-k.github.io
 
-Miranda Kong's personal site, drawn as a set of engineering drawings. Each section is a "sheet": a cover with the drawing index, then project parts that draw themselves in and assemble from exploded views as you scroll. Built with three.js and a small line-art renderer.
+Miranda Kong's personal site. A ceiling-hung claw arm writes the name in neon, then roams a table of projects; click one and the claw picks it up while a panel opens with the write-up and photos. Built with three.js. Below the hero, the same content is a plain readable page.
 
 ## Editing
 
-- **Text, notes and sheets:** `index.html` (each numbered note's `data-anchor` / `data-part` points at a named point or part in the model)
-- **Models:** `src/models.js` (brake mount, yaw stack, wake-up arm)
-- **Line-art renderer:** `src/engine.js`
-- **Page behaviour:** `src/site.js`
-- **Colours (blueprint and white paper):** the CSS variables at the top of `style.css`
+- **Text, projects, experience, photos:** `index.html` (the panels clone these sections)
+- **Scene (arm, table, props):** `src/claw.js`
+- **Side panel:** `src/panel.js`
+- **Image viewer:** `src/lightbox.js`
+- **Styles:** `home.css`
 
-After changing anything in `src/`, rebuild the bundle and commit `js/site.js`:
+After changing anything in `src/`, rebuild the bundle and commit `js/claw.js`:
 
 ```sh
 npm install
