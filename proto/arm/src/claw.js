@@ -474,31 +474,79 @@ function turbine() {
   return g;
 }
 function wakeUpArm() {
+  // modelled on the real build: acrylic base, printed 112T turntable, black printed lower tower,
+  // MDF side plates, VEX brain on top, aluminium channel boom with chain drive, carriage + blue nudger
   const g = new THREE.Group();
-  const base = mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.03, 32), glossB);
-  base.position.y = 0.015;
-  const tt = mesh(gearGeo(0.062, 28, 0.006, 0.01), brass);
+  const acrylic = new THREE.MeshPhysicalMaterial({ color: '#dfe8ff', roughness: 0.05, metalness: 0, transmission: 0.85, thickness: 0.01, transparent: true, opacity: 0.55 });
+  const grey = M('#9a9aa2', { roughness: 0.55 });
+  const mdf = M('#9b6f45', { roughness: 0.8 });
+  const alu = M('#c9ccd3', { roughness: 0.3, metalness: 0.9 });
+  const vexBlue = M('#2f6bd8', { roughness: 0.45 });
+  const chainM = M('#2b2b30', { roughness: 0.5, metalness: 0.6 });
+  const plate = mesh(new THREE.BoxGeometry(0.2, 0.008, 0.15), acrylic);
+  plate.position.set(0.02, 0.004, 0);
+  const tt = mesh(gearGeo(0.05, 40, 0.004, 0.012, 0.02), grey);
   tt.rotation.x = Math.PI / 2;
-  tt.position.y = 0.035;
-  const pin = mesh(gearGeo(0.016, 10, 0.005, 0.01, 0.004), steel);
-  pin.rotation.x = Math.PI / 2;
-  pin.position.set(0.075, 0.035, 0);
-  const top = new THREE.Group();
-  top.position.y = 0.04;
-  const post = mesh(new THREE.BoxGeometry(0.03, 0.08, 0.03), gloss);
-  post.position.y = 0.04;
-  const boom = mesh(new THREE.BoxGeometry(0.17, 0.016, 0.016), gloss);
-  boom.position.set(0.04, 0.085, 0);
-  const cw = mesh(new THREE.BoxGeometry(0.035, 0.03, 0.03), steel);
-  cw.position.set(-0.05, 0.075, 0);
-  const sensor = mesh(new THREE.BoxGeometry(0.02, 0.012, 0.024), gloss);
-  sensor.position.set(0.125, 0.074, 0);
-  const eye = mesh(new THREE.SphereGeometry(0.004, 10, 8), glow(4, C.gold), false);
-  eye.position.set(0.136, 0.074, 0);
-  top.add(post, boom, cw, sensor, eye);
-  g.add(base, tt, pin, top);
+  tt.position.y = 0.015;
+  g.add(plate, tt);
+  const top = new THREE.Group(); // yaws on the turntable
+  top.position.y = 0.021;
+  const lower = mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.07, 6), M('#151417', { roughness: 0.6 }));
+  lower.position.y = 0.035;
+  top.add(lower);
+  for (const s of [-1, 1]) {
+    const side = mesh(new THREE.BoxGeometry(0.045, 0.16, 0.005), mdf);
+    side.position.set(0, 0.13, 0.017 * s);
+    top.add(side);
+  }
+  const brain = mesh(new THREE.BoxGeometry(0.05, 0.022, 0.04), grey);
+  brain.position.set(-0.005, 0.222, 0);
+  const scr = mesh(new THREE.PlaneGeometry(0.03, 0.014), glow(0.9, '#7fb6ff'), false);
+  scr.rotation.x = -Math.PI / 2;
+  scr.position.set(-0.005, 0.2335, 0);
+  const elbowGear = mesh(gearGeo(0.022, 24, 0.003, 0.006, 0.004), vexBlue);
+  elbowGear.position.set(0.0, 0.19, 0.022);
+  top.add(brain, scr, elbowGear);
+  // boom: aluminium channel out to the front, with the chain loop above it
+  const boom = mesh(new THREE.BoxGeometry(0.24, 0.012, 0.012), alu);
+  boom.position.set(0.1, 0.19, 0);
+  const tail = mesh(new THREE.BoxGeometry(0.05, 0.012, 0.012), alu);
+  tail.position.set(-0.04, 0.19, 0);
+  top.add(boom, tail);
+  for (const y of [0.208, 0.214]) {
+    const ch = mesh(new THREE.BoxGeometry(0.23, 0.0025, 0.004), chainM, false);
+    ch.position.set(0.105, y, 0);
+    top.add(ch);
+  }
+  const sprocketPlate = mesh(new THREE.BoxGeometry(0.012, 0.04, 0.01), grey);
+  sprocketPlate.position.set(0.225, 0.205, 0);
+  top.add(sprocketPlate);
+  // carriage + nudger slide along the boom
+  const car = new THREE.Group();
+  car.position.set(0.15, 0.19, 0);
+  const cbody = mesh(new THREE.BoxGeometry(0.04, 0.032, 0.03), grey);
+  const motor = mesh(new THREE.BoxGeometry(0.03, 0.018, 0.022), M('#b9b9c0', { roughness: 0.5 }));
+  motor.position.y = -0.026;
+  const nudger = mesh(new THREE.BoxGeometry(0.008, 0.05, 0.008), vexBlue);
+  nudger.position.set(0.012, -0.055, 0.01);
+  const foot = mesh(new THREE.BoxGeometry(0.03, 0.008, 0.008), vexBlue);
+  foot.position.set(0.024, -0.078, 0.01);
+  const bumper = mesh(new THREE.SphereGeometry(0.006, 10, 8), glow(1.6, C.soft), false);
+  bumper.position.set(0.04, -0.078, 0.01);
+  car.add(cbody, motor, nudger, foot, bumper);
+  top.add(car);
+  // distance sensor on a bracket at the side of the tower
+  const sBracket = mesh(new THREE.BoxGeometry(0.05, 0.008, 0.008), grey);
+  sBracket.position.set(0.03, 0.09, 0.026);
+  const sensor = mesh(new THREE.BoxGeometry(0.014, 0.014, 0.01), grey);
+  sensor.position.set(0.058, 0.09, 0.026);
+  const eye = mesh(new THREE.SphereGeometry(0.0035, 10, 8), glow(4, C.gold), false);
+  eye.position.set(0.066, 0.09, 0.026);
+  top.add(sBracket, sensor, eye);
+  g.add(top);
   g.userData.spin = top;
-  g.userData.top = 0.14;
+  g.userData.carriage = car;
+  g.userData.top = 0.25;
   return g;
 }
 function bridgeNow() {
@@ -920,7 +968,8 @@ function tick() {
     p.pad.material.emissiveIntensity += (target - p.pad.material.emissiveIntensity) * Math.min(1, dt * 8);
   }
   mini.userData.rotor.rotation.z += dt * 2.2;
-  wake.userData.spin.rotation.y = Math.sin(t * 0.6) * 0.9;
+  wake.userData.spin.rotation.y = Math.sin(t * 0.4) * 0.6;
+  wake.userData.carriage.position.x = 0.12 + Math.sin(t * 0.9) * 0.06;
   bn.userData.led.visible = Math.sin(t * 5) > -0.3;
   mag.userData.loops.children.forEach((l, i) => { l.visible = ((i + Math.floor(t * 3)) % 2) === 0; });
   frameAlpha = Math.min(1, frameAlpha + dt * 0.8);
