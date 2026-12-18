@@ -239,6 +239,18 @@ body.white .fig.cyan img { mix-blend-mode: multiply; filter: grayscale(1) contra
 .figs.two .fig img { object-fit: contain; }
 .figs.four .fig:nth-child(n+3) img { object-fit: contain; }
 .card-img { height: 130px; margin-bottom: 12px; }
+.gal { margin-top: 8px; }
+.gal h3 { margin-top: 30px; }
+.gal h3 + .figs { margin-top: 10px; }
+.gal .fig img { object-fit: contain; }
+.gal .fig figcaption { position: static; text-transform: none; }
+.gal .figs .fig { aspect-ratio: auto; }
+.gal .figs .fig { height: auto; }
+.gal .figs .fig a.zoom { height: auto; width: 100%; aspect-ratio: 1 / 0.85; overflow: hidden; }
+.figs.one { grid-template-columns: minmax(0, 520px); }
+.figs.one .fig a.zoom { aspect-ratio: auto; }
+.fig a.zoom { display: block; height: 100%; cursor: zoom-in; }
+.lightbox { --lb-bg: color-mix(in srgb, var(--paper) 94%, black); --lb-ink: var(--ink); --lb-dim: var(--ink-dim); --lb-accent: var(--accent); --lb-accent-2: var(--ink); --lb-font: var(--mono); }
 @media (max-width: 900px) { .figs.four { grid-template-columns: 1fr 1fr; } .figs.two, .figs.two-one { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .figs.two-one { grid-template-columns: 1fr; } }
 .sheet.hero { padding-bottom: 200px; }

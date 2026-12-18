@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createStage, View, readPalette, setHighlight } from './engine.js';
 import { buildBrake, buildYaw, buildArm } from './models.js';
+import './lightbox.js';
 
 const canvas = document.getElementById('gl');
 let stage;

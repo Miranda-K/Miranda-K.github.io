@@ -45,4 +45,5 @@ function finish(restoreFocus) {
 export function closePanel() { if (openId) finish(true); }
 
 closeBtn.addEventListener('click', closePanel);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId) closePanel(); });
+// Esc inside the image viewer closes only the viewer
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && openId && !document.querySelector('dialog.lightbox[open]')) closePanel(); });
