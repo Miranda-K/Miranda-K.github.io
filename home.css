@@ -83,7 +83,7 @@ ul,ol{padding-left:20px}li{margin:4px 0}li::marker{color:var(--pink)}
 .panel-body h3{font-size:24px}
 @media(max-width:700px){
   main{padding:40px 18px 24px}
-  .panel{top:auto;left:0;width:auto;height:72svh;border-left:0;border-top:1px solid var(--line);transform:translateY(105%)}
+  .panel{top:auto;left:0;width:auto;height:54svh;border-left:0;border-top:1px solid var(--line);transform:translateY(105%)}
   .panel-body{padding:4px 20px 32px}
   .panel-body .gallery{grid-template-columns:1fr}
 }

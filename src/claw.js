@@ -5,6 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { openPanel, closePanel } from './panel.js';
 
 const NAME = 'Miranda Kong';
 const FONT = '"Mrs Saint Delafield"';
@@ -419,7 +420,7 @@ function addProp(g, pos, name, desc, rot = 0) {
   pad.rotation.x = -Math.PI / 2;
   pad.position.set(pos.x, 0.002, pos.z);
   scene.add(pad);
-  props.push({ g, pos: pos.clone(), name, desc, pad, top: (g.userData.top ?? 0.12) * PS });
+  props.push({ g, pos: pos.clone(), name, desc, pad, top: (g.userData.top ?? 0.12) * PS, rot, held: false, k: 1 });
 }
 function solarCar() {
   const g = new THREE.Group();
@@ -591,13 +592,29 @@ const mini = turbine();
 const wake = wakeUpArm();
 const bn = bridgeNow();
 const mag = magnet();
-addProp(solarCar(), V(-1.22, 0, 0.18), 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5);
-addProp(mini, V(-0.78, 0, -0.38), 'Yaw stack redesign', 'WATurbine · structural', 0.2);
-addProp(wake, V(-0.55, 0, 0.46), 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3);
-addProp(bn, V(0.55, 0, 0.46), 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3);
-addProp(mag, V(0.78, 0, -0.38), 'MagNet', 'Physics-informed field mapping', -0.4);
-addProp(yarnBall(), V(1.22, 0, 0.18), 'About me', 'Crochet, skiing, vintage, sustainability', 0);
-addProp(filmCamera(), V(0, 0, 0.66), 'Contact', 'Say hi', -0.1);
+// id matches data-prop on the page content; wide = laptop layout, narrow = phone layout (x, z)
+const PROPS = [
+  ['brake', solarCar(), [-1.22, 0.18], [-0.62, 0.3], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
+  ['yaw', mini, [-0.78, -0.38], [-0.42, -0.3], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
+  ['wake', wake, [-0.55, 0.46], [-0.3, 0.72], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
+  ['bridgenow', bn, [0.55, 0.46], [0.3, 0.72], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
+  ['magnet', mag, [0.78, -0.38], [0.42, -0.3], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['about', yarnBall(), [1.22, 0.18], [0.62, 0.3], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
+  ['contact', filmCamera(), [0, 0.66], [0, 1.0], 'Contact', 'Say hi', -0.1],
+];
+for (const [id, g, wide, , name, desc, rot] of PROPS) {
+  addProp(g, V(wide[0], 0, wide[1]), name, desc, rot);
+  props[props.length - 1].id = id;
+}
+function layoutProps(narrow) {
+  PROPS.forEach(([, , wide, nar], i) => {
+    const p = props[i];
+    const [x, z] = narrow ? nar : wide;
+    p.pos.set(x, 0, z);
+    p.pad.position.set(x, 0.002, z);
+    if (!p.held) p.g.position.copy(p.pos);
+  });
+}
 
 // ---------- IK ----------
 const state = { yaw: 0, j2: 0, j3: 0, j4: 0 };
@@ -816,18 +833,117 @@ function stepWriting(dt) {
   }
 }
 
-// pointer
+function finishWriting() {
+  if (mode !== 'writing' || !plan) return;
+  for (; plan.i < plan.moves.length; plan.i++) {
+    const m = plan.moves[plan.i];
+    if (m.down) drawInk(local, m.p);
+    local.copy(m.p);
+  }
+  mode = 'roam';
+  document.body.classList.add('written');
+}
+
+// ---------- pointer ----------
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 const plane = new THREE.Plane(UP, 0);
 const hit = V();
 let pointerIn = false;
-stage.addEventListener('pointermove', (e) => {
+let narrow = false;
+function setNdc(e) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  pointerIn = true;
-});
+}
+const propMeshes = [];
+props.forEach((p) => p.g.traverse((o) => { if (o.isMesh) { o.userData.prop = p; propMeshes.push(o); } }));
+// the project under the pointer: the object itself, or else the nearest pad on the table
+function propUnderPointer() {
+  ray.setFromCamera(ndc, camera);
+  const direct = ray.intersectObjects(propMeshes, false)[0];
+  if (direct && !direct.object.userData.prop.held) return { p: direct.object.userData.prop, aim: null };
+  if (!ray.ray.intersectPlane(plane, hit)) return { p: null, aim: null };
+  let best = narrow ? 0.32 : 0.28;
+  let p = null;
+  for (const q of props) {
+    if (q.held) continue;
+    const d = Math.hypot(q.pos.x - hit.x, q.pos.z - hit.z);
+    if (d < best) { best = d; p = q; }
+  }
+  return { p, aim: hit.clone() };
+}
+stage.addEventListener('pointermove', (e) => { setNdc(e); pointerIn = e.pointerType !== 'touch'; });
 stage.addEventListener('pointerleave', () => { pointerIn = false; });
+stage.addEventListener('click', (e) => {
+  if (e.target.closest('a, button')) return;
+  setNdc(e);
+  const { p } = propUnderPointer();
+  if (p) openProp(p.id);
+  else if (held) closePanel();
+});
+
+// ---------- picking up a project ----------
+// phases: reach (move above it) -> close (grip) -> lift (carry toward the camera, panel open) -> back (carry home) -> release
+let held = null;
+const LIFT = { wide: V(-0.5, 1.22, 1.3), narrow: V(0, 1.75, 1.45) };
+const HOLD_SCALE = 1.5; // held objects grow a little as they come toward the camera
+const gripY = (p) => p.top * (p.k ?? 1) + 0.015;
+const TAU = Math.PI * 2;
+function snapHome(p) {
+  p.held = false;
+  p.g.position.copy(p.pos);
+  p.g.rotation.y = p.rot;
+  p.k = 1;
+  p.g.scale.setScalar(PS);
+}
+function grab(p) {
+  if (held && held.p === p) { if (held.phase === 'back' || held.phase === 'release') held.phase = 'lift'; return; }
+  if (held) snapHome(held.p);
+  held = { p, phase: 'reach', t: 0 };
+}
+function letGo(p) { if (held && held.p === p) held.phase = p.held ? 'back' : 'release'; }
+function openProp(id) {
+  const p = props.find((q) => q.id === id);
+  if (!p) return openPanel(id);
+  finishWriting();
+  if (!openPanel(id, () => letGo(p))) return false;
+  grab(p);
+  return true;
+}
+function stepHeld(dt, t) {
+  const h = held;
+  const p = h.p;
+  h.t += dt;
+  const home = V(p.pos.x, gripY(p), p.pos.z);
+  if (h.phase === 'reach') {
+    goal.copy(home);
+    if (tip.distanceTo(home) < 0.012) { h.phase = 'close'; h.t = 0; }
+  } else if (h.phase === 'close') {
+    goal.copy(home);
+    if (h.t > 0.3) { h.phase = 'lift'; h.t = 0; p.held = true; }
+  } else if (h.phase === 'lift') {
+    goal.copy(narrow ? LIFT.narrow : LIFT.wide).add(V(0, Math.sin(t * 1.4) * 0.012, 0));
+    p.g.rotation.y += dt * 0.5;
+    p.k += (HOLD_SCALE - p.k) * Math.min(1, dt * 2);
+  } else if (h.phase === 'back') {
+    p.k += (1 - p.k) * Math.min(1, dt * 4);
+    goal.copy(home);
+    const target = p.rot + Math.round((p.g.rotation.y - p.rot) / TAU) * TAU;
+    p.g.rotation.y += (target - p.g.rotation.y) * Math.min(1, dt * 5);
+    if (tip.distanceTo(home) < 0.01) { snapHome(p); h.phase = 'release'; h.t = 0; }
+  } else if (h.phase === 'release') {
+    goal.copy(home).add(V(0, Math.min(h.t, 0.4) * 0.3, 0));
+    if (h.t > 0.45) held = null;
+  }
+  goalDir.set(0, -1, 0);
+}
+// a held object hangs from the claw tip
+function carry() {
+  if (!held?.p.held) return;
+  const p = held.p;
+  p.g.scale.setScalar(PS * p.k);
+  p.g.position.set(tip.x, tip.y - gripY(p), tip.z);
+}
 
 // ---------- HUD ----------
 const $ = (id) => document.getElementById(id);
@@ -841,13 +957,14 @@ function resize() {
   composer.setPixelRatio(renderer.getPixelRatio());
   composer.setSize(w, h);
   camera.aspect = w / h;
-  const narrow = w / h < 1;
+  narrow = w / h < 1;
   camera.fov = narrow ? 66 : 38;
   const tgt = narrow ? CAM.target.clone().add(V(0, -0.05, 0.1)) : CAM.target;
   camera.position.copy(CAM.pos).sub(CAM.target).multiplyScalar(narrow ? 1.12 : 1).add(tgt);
   camera.lookAt(tgt);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
+  layoutProps(narrow);
   // tuck the subtitle under the glass
   const b = paneAt(0, -PANE.h / 2).project(camera);
   if (subEl) subEl.style.top = `${((1 - b.y) / 2) * h + 4}px`;
@@ -857,24 +974,16 @@ resize();
 
 const clock = new THREE.Clock();
 let hovered = null;
-let roamT = 0;
 function tick() {
   requestAnimationFrame(tick);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
+  hovered = null;
   if (mode === 'writing') stepWriting(dt);
+  else if (held) stepHeld(dt, t);
   else if (mode === 'roam') {
-    roamT += dt;
-    hovered = null;
     let aim = null;
-    if (pointerIn) {
-      ray.setFromCamera(ndc, camera);
-      if (ray.ray.intersectPlane(plane, hit)) {
-        aim = hit.clone();
-        let best = 0.28;
-        for (const p of props) { const d = Math.hypot(p.pos.x - hit.x, p.pos.z - hit.z); if (d < best) { best = d; hovered = p; } }
-      }
-    }
+    if (pointerIn) ({ p: hovered, aim } = propUnderPointer());
     if (hovered) goal.set(hovered.pos.x, hovered.top + 0.015, hovered.pos.z);
     else if (aim) {
       const nx = THREE.MathUtils.clamp(aim.x / TABLE.rx, -1, 1);
@@ -882,7 +991,7 @@ function tick() {
       const n = Math.hypot(nx, nz);
       const s = n > 0.95 ? 0.95 / n : 1;
       goal.set(nx * s * TABLE.rx, 0.3, nz * s * TABLE.rz);
-    } else goal.set(Math.sin(t * 0.35) * 1.1, 0.34 + Math.sin(t * 0.8) * 0.05, 0.3 + Math.cos(t * 0.35) * 0.35);
+    } else goal.set(Math.sin(t * 0.35) * (narrow ? 0.6 : 1.1), 0.34 + Math.sin(t * 0.8) * 0.05, 0.3 + Math.cos(t * 0.35) * 0.35);
     goalDir.set(0, -1, 0);
   } else {
     goal.set(0.2, 0.9, 0.1);
@@ -890,11 +999,13 @@ function tick() {
   // tool orientation eases between facing the glass and pointing down
   toolDir.lerp(goalDir, Math.min(1, dt * (mode === 'writing' ? 4 : 2.5))).normalize();
   if (mode === 'writing') tip.copy(goal);
-  else tip.lerp(goal, Math.min(1, dt * 4));
+  else tip.lerp(goal, Math.min(1, dt * (held ? 3 : 4)));
   const u = solve(tip);
   pose(u, dt);
-  // claw: open while writing, closes over a hovered project
-  const want = mode === 'writing' ? 1 : hovered ? 0.15 : 0.7;
+  carry();
+  // claw: open while writing, closes over a hovered project or around a held one
+  const gripping = held && held.phase !== 'reach' && held.phase !== 'release';
+  const want = mode === 'writing' ? 1 : gripping ? 0 : hovered || held ? 0.15 : 0.7;
   clawOpen += (want - clawOpen) * Math.min(1, dt * 6);
   setClaw(clawOpen);
   // laser
@@ -909,7 +1020,7 @@ function tick() {
   }
   // pads + props
   for (const p of props) {
-    const target = p === hovered ? 3.2 : 1.0;
+    const target = p === hovered || p === held?.p ? 3.2 : 1.0;
     p.pad.material.emissiveIntensity += (target - p.pad.material.emissiveIntensity) * Math.min(1, dt * 8);
   }
   mini.userData.rotor.rotation.z += dt * 2.2;
