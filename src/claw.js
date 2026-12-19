@@ -644,6 +644,125 @@ function filmCamera() {
   g.userData.top = 0.12;
   return g;
 }
+function vexRobot() {
+  // VEX High Stakes-style robot: C-channel drivetrain, intake ramp, mobile-goal clamp holding a goal with rings
+  const g = new THREE.Group();
+  const alu = M('#c9ccd3', { roughness: 0.35, metalness: 0.85 });
+  const red = M('#d6333a', { roughness: 0.5 });
+  const blue = M('#2d64d6', { roughness: 0.5 });
+  const lexan = new THREE.MeshPhysicalMaterial({ color: '#dfe8ff', roughness: 0.08, transmission: 0.8, thickness: 0.004, transparent: true, opacity: 0.5 });
+  for (const s of [-1, 1]) {
+    const rail = mesh(new THREE.BoxGeometry(0.15, 0.022, 0.01), alu);
+    rail.position.set(0, 0.03, 0.05 * s);
+    g.add(rail);
+    for (const x of [-0.055, 0, 0.055]) {
+      const w = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 20), M('#1b1a1f', { roughness: 0.7 }));
+      w.rotation.x = Math.PI / 2;
+      w.position.set(x, 0.018, 0.064 * s);
+      g.add(w);
+    }
+  }
+  for (const x of [-0.06, 0.06]) {
+    const brace = mesh(new THREE.BoxGeometry(0.01, 0.012, 0.1), alu);
+    brace.position.set(x, 0.045, 0);
+    g.add(brace);
+  }
+  const brain = mesh(new THREE.BoxGeometry(0.04, 0.012, 0.03), M('#6f6f78', { roughness: 0.5 }));
+  brain.position.set(-0.02, 0.058, 0);
+  const scr = mesh(new THREE.PlaneGeometry(0.028, 0.018), glow(0.9, '#7fb6ff'), false);
+  scr.rotation.x = -Math.PI / 2;
+  scr.position.set(-0.02, 0.0645, 0);
+  g.add(brain, scr);
+  // intake ramp at the front with a tread
+  const ramp = mesh(new THREE.BoxGeometry(0.09, 0.004, 0.05), lexan);
+  ramp.position.set(0.085, 0.06, 0);
+  ramp.rotation.z = 0.7;
+  const tread = mesh(new THREE.BoxGeometry(0.09, 0.006, 0.03), M('#2a2a30', { roughness: 0.6 }));
+  tread.position.set(0.087, 0.066, 0);
+  tread.rotation.z = 0.7;
+  g.add(ramp, tread);
+  // clamp + mobile goal at the back
+  const clamp = mesh(new THREE.BoxGeometry(0.012, 0.03, 0.06), alu);
+  clamp.position.set(-0.082, 0.05, 0);
+  const piston = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 10), M('#e6e6ea', { metalness: 0.7, roughness: 0.3 }));
+  piston.rotation.z = Math.PI / 2;
+  piston.position.set(-0.06, 0.065, 0);
+  g.add(clamp, piston);
+  const goal = new THREE.Group();
+  goal.position.set(-0.13, 0, 0);
+  const base = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 6), M('#f2c230', { roughness: 0.45 }));
+  base.position.y = 0.006;
+  const post = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.09, 10), M('#f2c230', { roughness: 0.45 }));
+  post.position.y = 0.055;
+  goal.add(base, post);
+  [red, blue, red].forEach((m, i) => {
+    const ring = mesh(new THREE.TorusGeometry(0.018, 0.0065, 10, 28), m);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.02 + i * 0.014;
+    goal.add(ring);
+  });
+  g.add(goal);
+  g.userData.top = 0.11;
+  return g;
+}
+function hackLaptop() {
+  // Hackathons: open laptop with a glowing map screen, sticker-covered lid, and a small runner-up trophy
+  const g = new THREE.Group();
+  const shell = M('#2b2733', { roughness: 0.3, metalness: 0.6 });
+  const base = mesh(new THREE.BoxGeometry(0.16, 0.008, 0.11), shell);
+  base.position.set(0, 0.004, 0.02);
+  const keys = mesh(new THREE.PlaneGeometry(0.13, 0.05), M('#141218', { roughness: 0.6 }), false);
+  keys.rotation.x = -Math.PI / 2;
+  keys.position.set(0, 0.0085, 0.005);
+  const pad = mesh(new THREE.PlaneGeometry(0.045, 0.028), glow(0.35, C.violet), false);
+  pad.rotation.x = -Math.PI / 2;
+  pad.position.set(0, 0.0085, 0.055);
+  g.add(base, keys, pad);
+  const lid = new THREE.Group();
+  lid.position.set(0, 0.008, -0.035);
+  lid.rotation.x = -0.32;
+  const back = mesh(new THREE.BoxGeometry(0.16, 0.1, 0.006), shell);
+  back.position.set(0, 0.05, -0.003);
+  // screen: canvas texture with a green-space heatmap + UI chrome
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#0d1a2b'; x.fillRect(0, 0, 256, 160);
+  x.fillStyle = '#1d4f8f'; for (let i = 0; i < 5; i++) x.fillRect(8, 14 + i * 22, 52, 14);
+  const gr = x.createRadialGradient(160, 86, 4, 160, 86, 60);
+  gr.addColorStop(0, '#9cff6b'); gr.addColorStop(0.5, '#2f9e4f'); gr.addColorStop(1, 'rgba(20,60,90,0)');
+  x.fillStyle = gr; x.fillRect(70, 14, 178, 138);
+  x.strokeStyle = '#ffd84a'; x.lineWidth = 2;
+  for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(80 + i * 28, 18); x.lineTo(100 + i * 24, 150); x.stroke(); }
+  x.beginPath(); x.moveTo(74, 60); x.lineTo(246, 52); x.moveTo(74, 110); x.lineTo(246, 120); x.stroke();
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const screen = mesh(new THREE.PlaneGeometry(0.148, 0.09), new THREE.MeshStandardMaterial({ color: '#000', emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 1.1 }), false);
+  screen.position.set(0, 0.05, 0.0005);
+  lid.add(back, screen);
+  // stickers on the lid's back
+  [[-0.045, 0.07, C.pink], [0.04, 0.03, C.gold], [0.05, 0.075, C.violet], [-0.03, 0.025, '#5ec8ff']].forEach(([sx, sy, c]) => {
+    const st = mesh(new THREE.CircleGeometry(0.012, 20), glow(0.7, c), false);
+    st.rotation.y = Math.PI;
+    st.position.set(sx, sy, -0.0065);
+    lid.add(st);
+  });
+  g.add(lid);
+  // small trophy beside it
+  const tro = new THREE.Group();
+  tro.position.set(0.11, 0, 0.04);
+  const tb = mesh(new THREE.BoxGeometry(0.03, 0.01, 0.018), M('#222028', { roughness: 0.4 }));
+  tb.position.y = 0.005;
+  const plaque = mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.004, 28), M('#2a5bd6', { roughness: 0.25, metalness: 0.3, emissive: '#2a5bd6', emissiveIntensity: 0.4 }));
+  plaque.rotation.x = Math.PI / 2;
+  plaque.position.y = 0.045;
+  const stem = mesh(new THREE.BoxGeometry(0.012, 0.03, 0.004), M('#2a5bd6', { roughness: 0.25 }));
+  stem.position.y = 0.022;
+  const star = mesh(new THREE.TorusGeometry(0.018, 0.0016, 6, 32), neonGold, false);
+  star.position.y = 0.045;
+  tro.add(tb, plaque, stem, star);
+  g.add(tro);
+  g.userData.top = 0.1;
+  return g;
+}
 const mini = turbine();
 const wake = wakeUpArm();
 const bn = bridgeNow();
@@ -655,6 +774,8 @@ const PROPS = [
   ['wake', wake, [-0.55, 0.46], [-0.3, 0.52], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
   ['bridgenow', bn, [0.55, 0.46], [0.3, 0.52], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
   ['magnet', mag, [0.78, -0.38], [0.4, -0.6], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['robotics', vexRobot(), [-0.05, -0.5], [0, -0.66], 'Competitive Robotics', 'VEX 16868C · FLL to VEX Worlds', 0.35],
+  ['hackathons', hackLaptop(), [0.12, 0.06], [0, 0.26], 'Hackathons', 'NASA Space Apps · YC Waterloo · WiE · Bluehacks', 0.15],
   ['about', yarnBall(), [1.22, 0.18], [0.46, 0.05], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
   ['contact', filmCamera(), [0, 0.66], [0, 0.95], 'Contact', 'Say hi', -0.1],
 ];
@@ -941,7 +1062,16 @@ stage.addEventListener('click', (e) => {
 // ---------- picking up a project ----------
 // phases: reach (move above it) -> close (grip) -> lift (carry toward the camera, panel open) -> back (carry home) -> release
 let held = null;
-const LIFT = { wide: V(-0.5, 1.22, 1.3), narrow: V(0, 1.68, 0.45) };
+// where a held object hangs: its bottom just above the top edge of the bottom sheet (right side on laptops, centre on phones)
+const SHEET_TOP = { wide: 0.58, narrow: 0.4 }; // fraction of the screen height, matches .panel height in home.css
+const liftPlane = new THREE.Plane(V(0, 0, 1), -0.5);
+function liftPoint(p, out) {
+  const top = narrow ? SHEET_TOP.narrow : SHEET_TOP.wide;
+  ray.setFromCamera(new THREE.Vector2(narrow ? 0 : 0.6, 1 - 2 * (top - 0.07)), camera);
+  if (!ray.ray.intersectPlane(liftPlane, out)) out.set(0.6, 0.7, 0.5);
+  return out.add(V(0, gripY(p), 0));
+}
+const liftAt = V();
 // held objects are scaled toward a common height as they come toward the camera (small ones grow, tall ones shrink)
 const holdScale = (p) => THREE.MathUtils.clamp(0.32 / p.top, 0.55, 1.5);
 const gripY = (p) => p.top * (p.k ?? 1) + 0.015;
@@ -959,7 +1089,11 @@ function grab(p) {
   held = { p, phase: 'reach', t: 0 };
 }
 function letGo(p) { if (held && held.p === p) held.phase = p.held ? 'back' : 'release'; }
+// About scrolls to the section under the hero; Contact and Experience are their own pages
+const PAGES = { contact: 'contact.html', experience: 'experience.html' };
 function openProp(id) {
+  if (PAGES[id]) { location.href = PAGES[id]; return true; }
+  if (id === 'about') { closePanel(); document.getElementById('about')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }); return true; }
   const p = props.find((q) => q.id === id);
   if (!p) return openPanel(id);
   finishWriting();
@@ -980,7 +1114,7 @@ function stepHeld(dt, t) {
     goal.copy(home);
     if (h.t > 0.3) { h.phase = 'lift'; h.t = 0; p.held = true; }
   } else if (h.phase === 'lift') {
-    goal.copy(narrow ? LIFT.narrow : LIFT.wide).add(V(0, Math.sin(t * 1.4) * 0.012, 0));
+    goal.copy(liftPoint(p, liftAt)).add(V(0, Math.sin(t * 1.4) * 0.012, 0));
     p.g.rotation.y += dt * 0.5;
     p.k += (holdScale(p) - p.k) * Math.min(1, dt * 2);
   } else if (h.phase === 'back') {
@@ -1014,9 +1148,6 @@ function toHero(then) {
 }
 const NAV = {
   '#projects': () => { closePanel(); finishWriting(); flash = 2.4; },
-  '#experience': () => openProp('experience'),
-  '#about': () => openProp('about'),
-  '#contact': () => openProp('contact'),
 };
 stage.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
