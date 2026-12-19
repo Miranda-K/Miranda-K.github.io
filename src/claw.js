@@ -769,24 +769,26 @@ const bn = bridgeNow();
 const mag = magnet();
 // id matches data-prop on the page content; wide = laptop layout, narrow = phone layout (x, z)
 const PROPS = [
-  ['brake', solarCar(), [-1.22, 0.18], [-0.46, 0.05], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
-  ['yaw', mini, [-0.78, -0.38], [-0.4, -0.6], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
-  ['wake', wake, [-0.55, 0.46], [-0.3, 0.52], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
-  ['bridgenow', bn, [0.55, 0.46], [0.3, 0.52], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
-  ['magnet', mag, [0.78, -0.38], [0.4, -0.6], 'MagNet', 'Physics-informed field mapping', -0.4],
-  ['robotics', vexRobot(), [-0.05, -0.5], [0, -0.66], 'Competitive Robotics', 'VEX 16868C · FLL to VEX Worlds', 0.35],
-  ['hackathons', hackLaptop(), [0.12, 0.06], [0, 0.26], 'Hackathons', 'NASA Space Apps · YC Waterloo · WiE · Bluehacks', 0.15],
-  ['about', yarnBall(), [1.22, 0.18], [0.46, 0.05], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
-  ['contact', filmCamera(), [0, 0.66], [0, 0.95], 'Contact', 'Say hi', -0.1],
+  ['brake', solarCar(), [-1.55, 0.2], [-0.52, 0.05], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
+  ['yaw', mini, [-0.98, -0.42], [-0.46, -0.62], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
+  ['wake', wake, [-0.7, 0.5], [-0.34, 0.52], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
+  ['bridgenow', bn, [0.7, 0.5], [0.34, 0.52], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
+  ['magnet', mag, [0.98, -0.42], [0.46, -0.62], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['robotics', vexRobot(), [-0.12, -0.58], [0, -0.66], 'Competitive Robotics', 'VEX 16868C · FLL to VEX Worlds', 0.35],
+  ['hackathons', hackLaptop(), [0.18, 0.04], [0, 0.06], 'Hackathons', 'NASA Space Apps · YC Waterloo · WiE · Bluehacks', 0.15],
+  ['about', yarnBall(), [1.55, 0.2], [0.52, 0.05], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
+  ['contact', filmCamera(), [0, 0.72], [0, 0.95], 'Contact', 'Say hi', -0.1],
 ];
 for (const [id, g, wide, , name, desc, rot] of PROPS) {
   addProp(g, V(wide[0], 0, wide[1]), name, desc, rot);
   props[props.length - 1].id = id;
 }
-function layoutProps(narrow) {
+// wide x positions are the 16:9 spread; narrower windows pull them in so the outer ones stay on screen
+function layoutProps(narrow, aspect = 16 / 9) {
+  const k = Math.min(1, aspect / (16 / 9));
   PROPS.forEach(([, , wide, nar], i) => {
     const p = props[i];
-    const [x, z] = narrow ? nar : wide;
+    const [x, z] = narrow ? nar : [wide[0] * k, wide[1]];
     p.pos.set(x, 0, z);
     p.pad.position.set(x, 0.002, z);
     if (!p.held) p.g.position.copy(p.pos);
@@ -1179,7 +1181,7 @@ function resize() {
   if (narrow) { camera.position.set(0, 2.1, 2.4); camera.lookAt(0, 0.6, 0); } else { camera.position.copy(CAM.pos); camera.lookAt(CAM.target); }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
-  layoutProps(narrow);
+  layoutProps(narrow, w / h);
   // tuck the subtitle under the glass
   const b = paneAt(0, -PANE.h / 2).project(camera);
   if (subEl) subEl.style.top = `${((1 - b.y) / 2) * h + 4}px`;
