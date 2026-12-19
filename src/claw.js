@@ -7,7 +7,6 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { openPanel, closePanel } from './panel.js';
 import './lightbox.js';
-import './hackathons.js';
 
 const NAME = 'Miranda Kong';
 const FONT = '"Mrs Saint Delafield"';
@@ -771,14 +770,14 @@ const mag = magnet();
 // id matches data-prop on the page content; wide = laptop layout, narrow = phone layout (x, z)
 const PROPS = [
   ['brake', solarCar(), [-1.22, 0.18], [-0.46, 0.05], 'Parking brake mount', 'Midnight Sun solar car · MSXVI', 0.5],
-  ['yaw', mini, [-0.78, -0.38], [-0.47, -0.62], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
-  ['wake', wake, [-0.55, 0.46], [-0.32, 0.5], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
-  ['bridgenow', bn, [0.55, 0.46], [0.32, 0.5], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
-  ['magnet', mag, [0.78, -0.38], [0.47, -0.62], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['yaw', mini, [-0.78, -0.38], [-0.4, -0.6], 'Yaw stack redesign', 'WATurbine · structural', 0.2],
+  ['wake', wake, [-0.55, 0.46], [-0.3, 0.52], 'Wake-Up Arm', 'Silent alarm · MTE 100 / 121', 0.3],
+  ['bridgenow', bn, [0.55, 0.46], [0.3, 0.52], 'BridgeNow', 'CO₂ automation · CMI Tech', -0.3],
+  ['magnet', mag, [0.78, -0.38], [0.4, -0.6], 'MagNet', 'Physics-informed field mapping', -0.4],
+  ['robotics', vexRobot(), [-0.05, -0.5], [0, -0.66], 'Competitive Robotics', 'VEX 16868C · FLL to VEX Worlds', 0.35],
+  ['hackathons', hackLaptop(), [0.12, 0.06], [0, 0.26], 'Hackathons', 'NASA Space Apps · YC Waterloo · WiE · Bluehacks', 0.15],
   ['about', yarnBall(), [1.22, 0.18], [0.46, 0.05], 'About me', 'Crochet, skiing, vintage, sustainability', 0],
   ['contact', filmCamera(), [0, 0.66], [0, 0.95], 'Contact', 'Say hi', -0.1],
-  ['robotics', vexRobot(), [-0.05, -0.5], [0, -0.6], 'Competitive Robotics', 'VEX 16868C Rushdown · FLL to VEX Worlds', 0.35],
-  ['hackathons', hackLaptop(), [0.12, 0.06], [0, 0.02], 'Hackathons', 'NASA Space Apps · WiE · Bluehacks', 0.15],
 ];
 for (const [id, g, wide, , name, desc, rot] of PROPS) {
   addProp(g, V(wide[0], 0, wide[1]), name, desc, rot);
@@ -1063,7 +1062,16 @@ stage.addEventListener('click', (e) => {
 // ---------- picking up a project ----------
 // phases: reach (move above it) -> close (grip) -> lift (carry toward the camera, panel open) -> back (carry home) -> release
 let held = null;
-const LIFT = { wide: V(-0.5, 1.22, 1.3), narrow: V(0, 1.68, 0.45) };
+// where a held object hangs: its bottom just above the top edge of the bottom sheet (right side on laptops, centre on phones)
+const SHEET_TOP = { wide: 0.58, narrow: 0.4 }; // fraction of the screen height, matches .panel height in home.css
+const liftPlane = new THREE.Plane(V(0, 0, 1), -0.5);
+function liftPoint(p, out) {
+  const top = narrow ? SHEET_TOP.narrow : SHEET_TOP.wide;
+  ray.setFromCamera(new THREE.Vector2(narrow ? 0 : 0.6, 1 - 2 * (top - 0.07)), camera);
+  if (!ray.ray.intersectPlane(liftPlane, out)) out.set(0.6, 0.7, 0.5);
+  return out.add(V(0, gripY(p), 0));
+}
+const liftAt = V();
 // held objects are scaled toward a common height as they come toward the camera (small ones grow, tall ones shrink)
 const holdScale = (p) => THREE.MathUtils.clamp(0.32 / p.top, 0.55, 1.5);
 const gripY = (p) => p.top * (p.k ?? 1) + 0.015;
@@ -1081,7 +1089,11 @@ function grab(p) {
   held = { p, phase: 'reach', t: 0 };
 }
 function letGo(p) { if (held && held.p === p) held.phase = p.held ? 'back' : 'release'; }
+// About scrolls to the section under the hero; Contact and Experience are their own pages
+const PAGES = { contact: 'contact.html', experience: 'experience.html' };
 function openProp(id) {
+  if (PAGES[id]) { location.href = PAGES[id]; return true; }
+  if (id === 'about') { closePanel(); document.getElementById('about')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }); return true; }
   const p = props.find((q) => q.id === id);
   if (!p) return openPanel(id);
   finishWriting();
@@ -1102,7 +1114,7 @@ function stepHeld(dt, t) {
     goal.copy(home);
     if (h.t > 0.3) { h.phase = 'lift'; h.t = 0; p.held = true; }
   } else if (h.phase === 'lift') {
-    goal.copy(narrow ? LIFT.narrow : LIFT.wide).add(V(0, Math.sin(t * 1.4) * 0.012, 0));
+    goal.copy(liftPoint(p, liftAt)).add(V(0, Math.sin(t * 1.4) * 0.012, 0));
     p.g.rotation.y += dt * 0.5;
     p.k += (holdScale(p) - p.k) * Math.min(1, dt * 2);
   } else if (h.phase === 'back') {
@@ -1136,17 +1148,7 @@ function toHero(then) {
 }
 const NAV = {
   '#projects': () => { closePanel(); finishWriting(); flash = 2.4; },
-  '#experience': () => openProp('experience'),
-  '#about': () => openProp('about'),
-  '#contact': () => openProp('contact'),
 };
-// cards in the page (e.g. Hackathons) open their panel; the claw only fetches the prop if the table is on screen
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-open]');
-  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault();
-  if (heroVisible) openProp(a.dataset.open); else openPanel(a.dataset.open);
-});
 stage.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
   const fn = a && NAV[a.getAttribute('href')];
