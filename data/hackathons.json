@@ -5,7 +5,7 @@
     "result": "2nd runner-up in three categories: Best Use of Science, Best Use of Technology and Best Mission Concept",
     "summary": "A map tool for deciding where a new park should go. It layers a green-space access heatmap, transit routes, 20-minute walking distance and 30 m vegetation-index data over satellite imagery (shown here for Milton).",
     "link": "https://github.com/Muhammad-Rayyan-Moosani/placement",
-    "images": ["nasa-space-apps-awards.jpg", "nasa-space-apps-demo.jpg"]
+    "images": ["hackathon-nasa-space-apps-awards.jpg", "hackathon-nasa-space-apps-demo.jpg"]
   },
   {
     "name": "Ripple",

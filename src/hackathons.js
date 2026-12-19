@@ -1,6 +1,6 @@
-// Fills the Hackathons list from img/hackathons/hackathons.json.
+// Fills the Hackathons list from data/hackathons.json (images live in img/).
 // Fields still marked TODO are skipped, and an entry whose summary is TODO is hidden until it's filled in.
-const DIR = 'img/hackathons/';
+const DIR = 'img/';
 const filled = (v) => typeof v === 'string' && v.trim() !== '' && !/^\s*TODO/i.test(v);
 
 function el(tag, props = {}, kids = []) {
@@ -37,7 +37,7 @@ export const hackathonsReady = (async () => {
   const list = document.getElementById('hack-list');
   if (!list) return;
   try {
-    const res = await fetch(`${DIR}hackathons.json`);
+    const res = await fetch('data/hackathons.json');
     const data = await res.json();
     list.replaceChildren(...data.filter((h) => filled(h.summary)).map(entry));
   } catch (e) {
