@@ -59,6 +59,16 @@ ul,ol{padding-left:20px}li{margin:4px 0}li::marker{color:var(--pink)}
 .proj h4+.gallery{margin-top:8px}
 @media(min-width:701px){.gallery.renders{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.gallery:not(.feature){grid-template-columns:1fr 1fr;gap:10px}.gallery figure{padding:6px}.gallery figcaption{font-size:11px}}
+.hack-card{display:block;margin-top:16px;max-width:560px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:8px;color:var(--soft);text-decoration:none}
+.hack-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hack-card span{display:block;margin-top:8px;font-size:13px;letter-spacing:.06em}
+.hack-card:hover{border-color:var(--pink)}.hack-card:hover span{color:var(--pink)}
+.panel-body .hack-card{display:none}
+.hack-item{padding:18px 0;border-top:1px dashed rgba(204,65,135,.22)}
+.hack-item h4{margin:0 0 4px;font:700 17px "Space Mono";letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.hack-item .kicker{margin-bottom:8px}
+.hack-result{margin:0 0 8px;color:var(--soft);font-size:14px}
+.hack-result::before{content:"★ ";color:var(--pink)}
 .more-h{margin-top:40px}
 .more{list-style:none;padding:0}
 .more li{padding:14px 0;border-bottom:1px solid rgba(204,65,135,.14)}

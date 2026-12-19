@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Placement",
+    "event": "NASA Space Apps Challenge 2025, Toronto (Oct 4-5, 2025)",
+    "result": "2nd runner-up in three categories: Best Use of Science, Best Use of Technology and Best Mission Concept",
+    "summary": "A map tool for deciding where a new park should go. It layers a green-space access heatmap, transit routes, 20-minute walking distance and 30 m vegetation-index data over satellite imagery (shown here for Milton).",
+    "link": "https://github.com/Muhammad-Rayyan-Moosani/placement",
+    "images": ["nasa-space-apps-awards.jpg", "nasa-space-apps-demo.jpg"]
+  },
+  {
+    "name": "Ripple",
+    "event": "WiE Hackathon, University of Waterloo (Nov 2026)",
+    "summary": "Explainable decision support for senior-care facilities. It compares each resident's documented observations with their own baseline using transparent rules, and groups new symptoms across residents to surface patterns for staff to review. Built with TypeScript, React (Vite) and Zustand on synthetic data only.",
+    "link": "https://github.com/Miranda-K/Ripple",
+    "images": []
+  },
+  {
+    "name": "Stories for Tomorrow",
+    "event": "UTS Bluehacks, theme \"Trailblazers of Tomorrow\" (Mar 2026)",
+    "summary": "An interactive site that brings historical trailblazers, such as Marie Curie, to life: pick a figure, read their story, and ask them your own questions, answered by a language model through a small Node proxy.",
+    "link": "https://github.com/Miranda-K/StoriesForTomorrow",
+    "images": []
+  },
+  {
+    "name": "GreenAura",
+    "event": "TODO: event name and date",
+    "summary": "TODO: one or two sentences",
+    "link": "TODO",
+    "images": []
+  }
+]
