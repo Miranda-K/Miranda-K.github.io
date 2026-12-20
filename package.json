@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/claw.js src/pages.js --bundle --minify --format=esm --target=es2020 --outdir=js",
-    "watch": "esbuild src/claw.js src/pages.js --bundle --format=esm --target=es2020 --outdir=js --watch"
+    "build": "node -e \"require('fs').rmSync('js/chunks',{recursive:true,force:true})\" && esbuild src/claw.js src/pages.js --bundle --minify --splitting --format=esm --target=es2020 --outdir=js --chunk-names=chunks/[name]-[hash]",
+    "watch": "esbuild src/claw.js src/pages.js --bundle --splitting --format=esm --target=es2020 --outdir=js --chunk-names=chunks/[name]-[hash] --watch"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
