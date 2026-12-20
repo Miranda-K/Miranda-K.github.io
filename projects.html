@@ -36,6 +36,7 @@
         <li>Original lever and top block reused with parts the team already had.</li>
       </ul>
       <p>Made the SolidWorks drawings, prototyped the part and presented it at the design review.</p>
+      <div class="viz" data-viz="brake"><p class="viz-load">Loading the interactive mount…</p></div>
       <div class="gallery three"><figure><a class="zoom" href="img/brake-assembly.jpg"><img src="img/brake-assembly.jpg" alt="New mount in the chassis (CAD)" loading="lazy" decoding="async"></a><figcaption>New mount in the chassis (CAD)</figcaption></figure><figure><a class="zoom" href="img/brake-original.jpg"><img src="img/brake-original.jpg" alt="Original lever mount in the car" loading="lazy" decoding="async"></a><figcaption>Original lever mount in the car</figcaption></figure><figure><a class="zoom" href="img/brake-bottom.jpg"><img src="img/brake-bottom.jpg" alt="Printed bottom mount" loading="lazy" decoding="async"></a><figcaption>Printed bottom mount</figcaption></figure></div>
     </article>
     <article class="proj" id="yaw">
@@ -58,6 +59,7 @@
         <li>Hand calc: the joint's slip safety factor against yaw torque stays above 2, except at 25% preload (1.5).</li>
         <li>Nonlinear static bolted-joint study with 4,100 N preload, friction contact and combined yaw loads is running now; results pending.</li>
       </ul>
+      <div class="viz" data-viz="yaw"><p class="viz-load">Loading the interactive 3D stack…</p></div>
       <div class="gallery renders three"><figure><a class="zoom" href="img/yaw-redesign-exploded.png"><img src="img/yaw-redesign-exploded.png" alt="Exploded yaw stack: slew bearing, stopping plate, worm gear and bedplate connector plate, with the dowel pins" width="893" height="1364" loading="lazy" decoding="async"></a><figcaption>Exploded yaw stack: slew bearing, stopping plate, worm gear and bedplate connector plate, with the dowel pins</figcaption></figure><figure><a class="zoom" href="img/yaw-stopping-plate-top.png"><img src="img/yaw-stopping-plate-top.png" alt="My stopping plate" width="901" height="854" loading="lazy" decoding="async"></a><figcaption>My stopping plate</figcaption></figure><figure><a class="zoom" href="img/yaw-main-assembly-full.png"><img src="img/yaw-main-assembly-full.png" alt="Where it sits: the main yaw assembly on the tower" width="598" height="1400" loading="lazy" decoding="async"></a><figcaption>Where it sits: the main yaw assembly on the tower</figcaption></figure></div>
     </article>
     <article class="proj" id="wake">
@@ -75,6 +77,7 @@
         <li>My part: wrote the wake-check and the Crossy Road style game (double-buffered so it doesn't flicker), refactored the code to remove every global variable, wrote 7 test programs for the user flow, and tuned the sensor offset and constants.</li>
         <li>Wrote the README and led the cleanup of our 35-page technical report. <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">Code ↗</a></li>
       </ul>
+      <div class="viz" data-viz="wake"><p class="viz-load">Loading the wake-up sequence…</p></div>
       <div class="gallery four"><figure><a class="zoom" href="img/wake-photo-full.jpg"><img src="img/wake-photo-full.jpg" alt="The finished arm: turntable, tower, chain-driven carriage and nudger" width="1200" height="1600" loading="lazy" decoding="async"></a><figcaption>The finished arm: turntable, tower, chain-driven carriage and nudger</figcaption></figure><figure><a class="zoom" href="img/wake-photo-nudge.jpg"><img src="img/wake-photo-nudge.jpg" alt="Carriage and nudger beside the plush test sleeper" width="1600" height="1200" loading="lazy" decoding="async"></a><figcaption>Carriage and nudger beside the plush test sleeper</figcaption></figure><figure><a class="zoom" href="img/wake-cad-carriage-assembly.jpg"><img src="img/wake-cad-carriage-assembly.jpg" alt="Carriage assembly (SolidWorks)" width="492" height="394" loading="lazy" decoding="async"></a><figcaption>Carriage assembly (SolidWorks)</figcaption></figure><figure><a class="zoom" href="img/wake-fig12-chain-drive.jpg"><img src="img/wake-fig12-chain-drive.jpg" alt="Carriage and chain drive on the aluminium channel" width="1600" height="1169" loading="lazy" decoding="async"></a><figcaption>Carriage and chain drive on the aluminium channel</figcaption></figure></div>
     </article>
     <article class="proj" id="bridgenow">
@@ -83,12 +86,14 @@
       <p>Built a Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and powering real-time air-quality dashboards for a smart-building client.</p>
       <p>Closed the loop with downlink RPC to real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p>
       <p>Containerized a 5-service Docker stack with health checks and idempotent provisioning. <a href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="viz" data-viz="bridgenow"><p class="viz-load">Loading the CO₂ loop…</p></div>
       <div class="gallery two"><figure><a class="zoom" href="img/bridgenow-dashboard.jpg"><img src="img/bridgenow-dashboard.jpg" alt="Live air-quality dashboard" loading="lazy" decoding="async"></a><figcaption>Live air-quality dashboard</figcaption></figure><figure><a class="zoom" href="img/bridgenow-docker.jpg"><img src="img/bridgenow-docker.jpg" alt="5-service Docker stack" loading="lazy" decoding="async"></a><figcaption>5-service Docker stack</figcaption></figure></div>
     </article>
     <article class="proj" id="magnet">
       <p class="kicker">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</p>
       <h3>MagNet field mapping</h3>
       <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests. <a href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="viz" data-viz="magnet"><p class="viz-load">Loading the field simulator…</p></div>
       <div class="gallery two"><figure><a class="zoom" href="img/magnet-render.jpg"><img src="img/magnet-render.jpg" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy" decoding="async"></a><figcaption>Concept render of an XY gantry sampling a coil's magnetic field</figcaption></figure><figure><a class="zoom" href="img/magnet-sketch.jpg"><img src="img/magnet-sketch.jpg" alt="Hand-placed sensor template (sketch)" loading="lazy" decoding="async"></a><figcaption>Hand-placed sensor template (sketch)</figcaption></figure></div>
     </article>
     <article class="proj" id="robotics">
@@ -103,6 +108,7 @@
         <li>Helped design the intake basket, including its one-way door flaps.</li>
         <li>Worked on double-reverse four-bar adjustments and tracking wheels.</li>
       </ul>
+      <div class="viz" data-viz="robotics"><p class="viz-load">Loading the robot schematic…</p></div>
       <h4>Timeline</h4>
       <ol class="timeline">
         <li><span>Grade 6</span>Started FIRST LEGO League</li>
