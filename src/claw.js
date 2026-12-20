@@ -10,7 +10,8 @@ import './lightbox.js';
 
 const NAME = 'Miranda Kong';
 const FONT = '"Mrs Saint Delafield"';
-const C = { bg: '#1b1326', floor: '#1a1326', pink: '#cc4187', soft: '#e38bb4', core: '#ffe6f2', violet: '#8a5cff', gold: '#ffc93c' };
+const UI_FONT = '"Instrument Sans", system-ui, sans-serif'; // any text drawn on prop screens
+const C = { bg: '#141117', floor: '#151218', pink: '#cc4187', soft: '#d98fb2', core: '#ffe6f2', violet: '#6f6680', gold: '#e8dccb' };
 
 // ---------- renderer ----------
 const canvas = document.getElementById('arm');
@@ -35,7 +36,7 @@ const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 60);
 const CAM = { pos: new THREE.Vector3(0, 1.62, 3.15), target: new THREE.Vector3(0, 0.7, 0.0) };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.8, 0.5, 0.82));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.45, 0.85));
 composer.addPass(new OutputPass());
 
 scene.add(new THREE.HemisphereLight('#d9d4ff', '#1a0d14', 0.5));
@@ -51,7 +52,7 @@ const rimA = new THREE.DirectionalLight(C.pink, 2.4);
 rimA.position.set(2.2, 1.4, -2);
 const rimB = new THREE.DirectionalLight(C.violet, 1.8);
 rimB.position.set(-2.4, 1.0, -1.2);
-const warm = new THREE.PointLight(C.gold, 1.4, 3, 2);
+const warm = new THREE.PointLight(C.gold, 0.9, 3, 2);
 warm.position.set(1.1, 0.7, 0.7);
 scene.add(rimA, rimB, warm);
 
@@ -62,7 +63,7 @@ const gloss = M('#111014', { roughness: 0.22, metalness: 0.35 });
 const glossB = M('#1d1a22', { roughness: 0.3, metalness: 0.45 });
 const steel = M('#5d5864', { roughness: 0.3, metalness: 1 });
 const brass = M('#b8893a', { roughness: 0.32, metalness: 1 });
-const neon = glow(2.4);
+const neon = glow(1.7);
 const neonSoft = glow(1.3, C.soft);
 const neonViolet = glow(1.8, C.violet);
 const neonGold = glow(1.6, C.gold);
@@ -566,12 +567,18 @@ function bridgeNow() {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 128;
     const x = c.getContext('2d');
-    x.fillStyle = '#0b0710'; x.fillRect(0, 0, 256, 128);
-    x.fillStyle = '#9ff0c0'; x.font = '700 38px monospace'; x.fillText('CO₂', 18, 54);
-    x.strokeStyle = '#cc4187'; x.lineWidth = 5; x.beginPath();
-    for (let i = 0; i < 12; i++) x.lineTo(18 + i * 19, 100 - Math.sin(i * 0.8) * 14 - i * 1.5);
-    x.stroke();
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    const draw = () => {
+      x.fillStyle = '#0b0710'; x.fillRect(0, 0, 256, 128);
+      x.fillStyle = '#9ff0c0'; x.font = `600 38px ${UI_FONT}`; x.fillText('CO₂', 18, 54);
+      x.strokeStyle = '#cc4187'; x.lineWidth = 5; x.beginPath();
+      for (let i = 0; i < 12; i++) x.lineTo(18 + i * 19, 100 - Math.sin(i * 0.8) * 14 - i * 1.5);
+      x.stroke();
+    };
+    draw();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    // redraw once the web font has arrived (the first draw may use the fallback)
+    document.fonts?.ready.then(() => document.fonts.load(`600 38px ${UI_FONT}`)).then(() => { draw(); t.needsUpdate = true; dirty = true; }).catch(() => {});
+    return t;
   })();
   const screen = mesh(new THREE.PlaneGeometry(0.075, 0.04), new THREE.MeshStandardMaterial({ color: '#000', emissive: '#fff', emissiveMap: scr, emissiveIntensity: 0.9 }), false);
   screen.position.set(0, 0.042, 0.0255);
@@ -726,12 +733,12 @@ function hackLaptop() {
   // screen: canvas texture with a green-space heatmap + UI chrome
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160;
   const x = cv.getContext('2d');
-  x.fillStyle = '#0d1a2b'; x.fillRect(0, 0, 256, 160);
-  x.fillStyle = '#1d4f8f'; for (let i = 0; i < 5; i++) x.fillRect(8, 14 + i * 22, 52, 14);
+  x.fillStyle = '#16141a'; x.fillRect(0, 0, 256, 160);
+  x.fillStyle = '#3a3641'; for (let i = 0; i < 5; i++) x.fillRect(8, 14 + i * 22, 52, 14);
   const gr = x.createRadialGradient(160, 86, 4, 160, 86, 60);
-  gr.addColorStop(0, '#9cff6b'); gr.addColorStop(0.5, '#2f9e4f'); gr.addColorStop(1, 'rgba(20,60,90,0)');
+  gr.addColorStop(0, 'rgba(204,65,135,.85)'); gr.addColorStop(0.5, 'rgba(204,65,135,.25)'); gr.addColorStop(1, 'rgba(204,65,135,0)');
   x.fillStyle = gr; x.fillRect(70, 14, 178, 138);
-  x.strokeStyle = '#ffd84a'; x.lineWidth = 2;
+  x.strokeStyle = '#8d8994'; x.lineWidth = 1.5;
   for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(80 + i * 28, 18); x.lineTo(100 + i * 24, 150); x.stroke(); }
   x.beginPath(); x.moveTo(74, 60); x.lineTo(246, 52); x.moveTo(74, 110); x.lineTo(246, 120); x.stroke();
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
@@ -783,6 +790,34 @@ for (const [id, g, wide, , name, desc, rot] of PROPS) {
   addProp(g, V(wide[0], 0, wide[1]), name, desc, rot);
   props[props.length - 1].id = id;
 }
+// ---------- one restrained palette for the table objects (the arm, claw and neon name are left alone) ----------
+const PAD_ON = new THREE.Color(C.pink), PAD_OFF = new THREE.Color('#8b7f93');
+(function mute() {
+  const tones = [new THREE.Color('#26232b'), new THREE.Color('#4a4652'), new THREE.Color('#8d8994'), new THREE.Color('#c4c1c9')];
+  const cache = new Map();
+  for (const p of props) {
+    p.g.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const m = o.material;
+      if (cache.has(m)) { o.material = cache.get(m); return; }
+      let n;
+      if (m.emissiveMap) { n = m.clone(); n.emissive = new THREE.Color('#e9e4ee'); n.emissiveIntensity = 0.55; }
+      else if (m.emissive && m.emissiveIntensity > 0.05 && m.color && m.color.getHex() === 0) {
+        n = m.clone(); n.emissive = new THREE.Color(C.pink); n.emissiveIntensity = Math.min(m.emissiveIntensity, 0.9);
+      } else if (m.transmission) { n = m; }
+      else if (m.color) {
+        n = m.clone();
+        const hsl = {}; m.color.getHSL(hsl);
+        const i = Math.min(3, Math.floor(hsl.l * 4.2));
+        n.color.copy(tones[i]);
+        n.metalness = i >= 2 ? 0.75 : 0.35; n.roughness = i >= 2 ? 0.32 : 0.45;
+        if (n.emissive) { n.emissive.set('#000'); n.emissiveIntensity = 0; }
+      } else n = m;
+      cache.set(m, n); o.material = n;
+    });
+    if (p.pad) p.pad.material.emissive.set('#8b7f93');
+  }
+})();
 // wide x positions are the 16:9 spread; narrower windows pull them in so the outer ones stay on screen
 function layoutProps(narrow, aspect = 16 / 9) {
   const k = Math.min(1, aspect / (16 / 9));
@@ -1256,11 +1291,13 @@ function tick() {
   flash = Math.max(0, flash - dt);
   props.forEach((p, i) => {
     // reduced motion: a steady glow instead of a ripple
-    const pulse = flash <= 0 ? 1.0 : still ? 2.2 : 1 + 2.2 * Math.max(0, Math.sin(flash * 8 - i * 0.7));
-    const target = p === hovered || p === held?.p ? 3.2 : pulse;
+    const pulse = flash <= 0 ? 0.45 : still ? 1.6 : 0.45 + 1.6 * Math.max(0, Math.sin(flash * 8 - i * 0.7));
+    const target = p === hovered || p === held?.p ? 2.2 : pulse;
     const d = target - p.pad.material.emissiveIntensity;
     if (Math.abs(d) > 1e-3) dirty = true;
     p.pad.material.emissiveIntensity += d * Math.min(1, dt * 8);
+    // grey at rest, pink when hovered or carried
+    p.pad.material.emissive.lerp(target > 1 ? PAD_ON : PAD_OFF, Math.min(1, dt * 8));
   });
   if (!still) {
     mini.userData.rotor.rotation.z += dt * 2.2;

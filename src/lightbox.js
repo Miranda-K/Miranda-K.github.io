@@ -1,13 +1,13 @@
 // Click a gallery image (an <a class="zoom"> around an <img> inside a <figure>) to see it larger with its caption.
 // Without JS the link still opens the full image. Arrow keys / buttons step through the images of the same project.
 const CSS = `
-.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--lb-bg,rgba(14,9,22,.94));color:var(--lb-ink,#f4eef6);font:400 13px/1.5 var(--lb-font,"Space Mono",ui-monospace,monospace)}
-.lightbox::backdrop{background:rgba(8,4,14,.7)}
+.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--lb-bg,rgba(20,17,23,.96));color:var(--lb-ink,#eeeaf0);font:400 13px/1.5 var(--lb-font,"Instrument Sans",system-ui,sans-serif)}
+.lightbox::backdrop{background:rgba(8,6,10,.7)}
 .lightbox[open]{display:grid;grid-template-rows:auto 1fr auto}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px}
-.lb-count{letter-spacing:.12em;color:var(--lb-dim,#8f8796)}
-.lightbox button{font:inherit;letter-spacing:.12em;text-transform:uppercase;color:var(--lb-accent-2,#e38bb4);background:rgba(204,65,135,.08);border:1px solid var(--lb-accent,#cc4187);padding:8px 12px;cursor:pointer}
-.lightbox button:hover{background:rgba(204,65,135,.22)}
+.lb-count{letter-spacing:.12em;color:var(--lb-dim,#9a94a0)}
+.lightbox button{font:500 13px var(--lb-font,"Instrument Sans",system-ui,sans-serif);letter-spacing:.01em;color:var(--lb-ink,#eeeaf0);background:#1b1820;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:8px 12px;cursor:pointer;transition:border-color .2s}
+.lightbox button:hover{border-color:var(--lb-accent,#cc4187)}
 .lb-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 64px}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%)}
