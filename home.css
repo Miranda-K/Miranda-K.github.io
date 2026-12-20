@@ -25,6 +25,7 @@ body.written .sub{opacity:1;transform:none}
 .sub a.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .sub a.ghost:hover{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--pink)}
 .tag{position:absolute;z-index:3;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .2s}.tag.on{opacity:1}.tag div{position:absolute;left:0;top:12px;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:8px 14px;background:rgba(20,17,23,.88);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px}.tag b{display:block;font:600 13px var(--font);letter-spacing:0;text-transform:none;color:var(--ink)}.tag span{display:block;font:400 12px var(--font);color:var(--dim)}.tag::after{content:"";position:absolute;left:-1px;top:0;width:1px;height:12px;background:rgba(255,255,255,.35)}
+.tag.up div{top:auto;bottom:12px}.tag.up::after{top:-12px}
 .note{position:absolute;z-index:2;left:28px;bottom:26px;max-width:270px;font:400 12px/1.6 var(--font);color:var(--dim)}
 .note b{color:var(--ink);font-weight:500}
 @media(max-width:700px){.sys,.note{display:none}.top{top:18px;left:16px;right:16px}.logo{font-size:14px}.top nav{gap:14px;font-size:11px;letter-spacing:.04em}.top nav a span{display:none}.top nav a{padding:8px 0}.sub p{font-size:11px;padding:0 16px}.sub a{padding:10px 16px;font-size:13px}}

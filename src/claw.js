@@ -1238,11 +1238,15 @@ function tick() {
   hovered = null;
   if (still) {
     // still arm: no wandering, no reaching; hovering only lights the pad and shows the label
-    if (pointerIn && mode === 'roam') hovered = propUnderPointer().p;
+    if (pointerIn) hovered = propUnderPointer().p;
     goal.copy(narrow ? PARK.narrow : PARK.wide);
     goalDir.set(0, -1, 0);
     toolDir.copy(goalDir);
-  } else if (mode === 'writing') stepWriting(dt);
+  } else if (mode === 'writing') {
+    stepWriting(dt);
+    // labels work while the name is being written; the arm just keeps writing
+    if (pointerIn) hovered = propUnderPointer().p;
+  }
   else if (held) stepHeld(dt, t);
   else if (mode === 'roam') {
     let aim = null;
@@ -1258,6 +1262,7 @@ function tick() {
     goalDir.set(0, -1, 0);
   } else {
     goal.set(0.2, 0.9, 0.1);
+    if (pointerIn) hovered = propUnderPointer().p;
   }
   // tool orientation eases between facing the glass and pointing down
   toolDir.lerp(goalDir, Math.min(1, dt * (mode === 'writing' ? 4 : 2.5))).normalize();
@@ -1314,10 +1319,19 @@ function tick() {
   // label
   if (tag) {
     if (hovered) {
-      const s = V(hovered.pos.x, 0, hovered.pos.z + 0.2).project(camera);
-      tag.style.transform = `translate(${((s.x + 1) / 2) * stage.clientWidth}px, ${((1 - s.y) / 2) * stage.clientHeight}px)`;
       tag.querySelector('b').textContent = hovered.name;
       tag.querySelector('span').textContent = hovered.desc;
+      // below the object, unless that runs off the bottom: then above it. Kept inside the screen sideways.
+      const W = stage.clientWidth, H = stage.clientHeight, box = tag.firstElementChild;
+      const px = (v) => { const q = v.project(camera); return [((q.x + 1) / 2) * W, ((1 - q.y) / 2) * H]; };
+      let [x, y] = px(V(hovered.pos.x, 0, hovered.pos.z + 0.2));
+      const up = y + 12 + box.offsetHeight > H - 12;
+      if (up) [x, y] = px(V(hovered.pos.x, hovered.top + 0.03, hovered.pos.z));
+      tag.classList.toggle('up', up);
+      const half = box.offsetWidth / 2 + 12;
+      const dx = half * 2 < W ? THREE.MathUtils.clamp(x, half, W - half) - x : 0;
+      box.style.transform = `translateX(calc(-50% + ${dx}px))`;
+      tag.style.transform = `translate(${x}px, ${y}px)`;
       tag.classList.add('on');
       stage.style.cursor = 'pointer';
     } else { tag.classList.remove('on'); stage.style.cursor = ''; }
