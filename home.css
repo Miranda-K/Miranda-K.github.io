@@ -243,3 +243,12 @@ main.page{padding-top:56px}
 .viz-hot circle{fill:#17141b;stroke:rgba(204,65,135,.8);stroke-width:1.5}
 .viz-hot text{fill:#eeeaf0;pointer-events:none}
 .viz-hot:hover circle,.viz-hot.on circle{fill:#cc4187;stroke:#cc4187}
+/* justified gallery rows: every image in a row shares one height and shows uncropped */
+.gallery.row{display:flex;flex-wrap:wrap;gap:14px}
+.gallery.row figure{flex:var(--r) 1 calc(var(--r) * var(--hd,200px))}
+.gallery.row figure:only-child{flex-grow:0}
+.gallery.row figure img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center}
+@media(max-width:700px){
+  .gallery.row{gap:10px}
+  .gallery.row figure{flex-basis:calc(var(--r) * var(--hp,130px))}
+}

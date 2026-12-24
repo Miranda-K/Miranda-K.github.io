@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miranda Kong · Mechatronics Engineering</title>
+<meta name="description" content="Miranda Kong, Mechatronics Engineering student at the University of Waterloo. Mechanical design, robotics, embedded systems and IoT projects.">
+<meta property="og:title" content="Miranda Kong · Mechatronics Engineering">
+<meta property="og:description" content="Mechanical design, robotics, embedded systems and IoT projects.">
+<meta property="og:image" content="https://miranda-k.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231b1326'/><text x='50' y='64' font-size='40' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23cc4187'>MK</text></svg>">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="js/claw.js"></script>
+</head>
+<body id="top">
+<header class="stage">
+  <canvas id="arm" aria-label="A robotic claw arm reaches down from above, writes Miranda Kong in neon on the glass, then reaches for project objects on a table"></canvas>
+  <div class="blooms" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="top"><div class="logo"><i></i>MK</div><nav aria-label="Main"><a href="#about"><span>01</span>About</a><a href="projects.html"><span>02</span>Projects</a><a href="experience.html"><span>03</span>Experience</a><a href="contact.html"><span>04</span>Contact</a></nav></div>
+  <div class="sys" aria-hidden="true">SYS <b>ONLINE</b><br>UNIT MK-ARM 01 · 4-AXIS<br>LOC 43.47°N 80.54°W</div>
+  <div class="sub">
+    <p>Mechatronics Engineering <span>//</span> University of Waterloo</p>
+    <div class="links"><a href="projects.html">View projects</a><a class="ghost" href="#about">About me</a></div>
+  </div>
+  <div class="tag" id="tag" aria-hidden="true"><div><b></b><span></span></div></div>
+  <p class="note">Hover a project on the table and the claw <b>reaches for it</b>. Click to pick it up. Scroll for more.</p>
+</header>
+
+<main id="content" class="home">
+  <section id="about" class="about-sec" aria-labelledby="about-h">
+    <div class="portrait"><img src="img/about-miranda.jpg" alt="Miranda at the wheel of a design team car frame" width="1000" height="1250" decoding="async"></div>
+    <div class="about-txt">
+      <p class="eyebrow">About me</p>
+      <h2 id="about-h">Miranda Kong</h2>
+      <p>I'm a Mechatronics Engineering student at the University of Waterloo, on the Midnight Sun solar car and WATurbine design teams. I like automating mechanical things, and I learn fastest by building them: find the root cause in real hardware, then design a fix I can test.</p>
+      <p>Robotics since grade 6. Away from the shop I'm into fashion, sustainability, vintage, skiing and crocheting.</p>
+      <p class="status"><i></i>Open to a Summer 2027 co-op in mechanical, robotics or embedded work.</p>
+    </div>
+  </section>
+  <nav class="cards" aria-label="Explore">
+    <a class="card" href="projects.html"><em>01</em><b>Projects</b><span>Solar car, wind turbine, robot arm, IoT, robotics and hackathons.</span></a>
+    <a class="card" href="experience.html"><em>02</em><b>Experience</b><span>CMI Tech internship, design teams and teaching.</span></a>
+    <a class="card" href="contact.html"><em>03</em><b>Contact</b><span>Email, LinkedIn and GitHub.</span></a>
+  </nav>
+</main>
+
+<footer class="foot"><span>Miranda Kong · 2026</span><a href="#top">Back to top ↑</a></footer>
+
+<div class="sheet-src" hidden>
+    <article data-prop="brake">
+      <img class="sheet-img" src="img/brake-assembly.jpg" alt="New mount in the chassis (CAD)">
+      <div class="sheet-txt"><p class="kicker">Midnight Sun Solar Car · Dynamics · Fall 2026</p><h3>Parking brake mount</h3><p>MSXVI's parking brake barely held the required 10% of the car's weight. I traced it to the lever mount slipping along a single chassis bar, then designed a drop-in 3D-printed mount that constrains all 6 DOF.</p><a class="btn" href="projects.html#brake">Open page →</a></div>
+    </article>
+    <article data-prop="yaw">
+      <img class="sheet-img" src="img/yaw-redesign-exploded.png" alt="Exploded yaw stack with dowel pins">
+      <div class="sheet-txt"><p class="kicker">WATurbine · Yaw system V3 · Fall 2026 to present</p><h3>Yaw stack redesign</h3><p>Vibration was loosening the yaw bolts. I traced it to only 8 mm of thread engagement in aluminum, raised it to 20 mm with class 12.9 screws, added dowel pins for shear and a new stopping plate, and used FEA to rule out resonance (first mode at least 2.4× above rotor excitation).</p><a class="btn" href="projects.html#yaw">Open page →</a></div>
+    </article>
+    <article data-prop="wake">
+      <img class="sheet-img" src="img/wake-photo-full.jpg" alt="The finished Wake-Up Arm">
+      <div class="sheet-txt"><p class="kicker">MTE 100 / MTE 121 · Group of 4 · Sep to Dec 2026</p><h3>Wake-Up Arm</h3><p>A silent alarm for Deaf and hard-of-hearing sleepers. It scans the bed in 5° steps, reaches over and nudges you until you win a short game. Jam detection and timeouts on every move; I wrote the game and the test programs.</p><a class="btn" href="projects.html#wake">Open page →</a></div>
+    </article>
+    <article data-prop="bridgenow">
+      <img class="sheet-img" src="img/bridgenow-dashboard.jpg" alt="Live air-quality dashboard">
+      <div class="sheet-txt"><p class="kicker">CMI Tech · Software Development Intern · Summer 2026</p><h3>BridgeNow: closing the CO₂ loop</h3><p>A Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and driving real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p><a class="btn" href="projects.html#bridgenow">Open page →</a></div>
+    </article>
+    <article data-prop="magnet">
+      <img class="sheet-img" src="img/magnet-render.jpg" alt="Concept render">
+      <div class="sheet-txt"><p class="kicker">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</p><h3>MagNet field mapping</h3><p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research.</p><a class="btn" href="projects.html#magnet">Open page →</a></div>
+    </article>
+    <article data-prop="robotics">
+      <img class="sheet-img" src="img/robotics-highstakes-checkmate-match.jpg" alt="At the field with 16868C, High Stakes season">
+      <div class="sheet-txt"><p class="kicker">FLL to VEX Worlds · grade 6 to grade 12</p><h3>Competitive Robotics</h3><p>Robotics since grade 6, over 7 hours a week. Team lead, lead builder and driver on FTC 21908 (Ontario provincial winners, 2022-23), builder on VEX team 16868C Rushdown (Checkmate Robotics) for 2024-25 High Stakes, president of my school robotics club, and a mentor to younger teams.</p><a class="btn" href="projects.html#robotics">Open page →</a></div>
+    </article>
+    <article data-prop="hackathons">
+      <img class="sheet-img" src="img/hackathon-nasa-space-apps-awards.jpg" alt="NASA Space Apps Toronto 2025">
+      <div class="sheet-txt"><p class="kicker">4 projects · NASA Space Apps · YC × ElevenLabs · WiE · Bluehacks</p><h3>Hackathons</h3><p>GreenAura won 2nd runner-up in three categories at NASA Space Apps Toronto, Stories for Tomorrow won UTS Bluehacks, Ripple won Best UX &amp; Design at the WiE Hackathon, and I was voice lead on Placement at the YC × ElevenLabs hackathon.</p><a class="btn" href="projects.html#hackathons">Open page →</a></div>
+    </article>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+  <i class="grab" aria-hidden="true"></i>
+  <button type="button" class="panel-close" aria-label="Close and put it back">× <kbd>Esc</kbd></button>
+  <div class="panel-body"></div>
+</aside>
+</body>
+</html>

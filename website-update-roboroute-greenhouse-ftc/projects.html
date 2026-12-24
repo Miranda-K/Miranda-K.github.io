@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Miranda Kong</title>
+<meta name="description" content="Projects by Miranda Kong: solar car, wind turbine, robot arm, IoT, indoor navigation, a smart greenhouse, competitive robotics and hackathons.">
+<meta property="og:title" content="Miranda Kong · Mechatronics Engineering">
+<meta property="og:description" content="Mechanical design, robotics, embedded systems and IoT projects.">
+<meta property="og:image" content="https://miranda-k.github.io/img/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231b1326'/><text x='50' y='64' font-size='40' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23cc4187'>MK</text></svg>">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="js/pages.js"></script>
+</head>
+<body id="top">
+<header class="bar"><a class="logo" href="index.html"><i></i>MK</a><nav aria-label="Main"><a href="index.html#about"><span>01</span>About</a><a href="projects.html" aria-current="page"><span>02</span>Projects</a><a href="experience.html"><span>03</span>Experience</a><a href="contact.html"><span>04</span>Contact</a></nav></header>
+<div class="pj-wrap">
+  <nav class="pj-index" aria-label="Projects on this page"><a href="#brake">Parking brake</a><a href="#yaw">Yaw stack</a><a href="#wake">Wake-Up Arm</a><a href="#bridgenow">BridgeNow</a><a href="#magnet">MagNet</a><a href="#roboroute">RoboRoute</a><a href="#greenhouse">Greenhouse</a><a href="#robotics">Robotics</a><a href="#hackathons">Hackathons</a><a href="#more">More builds</a></nav>
+  <main id="content" class="pj-main">
+    <div class="sec-head"><span>01</span><h1 id="projects-h">Projects</h1></div>
+    <article class="proj" id="brake">
+      <p class="kicker">Midnight Sun Solar Car · Dynamics · Fall 2026</p>
+      <h3>Parking brake mount</h3>
+      <h4>Problem</h4>
+      <p>At the last competition, MSXVI's parking brake barely held the required 10% of the car's weight.</p>
+      <h4>Root cause</h4>
+      <p>We checked 4 failure modes on the actuation side. The lever mount was slipping along the single chassis bar it clamped to, putting slack into the cable.</p>
+      <h4>Fix</h4>
+      <ul>
+        <li>New drop-in 3D-printed bottom mount. No permanent changes to the chassis or body.</li>
+        <li>The seat rib acts as a hard stop, so the mount can't translate.</li>
+        <li>Two bolts sandwich the pillar to stop rotation: all 6 DOF constrained.</li>
+        <li>Original lever and top block reused with parts the team already had.</li>
+      </ul>
+      <p>Made the SolidWorks drawings, prototyped the part and presented it at the design review.</p>
+      <div class="viz" data-viz="brake"><p class="viz-load">Loading the interactive mount…</p></div>
+      <div class="gallery three"><figure><a class="zoom" href="img/brake-assembly.jpg"><img src="img/brake-assembly.jpg" alt="New mount in the chassis (CAD)" loading="lazy" decoding="async"></a><figcaption>New mount in the chassis (CAD)</figcaption></figure><figure><a class="zoom" href="img/brake-original.jpg"><img src="img/brake-original.jpg" alt="Original lever mount in the car" loading="lazy" decoding="async"></a><figcaption>Original lever mount in the car</figcaption></figure><figure><a class="zoom" href="img/brake-bottom.jpg"><img src="img/brake-bottom.jpg" alt="Printed bottom mount" loading="lazy" decoding="async"></a><figcaption>Printed bottom mount</figcaption></figure></div>
+    </article>
+    <article class="proj" id="yaw">
+      <p class="kicker">WATurbine · Structural / mechanical · Yaw system V3 · Fall 2026 to present</p>
+      <h3>Yaw stack redesign</h3>
+      <h4>Problem</h4>
+      <p>On the V2 yaw system (100:1 self-locking worm drive, 24 V BLDC motor, igus slew bearing), vibration at high rotor speed (about 500 rpm) loosened the bolts between the bedplate, worm gear and slew bearing. V3 had to reuse the same motor, worm, gear and bearing, fit inside the new nacelle cover and stay cheap.</p>
+      <h4>Root cause</h4>
+      <p>A hand calc showed the V2 M8 bolts were tapped only about 8 mm into aluminum, so the threads would strip before reaching full preload. Weak clamping plus rotor-imbalance vibration was the likely cause.</p>
+      <h4>Fix</h4>
+      <ul>
+        <li>Thread engagement raised to about 20 mm (2.5 × d) with 4 × M8 class 12.9 socket head screws and threadlocker.</li>
+        <li>2 × 6 mm dowel pins in H7 reamed, match-drilled holes carry the shear and locate the stack.</li>
+        <li>New 25 mm 6061-T6 aluminum yaw stopping plate (about 100 mm across); removed the pillow block spacer to cut the number of bolted interfaces.</li>
+        <li>SOLIDWORKS Interference Detection caught three clashes before manufacturing: a screw that would jam the bearing, dowels running into the bedplate, and a gear hub clash.</li>
+      </ul>
+      <h4>Analysis</h4>
+      <ul>
+        <li>Frequency studies in SOLIDWORKS Simulation with a 30 kg remote mass for the nacelle and rotor: the joint's first mode is 67 to 184 Hz, at least 2.4× above the rotor's 3P excitation (25 Hz at 500 rpm). Resonance is ruled out.</li>
+        <li>Hand calc: the joint's slip safety factor against yaw torque stays above 2, except at 25% preload (1.5).</li>
+        <li>Nonlinear static bolted-joint study with 4,100 N preload, friction contact and combined yaw loads is running now; results pending.</li>
+      </ul>
+      <div class="viz" data-viz="yaw"><p class="viz-load">Loading the interactive 3D stack…</p></div>
+      <div class="gallery renders three"><figure><a class="zoom" href="img/yaw-redesign-exploded.png"><img src="img/yaw-redesign-exploded.png" alt="Exploded yaw stack: slew bearing, stopping plate, worm gear and bedplate connector plate, with the dowel pins" width="893" height="1364" loading="lazy" decoding="async"></a><figcaption>Exploded yaw stack: slew bearing, stopping plate, worm gear and bedplate connector plate, with the dowel pins</figcaption></figure><figure><a class="zoom" href="img/yaw-stopping-plate-top.png"><img src="img/yaw-stopping-plate-top.png" alt="My stopping plate" width="901" height="854" loading="lazy" decoding="async"></a><figcaption>My stopping plate</figcaption></figure><figure><a class="zoom" href="img/yaw-main-assembly-full.png"><img src="img/yaw-main-assembly-full.png" alt="Where it sits: the main yaw assembly on the tower" width="598" height="1400" loading="lazy" decoding="async"></a><figcaption>Where it sits: the main yaw assembly on the tower</figcaption></figure></div>
+    </article>
+    <article class="proj" id="wake">
+      <p class="kicker">MTE 100 / MTE 121 · Group of 4 · Sep to Dec 2026</p>
+      <h3>Wake-Up Arm</h3>
+      <p>A silent alarm for Deaf and hard-of-hearing sleepers. At alarm time the arm scans the bed with a distance sensor (−90° to +90° in 5° steps, 37 readings), turns to the closest target, extends, tilts down and nudges until a bumper confirms contact. You stop it by winning a short game on the brain screen, then it homes itself in a safe order.</p>
+      <h4>Mechanical</h4>
+      <ul>
+        <li>Four motion systems on four smart motors: printed turntable (12T to 112T, about 9.33:1), self-locking 48:1 worm-drive elbow, chain-driven carriage with 18 cm of travel on an aluminium channel, and a direct-drive nudger.</li>
+        <li>Custom PETG parts, laser-cut HDF side plates and printed bearings, with holes modelled 0.1 mm oversize for print shrink.</li>
+      </ul>
+      <h4>Software and safety (C++)</h4>
+      <ul>
+        <li>Every move has a timeout and a motor-current check (over 1 A means a jam): it stops and retracts on a jam, rescans if no head is found and uses the gyro to return to its saved angle if pushed.</li>
+        <li>My part: wrote the wake-check and the Crossy Road style game (double-buffered so it doesn't flicker), refactored the code to remove every global variable, wrote 7 test programs for the user flow, and tuned the sensor offset and constants.</li>
+        <li>Wrote the README and led the cleanup of our 35-page technical report. <a href="https://github.com/Miranda-K/vex-robot-project" target="_blank" rel="noopener">Code ↗</a></li>
+      </ul>
+      <div class="viz" data-viz="wake"><p class="viz-load">Loading the wake-up sequence…</p></div>
+      <div class="gallery four"><figure><a class="zoom" href="img/wake-photo-full.jpg"><img src="img/wake-photo-full.jpg" alt="The finished arm: turntable, tower, chain-driven carriage and nudger" width="1200" height="1600" loading="lazy" decoding="async"></a><figcaption>The finished arm: turntable, tower, chain-driven carriage and nudger</figcaption></figure><figure><a class="zoom" href="img/wake-photo-nudge.jpg"><img src="img/wake-photo-nudge.jpg" alt="Carriage and nudger beside the plush test sleeper" width="1600" height="1200" loading="lazy" decoding="async"></a><figcaption>Carriage and nudger beside the plush test sleeper</figcaption></figure><figure><a class="zoom" href="img/wake-cad-carriage-assembly.jpg"><img src="img/wake-cad-carriage-assembly.jpg" alt="Carriage assembly (SolidWorks)" width="492" height="394" loading="lazy" decoding="async"></a><figcaption>Carriage assembly (SolidWorks)</figcaption></figure><figure><a class="zoom" href="img/wake-fig12-chain-drive.jpg"><img src="img/wake-fig12-chain-drive.jpg" alt="Carriage and chain drive on the aluminium channel" width="1600" height="1169" loading="lazy" decoding="async"></a><figcaption>Carriage and chain drive on the aluminium channel</figcaption></figure></div>
+    </article>
+    <article class="proj" id="bridgenow">
+      <p class="kicker">CMI Tech · Software Development Intern · Summer 2026</p>
+      <h3>BridgeNow: closing the CO₂ loop</h3>
+      <p>Built a Python MQTT bridge streaming LoRaWAN sensor data into ThingsBoard, removing a 5-sensor limit and powering real-time air-quality dashboards for a smart-building client.</p>
+      <p>Closed the loop with downlink RPC to real thermostats: ventilate above 1000 ppm CO₂, restore below 800 ppm.</p>
+      <p>Containerized a 5-service Docker stack with health checks and idempotent provisioning. <a href="https://github.com/Miranda-K/milesight-thingsboard-bridge" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="viz" data-viz="bridgenow"><p class="viz-load">Loading the CO₂ loop…</p></div>
+      <div class="gallery two"><figure><a class="zoom" href="img/bridgenow-dashboard.jpg"><img src="img/bridgenow-dashboard.jpg" alt="Live air-quality dashboard" loading="lazy" decoding="async"></a><figcaption>Live air-quality dashboard</figcaption></figure><figure><a class="zoom" href="img/bridgenow-docker.jpg"><img src="img/bridgenow-docker.jpg" alt="5-service Docker stack" loading="lazy" decoding="async"></a><figcaption>5-service Docker stack</figcaption></figure></div>
+    </article>
+    <article class="proj" id="magnet">
+      <p class="kicker">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</p>
+      <h3>MagNet field mapping</h3>
+      <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests. <a href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">Code ↗</a></p>
+      <div class="viz" data-viz="magnet"><p class="viz-load">Loading the field simulator…</p></div>
+      <div class="gallery two"><figure><a class="zoom" href="img/magnet-render.jpg"><img src="img/magnet-render.jpg" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy" decoding="async"></a><figcaption>Concept render of an XY gantry sampling a coil's magnetic field</figcaption></figure><figure><a class="zoom" href="img/magnet-sketch.jpg"><img src="img/magnet-sketch.jpg" alt="Hand-placed sensor template (sketch)" loading="lazy" decoding="async"></a><figcaption>Hand-placed sensor template (sketch)</figcaption></figure></div>
+    </article>
+    <article class="proj" id="roboroute">
+      <p class="kicker">Java · Swing · A* search · Computer Science (ICS4U) · Team of 3 · Jun 2025</p>
+      <h3>RoboRoute</h3>
+      <p>Indoor wayfinding for hospitals like SickKids, where signs and maps let down people with visual or memory impairments, or anyone stressed and running late. You pick where you are and where you're going; RoboRoute finds the shortest route, animates it on the floor plan and writes turn-by-turn moves for a small mecanum-wheel robot guide.</p>
+      <h4>My part (project lead)</h4>
+      <ul>
+        <li>Turned the SickKids floor plan into a text file and parsed it into a 2D array of Room objects: walls, hallways and named rooms with room numbers and services.</li>
+        <li>Wrote A* search from scratch (f = g + h, a priority queue and parent nodes to retrace the path) and saved the route as moves like U-6, R-2 for the robot.</li>
+        <li>Built the Java Swing interface: the floor plan as a grid, room details on hover and an animated blue path. After "Arrived", you pick the next room by clicking it or with a case-insensitive recursive search, and a callback reruns A* and updates the route.</li>
+        <li>Planned the project and split the work; my teammates built the web destination picker and a Pygame robot simulator. <a href="https://github.com/Miranda-K/RoboRoute" target="_blank" rel="noopener">Code ↗</a></li>
+      </ul>
+      <div class="gallery three"><figure><a class="zoom" href="img/roboroute-gui-path.png"><img src="img/roboroute-gui-path.png" alt="The Swing interface with the shortest route animated in blue" width="1400" height="828" loading="lazy" decoding="async"></a><figcaption>The Swing interface with the shortest route animated in blue</figcaption></figure><figure><a class="zoom" href="img/roboroute-gui-room-tooltip.png"><img src="img/roboroute-gui-room-tooltip.png" alt="Hovering a room shows its name and room number" width="902" height="470" loading="lazy" decoding="async"></a><figcaption>Hovering a room shows its name and room number</figcaption></figure><figure><a class="zoom" href="img/roboroute-robot.jpg"><img src="img/roboroute-robot.jpg" alt="Our prototype robot guide" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption>Our prototype robot guide</figcaption></figure></div>
+    </article>
+    <article class="proj" id="greenhouse">
+      <p class="kicker">Arduino · C++ · Technological Design (TDJ4M) · Team of 3 · Nov 2024</p>
+      <h3>Smart greenhouse</h3>
+      <p>A three-compartment wooden greenhouse (64 × 48 cm) for strawberries, spinach and basil that looks after itself. A DHT22 reads temperature and humidity and a probe reads soil moisture. Above the humidity threshold a servo opens the vent door and a relay starts the fan; a second relay runs the water pump. The code interlocks the two relays so the fan and pump never run at the same time.</p>
+      <h4>My part</h4>
+      <ul>
+        <li>Drew the to-scale design (5″ to 64 cm) with every plank length, mount point, sensor location and wire route, so each plank was cut once.</li>
+        <li>Built the main frame, walls and hinges: two screws per joint so planks can't pivot, every rectangle checked for square, and extra-long screws under the soil trays to spread the load.</li>
+        <li>Did most of the soldering and finished the circuit, adding the pump, fan, second relay and servo, rewiring power in red and black, and drawing the full Fritzing diagram.</li>
+        <li>Debugged it: a pump that ran when it should be off turned out to be inverted relay logic in the code, and bad humidity readings turned out to be a DHT22 melted by a heat gun, which I replaced.</li>
+        <li>Split the build into tasks for the three of us and kept us on schedule; we finished on time.</li>
+      </ul>
+      <div class="gallery three"><figure><a class="zoom" href="img/greenhouse-finished.jpg"><img src="img/greenhouse-finished.jpg" alt="The finished greenhouse: three compartments at different heights" width="1121" height="1400" loading="lazy" decoding="async"></a><figcaption>The finished greenhouse: three compartments at different heights</figcaption></figure><figure><a class="zoom" href="img/greenhouse-electronics.jpg"><img src="img/greenhouse-electronics.jpg" alt="Arduino, relays and wiring mounted on the back wall" width="1065" height="1400" loading="lazy" decoding="async"></a><figcaption>Arduino, relays and wiring mounted on the back wall</figcaption></figure><figure><a class="zoom" href="img/greenhouse-wiring-diagram.png"><img src="img/greenhouse-wiring-diagram.png" alt="My Fritzing diagram: DHT22, soil probe, two relays, fan, pump and vent servo" width="810" height="746" loading="lazy" decoding="async"></a><figcaption>My Fritzing diagram: DHT22, soil probe, two relays, fan, pump and vent servo</figcaption></figure></div>
+    </article>
+    <article class="proj" id="robotics">
+      <p class="kicker">FLL to VEX Worlds · grade 6 to grade 12</p>
+      <h3>Competitive Robotics</h3>
+      <p>Robotics has been a big part of my life since grade 6, at over 7 hours a week. My main builds: the 2022-23 FTC robot for team 21908, where I was team lead, lead builder and driver and we won Ontario provincials, and the 2024-25 VEX V5 robot for High Stakes with team 16868C "Rushdown" of Checkmate Robotics in Markham, where I was a builder.</p>
+      <h4>FTC 21908, Power Play 2022-23</h4>
+      <p>Team lead, lead builder and driver on a community FIRST Tech Challenge team of five; we won Ontario provincials. I also helped with the code.</p>
+      <ul>
+        <li>Dual Viper-slide arms on 435 RPM motors: a horizontal arm grabs a cone and hands it to a vertical arm that scores it on the high junction, so the robot stays parked while it cycles.</li>
+        <li>3D-printed claws with rollers that re-centre the cone however it's grabbed, with servos to tilt and pan.</li>
+        <li>Mecanum drivetrain through bevel gears. We dropped tracking wheels that snagged on the field junctions and drove on motor encoders instead.</li>
+        <li>Distance sensors line the claw up with the junction or cone, and a camera reads the signal for autonomous parking.</li>
+      </ul>
+      <div class="gallery three"><figure><a class="zoom" href="img/robotics-ftc21908-robot.jpg"><img src="img/robotics-ftc21908-robot.jpg" alt="Our 21908 Power Play robot" width="1050" height="1400" loading="lazy" decoding="async"></a><figcaption>Our 21908 Power Play robot</figcaption></figure><figure><a class="zoom" href="img/robotics-ftc21908-claw-cone.jpg"><img src="img/robotics-ftc21908-claw-cone.jpg" alt="The claw holding a cone at full reach" width="1050" height="1400" loading="lazy" decoding="async"></a><figcaption>The claw holding a cone at full reach</figcaption></figure><figure><a class="zoom" href="img/robotics-ftc21908-team.jpg"><img src="img/robotics-ftc21908-team.jpg" alt="Team 21908 at competition" width="1400" height="1050" loading="lazy" decoding="async"></a><figcaption>Team 21908 at competition</figcaption></figure></div>
+      <h4>High Stakes, 2024-25</h4>
+      <ul>
+        <li>Prototyped and built the mobile-goal clamp.</li>
+        <li>Built the drivetrain with a teammate; the team tested six versions, cutting friction each time.</li>
+        <li>Cut and fitted the Lexan parts: funnels, side pieces and the high-stake funnel.</li>
+        <li>Helped design the intake basket, including its one-way door flaps.</li>
+        <li>Worked on double-reverse four-bar adjustments and tracking wheels.</li>
+      </ul>
+      <div class="viz" data-viz="robotics"><p class="viz-load">Loading the robot schematic…</p></div>
+      <h4>Timeline</h4>
+      <ol class="timeline">
+        <li><span>Grade 6</span>Started FIRST LEGO League</li>
+        <li><span>Middle school</span>Kept competing on outside teams</li>
+        <li><span>High school</span>President of my school's robotics club; led VEX team 5298 to provincials and mentored younger teams</li>
+        <li><span>2022-23</span>FTC 21908, Power Play: team lead, lead builder and driver; won Ontario provincials</li>
+        <li><span>2024-25</span>VEX 16868C Rushdown (Checkmate Robotics), High Stakes; went to VEX Worlds</li>
+      </ol>
+      <div class="gallery lead-grid"><figure><a class="zoom" href="img/robotics-highstakes-checkmate-match.jpg"><img src="img/robotics-highstakes-checkmate-match.jpg" alt="At the field with 16868C, High Stakes season" loading="lazy" decoding="async"></a><figcaption>At the field with 16868C, High Stakes season</figcaption></figure><figure><a class="zoom" href="img/robotics-highstakes-mall-of-america-team.jpg"><img src="img/robotics-highstakes-mall-of-america-team.jpg" alt="My Checkmate team, 16868C, at the Mall of America event" loading="lazy" decoding="async"></a><figcaption>My Checkmate team, 16868C, at the Mall of America event</figcaption></figure><figure><a class="zoom" href="img/robotics-mentoring-bss-team.jpg"><img src="img/robotics-mentoring-bss-team.jpg" alt="With a BSS team I mentored" loading="lazy" decoding="async"></a><figcaption>With a BSS team I mentored</figcaption></figure><figure><a class="zoom" href="img/robotics-vex-worlds-arena.jpg"><img src="img/robotics-vex-worlds-arena.jpg" alt="VEX Robotics World Championship" loading="lazy" decoding="async"></a><figcaption>VEX Robotics World Championship</figcaption></figure><figure><a class="zoom" href="img/robotics-ftc-robot-intake.jpg"><img src="img/robotics-ftc-robot-intake.jpg" alt="Our FTC robot from last season" loading="lazy" decoding="async"></a><figcaption>Our FTC robot from last season</figcaption></figure></div>
+    </article>
+    <article class="proj" id="hackathons">
+      <p class="kicker">4 projects · NASA Space Apps · YC × ElevenLabs · WiE · Bluehacks</p>
+      <h3>Hackathons</h3>
+      <div class="hack">
+        <h4 class="hack-name">GreenAura</h4>
+        <p class="kicker">NASA Space Apps Challenge 2025 · Toronto · Oct 4-5</p>
+        <p class="win">★ Project nominated for global competition · Winner in best storytelling and 2nd runner-up in three categories: Best Use of Science, Best Use of Technology and Best Mission Concept</p>
+        <p>A map tool for planning where new parks should go. It layers a green-space access heatmap, transit routes, 20-minute walking distance and 30 m vegetation-index data over satellite imagery (shown here for Milton).</p>
+        <div class="gallery two"><figure><a class="zoom" href="img/hackathon-nasa-space-apps-awards.jpg"><img src="img/hackathon-nasa-space-apps-awards.jpg" alt="Our three runner-up trophies" loading="lazy" decoding="async"></a><figcaption>Our three runner-up trophies</figcaption></figure><figure><a class="zoom" href="img/hackathon-nasa-space-apps-demo.jpg"><img src="img/hackathon-nasa-space-apps-demo.jpg" alt="Presenting the map tool" loading="lazy" decoding="async"></a><figcaption>Presenting the map tool</figcaption></figure></div>
+        <p><a href="https://github.com/KiranPL0/green-aura" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <div class="hack">
+        <h4 class="hack-name">Placement</h4>
+        <p class="kicker">YC Startups × ElevenLabs Hackathon · Waterloo · Nov 22, 2026</p>
+        <p class="win">Voice lead</p>
+        <p>An AI agent that finds a care bed for hospital patients who are ready to leave but still waiting for a placement (about 4,500 in Ontario, at about $730 a day in hospital vs $201 in long-term care). It phones several facilities at once with voice agents, gets a planner's approval, sends the referral and calls the family. I built the ElevenLabs setup, the intake agent and post-call webhook, and a browser call mode so calls ring in a phone browser when Twilio failed on the day. I also wrote the pitch. Node, TypeScript, React.</p>
+        
+        <p><a href="https://github.com/Muhammad-Rayyan-Moosani/placement" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <div class="hack">
+        <h4 class="hack-name">Ripple</h4>
+        <p class="kicker">WiE Hackathon · University of Waterloo · Nov 7, 2026</p>
+        <p class="win">★ Best UX &amp; Design Award</p>
+        <p>A care-home tool: “PCC tells you a cluster is forming. We tell you why.” Caregivers log symptoms by voice or tap; it flags 3+ residents with a new symptom in the same area within 72 h and ranks shared exposures by attack rate, relative risk and Fisher p-value. React, TypeScript, Vite, Zustand, Recharts, 18 Vitest tests. I also wrote the Devpost text and slides.</p>
+        
+        <p><a href="https://github.com/Miranda-K/Ripple" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+      <div class="hack">
+        <h4 class="hack-name">Stories for Tomorrow</h4>
+        <p class="kicker">UTS Bluehacks · "Trailblazers of Tomorrow"</p>
+        <p class="win">★ Won UTS Bluehacks</p>
+        <p>An interactive site that brings historical trailblazers like Marie Curie to life: read their story, then ask them your own questions.</p>
+        <div class="gallery two"><figure><a class="zoom" href="img/hackathon-uts-bluehacks-win.jpg"><img src="img/hackathon-uts-bluehacks-win.jpg" alt="Winning UTS Bluehacks" loading="lazy" decoding="async"></a><figcaption>Winning UTS Bluehacks</figcaption></figure></div>
+        <p><a href="https://github.com/Miranda-K/StoriesForTomorrow" target="_blank" rel="noopener">Code ↗</a></p>
+      </div>
+
+    </article>
+    <section id="more">
+    <h3 class="more-h">More builds</h3>
+    <ul class="more">
+      <li><b>TagGrip, DIY VR glove</b> <span>ESP32 · KiCad · Python · OpenCV · Nov 2026 to now</span>A glove with a flex sensor per finger plus AprilTags tracked by a webcam, to pick up a cube in a Unity simulation, aimed at low-cost at-home hand rehab. I designed the circuit (5 voltage dividers into the ESP32 ADC, grip LED, calibration button), prototyped it on an Arduino Uno and drew the full schematic in KiCad, passing ERC with 0 errors. <a href="https://github.com/Nayasimon/TagGrip" target="_blank" rel="noopener">Code ↗</a></li>
+      <li><b>Rocketry avionics</b> <span>Arduino · sensors · Nov 2025 to Jun 2026</span>Competed at Launch Canada as one of few high school teams. Compared 5 accelerometers across 12+ Arduino bench tests.</li>
+    </ul>
+    </section>
+  </main>
+</div>
+<footer class="foot"><span>Miranda Kong · 2026</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
