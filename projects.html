@@ -90,11 +90,21 @@
       <div class="gallery row"><figure style="--r:1.598"><a class="zoom" href="img/bridgenow-dashboard.jpg"><img src="img/bridgenow-dashboard.jpg" width="1400" height="876" alt="Live air-quality dashboard" loading="lazy" decoding="async"></a><figcaption>Live air-quality dashboard</figcaption></figure><figure style="--r:2.823"><a class="zoom" href="img/bridgenow-docker.jpg"><img src="img/bridgenow-docker.jpg" width="1400" height="496" alt="5-service Docker stack" loading="lazy" decoding="async"></a><figcaption>5-service Docker stack</figcaption></figure></div>
     </article>
     <article class="proj" id="magnet">
-      <p class="kicker">Python · NumPy · pytest · Hall sensors · Nov 2026 to present</p>
+      <p class="kicker">Python · NumPy · pytest · KiCad · ESP32 · Hall sensors · Nov 2026 to present</p>
       <h3>MagNet field mapping</h3>
       <p>A physics-informed neural network that maps a coil's magnetic field from sparse Hall-sensor readings, inspired by fusion research. Biot-Savart simulator validated by unit tests. <a href="https://github.com/Miranda-K/pinn-field-mapping" target="_blank" rel="noopener">Code ↗</a></p>
       <div class="viz" data-viz="magnet"><p class="viz-load">Loading the field simulator…</p></div>
       <div class="gallery row"><figure style="--r:1.600"><a class="zoom" href="img/magnet-render.jpg"><img src="img/magnet-render.jpg" width="1400" height="875" alt="Concept render of an XY gantry sampling a coil's magnetic field" loading="lazy" decoding="async"></a><figcaption>Concept render of an XY gantry sampling a coil's magnetic field</figcaption></figure><figure style="--r:1.052"><a class="zoom" href="img/magnet-sketch.jpg"><img src="img/magnet-sketch.jpg" width="1225" height="1165" alt="Hand-placed sensor template (sketch)" loading="lazy" decoding="async"></a><figcaption>Hand-placed sensor template (sketch)</figcaption></figure></div>
+      <h4>Rig controller board (KiCad)</h4>
+      <p>I designed the schematic for the board that runs the measurement rig. A Seeed XIAO ESP32-S3 reads an MLX90393 3-axis Hall sensor over a 40 cm STEMMA QT cable, so nothing on the board disturbs the field, and talks to the laptop over USB.</p>
+      <ul>
+        <li>Constant-current coil driver: an MCP6002 op-amp drives an IRLZ44N MOSFET, with a 1 Ω sense resistor (1 V per amp) closing the loop. The setpoint comes from a filtered PWM pin.</li>
+        <li>Current reversal: a DPDT relay, switched by a 2N7000 with a 1N4148 flyback diode, swaps the coil leads to flip between +I and −I.</li>
+        <li>An INA219 logs the real coil current over I²C, and a thermistor on the coil logs its temperature.</li>
+        <li>Powered from 5 V USB-C through a 1.35 A resettable fuse, with test points on every key signal.</li>
+      </ul>
+      <div class="gallery row"><figure style="--r:1.221"><a class="zoom" href="img/magnet-schematic-coil-driver.png"><img src="img/magnet-schematic-coil-driver.png" width="1192" height="976" alt="Coil driver: op-amp and MOSFET constant-current loop" loading="lazy" decoding="async"></a><figcaption>Coil driver: op-amp and MOSFET constant-current loop</figcaption></figure><figure style="--r:1.733"><a class="zoom" href="img/magnet-schematic-current-reversal.png"><img src="img/magnet-schematic-current-reversal.png" width="1192" height="688" alt="Current reversal: relay flips the coil current" loading="lazy" decoding="async"></a><figcaption>Current reversal: relay flips the coil current</figcaption></figure></div>
+      <div class="gallery row"><figure style="--r:1.457;flex-grow:1"><a class="zoom" href="img/magnet-rig-schematic.png"><img src="img/magnet-rig-schematic.png" width="2400" height="1647" alt="Full rig controller schematic (KiCad 10)" loading="lazy" decoding="async"></a><figcaption>Full rig controller schematic (KiCad 10)</figcaption></figure></div>
     </article>
     <article class="proj" id="roboroute">
       <p class="kicker">Java · Swing · A* search · Computer Science (ICS4U) · Team of 3 · Jun 2025</p>
@@ -110,9 +120,9 @@
       <div class="gallery row" style="--hd:260px"><figure style="--r:1.691"><a class="zoom" href="img/roboroute-gui-path.png"><img src="img/roboroute-gui-path.png" alt="The Swing interface with the shortest route animated in blue" width="1400" height="828" loading="lazy" decoding="async"></a><figcaption>The Swing interface with the shortest route animated in blue</figcaption></figure><figure style="--r:1.919"><a class="zoom" href="img/roboroute-gui-room-tooltip.png"><img src="img/roboroute-gui-room-tooltip.png" alt="Hovering a room shows its name and room number" width="902" height="470" loading="lazy" decoding="async"></a><figcaption>Hovering a room shows its name and room number</figcaption></figure><figure style="--r:0.562"><a class="zoom" href="img/roboroute-robot.jpg"><img src="img/roboroute-robot.jpg" alt="Our prototype robot guide" width="787" height="1400" loading="lazy" decoding="async"></a><figcaption>Our prototype robot guide</figcaption></figure></div>
     </article>
     <article class="proj" id="greenhouse">
-      <p class="kicker">Arduino · C++ · Technological Design (TDJ4M) · Team of 3 · Nov 2024</p>
+      <p class="kicker">Arduino · C++ · KiCad · Technological Design (TDJ4M) · Team of 3 · Nov 2024</p>
       <h3>Smart greenhouse</h3>
-      <p>A three-compartment wooden greenhouse (64 × 48 cm) for strawberries, spinach and basil that looks after itself. A DHT22 reads temperature and humidity and a probe reads soil moisture. Above the humidity threshold a servo opens the vent door and a relay starts the fan; a second relay runs the water pump. The code interlocks the two relays so the fan and pump never run at the same time.</p>
+      <p>A three-compartment wooden greenhouse (64 × 48 cm) for strawberries, spinach and basil that looks after itself. A DHT22 reads temperature and humidity and a probe reads soil moisture. Above the humidity threshold a servo opens the vent door and a relay starts the fan; a second relay runs the water pump. The code interlocks the two relays so the fan and pump never run at the same time. We also designed a custom KiCad PCB for the circuit.</p>
       <h4>My part</h4>
       <ul>
         <li>Drew the to-scale design (5″ to 64 cm) with every plank length, mount point, sensor location and wire route, so each plank was cut once.</li>
